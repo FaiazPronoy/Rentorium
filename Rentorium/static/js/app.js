@@ -496,9 +496,10 @@
     draw();
   }
 
+  // Content is never hidden until scrolled: a full-page screenshot or a
+  // search engine sees everything, and nothing moves while people read.
   function wireReveal() {
-    var targets = $$('.reveal');
-    if (!targets.length) return;
+    return;
 
     root.classList.add('armed');
     var disarm = setTimeout(function () { root.classList.remove('armed'); }, 5000);
@@ -907,6 +908,7 @@
   }
 
   function markReveal() {
+    return;
     $$('main section, main .pcard, main .pcard-hero, main .cat, main .cat-tile, ' +
        'main .stat, main .reason, ' +
        'main .tile, main .step, main .figure, main .area-link, main > .wrap > .card')
@@ -916,6 +918,7 @@
   }
 
   function wireCounters() {
+    return;
     var nodes = $$('[data-count]');
     if (!nodes.length) return;
     if (reduced || !('IntersectionObserver' in window)) return;

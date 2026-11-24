@@ -1127,3 +1127,35 @@ main > section.band:last-child + .compare-bar + .foot,.band-dark + .foot{border-
 .movein{margin-top:.9rem;padding:1rem 1.1rem;border-radius:var(--r);background:var(--brand-soft)}
 .movein .v{font-family:var(--f-display);font-size:1.45rem;font-weight:700;color:var(--brand)}
 .price-block .p{font-family:var(--f-display);color:var(--text)}
+
+
+/* the listings layer: white page, square photos, the price set large, one accent */
+:root{--bg:#FFFFFF;--surface-2:#F6F4F2;--surface-3:#ECE8E4;--sunset:var(--brand);--sunset-bright:var(--brand);
+  --r-lg:0px;--r:2px;--r-sm:2px}
+html{background-image:none}
+.js.armed .reveal:not(.in){opacity:1;transform:none}
+.reveal.in{animation:none}
+.brand-mark{border-radius:0;background:var(--brand);box-shadow:none}
+.brand:hover .brand-mark{transform:none}
+.btn-primary{background:var(--brand)}
+.btn-primary:hover{box-shadow:none;filter:none;background:var(--brand-dark)}
+.findbar{border-radius:0;box-shadow:none;border:2px solid var(--text)}
+.findbar .go{border-radius:0;width:auto;height:auto;align-self:stretch;margin:0;padding:0 1.4rem;background:var(--text);color:var(--bg)}
+.hero-photo{border-radius:0}
+.hero-photo .hero-media img{animation:none}
+.seg,.seg span{border-radius:0}
+.rail a{flex-direction:row;padding-top:.85rem;padding-bottom:.85rem;font-weight:600}
+.rail a .ico-svg{display:none}
+.pcard-media,.pcard-media img,.pc-strip img{border-radius:0}
+.pcard:hover .pcard-media img{transform:none}
+.pcard .price,.pcard-price{font-size:1.25rem}
+.cat-tile{border-radius:0;box-shadow:none}
+.cat-tile .feature-ico{display:none}
+.foot .social a:hover{transform:none}
+.theme-row{padding-top:1rem}
+.text-link{min-height:24px;padding:0;border:0;background:none;color:var(--text-2);font:inherit;text-decoration:underline;cursor:pointer}
+.text-link .i-sun{display:none}
+:root[data-theme="dark"] .text-link .i-sun{display:inline}
+:root[data-theme="dark"] .text-link .i-moon{display:none}
+img[data-fade]{opacity:1;transition:none}
+.home-block .feature-ico,.cat .feature-ico{display:none}

@@ -102,9 +102,10 @@ def visit(page, urls, theme, who, statuses, fails, errors_seen):
         page.wait_for_load_state("networkidle")
         page.wait_for_timeout(250)
         statuses.append((who + url, response.status))
-        page.evaluate("document.documentElement.classList.remove('armed');"
-                      "document.querySelectorAll('.reveal').forEach(e => e.classList.add('in'))")
-        page.wait_for_timeout(700)
+        hidden = page.evaluate("[...document.querySelectorAll('main *')].filter(e => getComputedStyle(e).opacity === '0'"
+                               " && e.getBoundingClientRect().height > 40 && !e.closest('[aria-hidden=true], .pc-nav, .menu-panel')).length")
+        if hidden:
+            fails.append((who, url, {'text': '%d blocks hidden until scrolled' % hidden, 'ratio': 0, 'need': 0, 'cls': 'reveal'}))
         res = page.evaluate(CONTRAST_JS)
         total += res["checked"]
         fails += [(who, url, b) for b in res["bad"]]
