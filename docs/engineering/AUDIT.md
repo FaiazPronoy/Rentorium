@@ -22,6 +22,10 @@ Checked against the code on 24 November 2026, on branch `complete-v3`.
 - The demo seed wrote duplicate view rows, which the new constraint refused. The seed now follows the same rule.
 - The migration was run on a copy of the existing demo database: 11 live listings, none verified, so no badge appears until an agent checks the papers.
 
+## Added in the second pass
+
+- **Saved search alerts**: `python manage.py send_search_alerts [--email]` tells each person about new live listings that match a saved search, once per listing. Run it daily from the host's scheduler. Tests: `property/test_alerts.py`.
+
 ## Not built
 
-Radius search: listing coordinates are spread around the area centre from a hash, not geocoded, so distances would be invented. Also not built: owner availability slots, reschedule, saved-search email alerts, area price insights, a public API, WebP images, account deletion.
+Radius search: listing coordinates are spread around the area centre from a hash, not geocoded, so distances would be invented. Also not built: owner availability slots, reschedule, area price insights, a public API, WebP images, account deletion.

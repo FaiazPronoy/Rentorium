@@ -1122,14 +1122,19 @@ def conversation(request, conversation_id):
 
 
 # saved searches
-def run_saved_search(search):
-    """Re-runs one saved search. Returns (total matches, matches since last look)."""
-    params = QueryDict(search.query_string)
-    form = PropertyFilterForm(params)
+def matching_listings(search):
+    """The live listings a saved search matches today."""
+    form = PropertyFilterForm(QueryDict(search.query_string))
     results = AllProperty.objects.live()
     if form.is_valid():
         results = _apply_cleaned(results, form.cleaned_data)
-    results = results.distinct()
+    return results.distinct()
+
+
+def run_saved_search(search):
+    """Re-runs one saved search. Returns (total matches, matches since last look)."""
+    params = QueryDict(search.query_string)
+    results = matching_listings(search)
     fresh = 0
     if search.alert_enabled and search.last_checked:
         fresh = results.filter(created_at__gt=search.last_checked).count()

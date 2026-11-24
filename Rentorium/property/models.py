@@ -704,6 +704,8 @@ class SavedSearch(models.Model):
     query_string = models.CharField(max_length=400)
     alert_enabled = models.BooleanField(default=True)
     last_checked = models.DateTimeField(default=timezone.now)
+    # when send_search_alerts last told this person, so nothing is announced twice
+    last_alerted = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

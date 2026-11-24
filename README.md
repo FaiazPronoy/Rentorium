@@ -30,6 +30,7 @@ while an agent checks every listing before it goes live.
 - See the full move-in cost for a rental, or a monthly instalment for a sale
 - "What can I afford?" slider that turns your income into a comfortable rent
 - Save searches and properties, and compare up to 4 side by side
+- Get told when a new listing matches a saved search
 - Book a viewing on a date and time you pick
 - Message the owner, and review a place after you have visited it
 - Download everything you have put into the site
