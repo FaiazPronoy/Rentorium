@@ -476,10 +476,18 @@ class Command(BaseCommand):
                 base = 9 if back < 14 else 4
                 if day.weekday() in (4, 5):
                     base = max(1, base - 3)
+                seen = set()
                 for n in range(random.randint(0, base)):
+                    who = random.choice(everyone) if n % 3 == 0 else None
+                    # one view per person per day, the same rule the site keeps
+                    if who is not None:
+                        if who.pk in seen:
+                            who = None
+                        else:
+                            seen.add(who.pk)
                     view_rows.append(PropertyView(
                         property=listing,
-                        profile=random.choice(everyone) if n % 3 == 0 else None,
+                        profile=who,
                         session_key=f'seed{listing.pk}-{back}-{n}',
                         viewed_on=day,
                     ))

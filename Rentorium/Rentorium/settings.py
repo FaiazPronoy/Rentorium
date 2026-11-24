@@ -95,6 +95,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'pages.security.SecurityHeadersMiddleware',
 ]
 
 ROOT_URLCONF = 'Rentorium.urls'
@@ -123,7 +124,8 @@ TEMPLATES = [
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        # a different file for checks and backups; the default is the usual one
+        'NAME': env('DJANGO_DB_PATH', BASE_DIR / 'db.sqlite3'),
         'OPTIONS': {'timeout': 20},
     }
 }
