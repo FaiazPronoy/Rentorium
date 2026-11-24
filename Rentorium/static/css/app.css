@@ -277,13 +277,6 @@ img[data-fade].ready{opacity:1}
   border-radius:var(--r-pill);background:var(--brand);color:#fff;font-size:.66rem;font-weight:800;
   line-height:17px;text-align:center;border:2px solid var(--surface)}
 :root[data-theme="dark"] .bell .dot{color:#2B1017}
-#themeBtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);
-  background:var(--surface);color:var(--text-2);cursor:pointer;display:grid;place-items:center;
-  transition:transform var(--t), background-color var(--t-fast)}
-#themeBtn:hover{background:var(--surface-2);color:var(--text);transform:rotate(-15deg)}
-#themeBtn .i-sun{display:none}
-:root[data-theme="dark"] #themeBtn .i-sun{display:block}
-:root[data-theme="dark"] #themeBtn .i-moon{display:none}
 .nav-toggle{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);
   background:var(--surface);color:var(--text);cursor:pointer;place-items:center}
 
@@ -1018,11 +1011,10 @@ main > section.band:last-child + .compare-bar + .foot,.band-dark + .foot{border-
   .find-scrim{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.45)}
 }
 
-.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
-.kinds a{display:flex;align-items:center;gap:.9rem;padding:1rem 1.1rem;border:1px solid var(--border);
-  border-radius:var(--r);color:var(--text);transition:border-color var(--t-fast), box-shadow var(--t-fast)}
-.kinds a:hover{text-decoration:none;border-color:var(--border-strong);box-shadow:var(--shadow)}
-.kinds .ico{width:44px;height:44px;border-radius:12px;background:var(--brand-soft);color:var(--brand);flex:none}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2rem;border-top:1px solid var(--border)}
+.kinds a{display:flex;align-items:center;gap:.75rem;padding:1rem .15rem;border-bottom:1px solid var(--border);color:var(--text)}
+.kinds a:hover{text-decoration:none;border-bottom-color:var(--text)}
+.kinds .ico{width:auto;height:auto;border-radius:0;background:none;display:inline-flex;color:var(--brand);flex:none}
 .kinds b{display:block;font-weight:600}
 .kinds small{display:block;color:var(--muted);font-size:.88rem}
 @media (max-width:760px){.kinds{grid-template-columns:1fr}}
@@ -1160,3 +1152,10 @@ html{background-image:none}
 img[data-fade]{opacity:1;transition:none}
 .home-block .feature-ico,.cat .feature-ico{display:none}
 .risk-note{margin:.2rem 0;padding:.15rem .5rem;border-left:3px solid var(--warn);background:var(--warn-soft);color:var(--text)}
+/* home reviews: three plain quotes, no cards, no carousel */
+.said-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
+@media (max-width:860px){.said-list{grid-template-columns:1fr;gap:1.6rem}}
+.said-list blockquote{margin:0;padding-left:1rem;border-left:2px solid var(--border-strong)}
+.said-list p{font-size:1.02rem;line-height:1.6;color:var(--text);margin:.5rem 0 .8rem}
+.said-list footer{font-size:.9rem;color:var(--muted)}
+.said-list footer b{color:var(--text);font-weight:600;margin-right:.35rem}

@@ -164,33 +164,17 @@
         <a class="btn btn-ghost btn-sm" href="{% url 'testimonial' %}">
           Read all reviews {% icon "arrow-right" %}</a>
       </div>
-      <div class="says">
-        <div class="says-track">
-          {% for r in top_review %}
-            <div>
-              <div class="said">
-                {{ r.rating|stars }}
-                <p>{{ r.comment|truncatewords:30 }}</p>
-                <div class="who">
-                  <span class="avatar avatar-sm" style="background:{{ r.user.avatar_color }}">
-                    {{ r.user.initials }}</span>
-                  <div>
-                    <div class="nm">{{ r.user.name }}</div>
-                    <div class="dt">{{ r.date|date:"F Y" }}</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          {% endfor %}
-        </div>
-      </div>
-      <div class="says-bar">
-        <button type="button" data-prev aria-label="Previous reviews">
-          {% icon "chevron-left" %}</button>
-        <button type="button" data-next aria-label="More reviews">
-          {% icon "chevron-right" %}</button>
-        <span class="pips" aria-hidden="true"></span>
-      </div>
+      <ul class="said-list">
+        {% for r in top_review %}
+          <li>
+            <blockquote>
+              {{ r.rating|stars }}
+              <p>{{ r.comment|truncatewords:30 }}</p>
+              <footer><b>{{ r.user.name }}</b> <span>{{ r.date|date:"F Y" }}</span></footer>
+            </blockquote>
+          </li>
+        {% endfor %}
+      </ul>
     </section>
   {% endif %}
 
