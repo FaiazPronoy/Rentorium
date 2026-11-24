@@ -425,6 +425,13 @@ class ReviewTests(TestCase):
         self.owner_user, self.owner = make_user('owner@test.com', 'Owner', UserProfile.Role.OWNER)
         self.user, self.profile = make_user('me@test.com', 'Me')
         self.listing = make_listing(self.owner)
+        # reviews need a finished visit
+        Booking.objects.create(
+            property=self.listing, renter=self.profile, owner=self.owner,
+            visit_date=timezone.localdate() - timedelta(days=2),
+            visit_time=timezone.datetime.min.time().replace(hour=11),
+            status=Booking.Status.COMPLETED,
+        )
 
     def test_a_review_can_be_written_and_then_edited(self):
         self.client.login(username='me@test.com', password=PASSWORD)

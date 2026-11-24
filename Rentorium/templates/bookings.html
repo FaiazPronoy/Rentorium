@@ -34,7 +34,7 @@
               <span class="s">Phone {{ b.renter.contact_no }}</span>
             {% endif %}
           </span>
-          <span class="badge {{ b.badge_class }}">{{ b.get_status_display }}</span>
+          <span class="badge {{ b.badge_class }}">{{ b.status_label }}</span>
 
           {% if b.status == 'pending' %}
             <div style="width:100%;margin-top:.5rem">
@@ -77,8 +77,8 @@
               <span class="s">Owner phone {{ b.owner.contact_no }}</span>
             {% endif %}
           </span>
-          <span class="badge {{ b.badge_class }}">{{ b.get_status_display }}</span>
-          {% if b.status == 'pending' or b.status == 'accepted' %}
+          <span class="badge {{ b.badge_class }}">{{ b.status_label }}</span>
+          {% if b.status == 'pending' or b.status == 'accepted' and not b.is_past %}
             <form method="post" action="{% url 'booking_action' b.pk 'cancel' %}"
                   class="inline-form" data-confirm="Cancel this visit?"
                   style="width:100%;margin-top:.5rem">

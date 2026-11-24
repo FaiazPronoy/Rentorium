@@ -4,6 +4,7 @@ from django.conf import settings
 from django.contrib import messages
 from django.core.mail import send_mail
 from django.http import Http404, HttpResponse
+from django.db import transaction
 from django.db.models import Avg, Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -96,6 +97,16 @@ def agent_dashboard(request):
 
 
 # the decisions
+def _refusal(me, listing, status):
+    """Why this decision cannot be made, or None. Separation of duties and the lifecycle."""
+    if listing.user_id == me.pk:
+        return 'You cannot decide on your own listing. Another agent has to.'
+    if not listing.can_move_to(status):
+        return f'A listing that is {listing.get_status_display().lower()} cannot move there.'
+    return None
+
+
+@transaction.atomic
 def _decide(request, listing, action, status, reason=''):
     me = profile_of(request)
     listing.status = status
@@ -124,12 +135,22 @@ def _decide(request, listing, action, status, reason=''):
                 reverse('update_property', args=[listing.pk]),
                 Notification.Kind.APPROVAL,
             )
+        elif status == AllProperty.Status.PENDING:
+            Notification.push(
+                listing.user, 'Your listing is back under review',
+                reason or 'An agent wants another look before it goes live again.',
+                listing.get_absolute_url(), Notification.Kind.APPROVAL,
+            )
 
 
 @agent_required
 @post_required
 def approve_property(request, property_id):
     listing = get_object_or_404(AllProperty, pk=property_id)
+    refusal = _refusal(profile_of(request), listing, AllProperty.Status.APPROVED)
+    if refusal:
+        messages.error(request, refusal)
+        return safe_back(request, reverse('agent_dashboard'))
     _decide(request, listing, AgentAction.Action.APPROVED, AllProperty.Status.APPROVED)
     messages.success(request, f'"{listing.Property_Name}" is live.')
     return safe_back(request, reverse('agent_dashboard'))
@@ -143,6 +164,10 @@ def reject_property(request, property_id):
     if not reason:
         messages.error(request, 'Say why, so the owner can fix it.')
         return redirect('agent_dashboard')
+    refusal = _refusal(profile_of(request), listing, AllProperty.Status.REJECTED)
+    if refusal:
+        messages.error(request, refusal)
+        return safe_back(request, reverse('agent_dashboard'))
     _decide(request, listing, AgentAction.Action.REJECTED,
             AllProperty.Status.REJECTED, reason)
     messages.success(request, 'The owner has been told what to change.')
@@ -155,6 +180,10 @@ def cancel_approval(request, property_id):
     """Pulls a live listing back into the approval queue."""
     listing = get_object_or_404(AllProperty, pk=property_id)
     reason = (request.POST.get('reason') or 'Sent back for another look').strip()[:200]
+    refusal = _refusal(profile_of(request), listing, AllProperty.Status.PENDING)
+    if refusal:
+        messages.error(request, refusal)
+        return safe_back(request, reverse('agent_dashboard'))
     _decide(request, listing, AgentAction.Action.REVERTED,
             AllProperty.Status.PENDING, reason)
     messages.success(request, 'Approval withdrawn and the owner told.')
@@ -169,6 +198,12 @@ def verify_documents(request, property_id):
     if not listing.Property_Documents:
         messages.error(request, 'There is no document on this listing to check.')
         return redirect('agent_dashboard')
+    if listing.user_id == me.pk:
+        messages.error(request, 'Another agent has to check your own papers.')
+        return redirect('agent_dashboard')
+    listing.papers_verified_at = timezone.now()
+    listing.papers_verified_by = me
+    listing.save(update_fields=['papers_verified_at', 'papers_verified_by'])
     AgentAction.objects.create(
         agent=me, property=listing, action=AgentAction.Action.VERIFIED,
         reason=(request.POST.get('reason') or '')[:200],
@@ -424,8 +459,9 @@ def bulk_decide(request):
 
     # Only ever act on what is actually still waiting: a listing another agent
     # decided while this page was open must not be silently overruled.
+    # and an agent never decides on their own listing
     rows = list(AllProperty.objects.filter(
-        pk__in=picked, status=AllProperty.Status.PENDING))
+        pk__in=picked, status=AllProperty.Status.PENDING).exclude(user=profile_of(request)))
     for listing in rows:
         _decide(request, listing, decision[0], decision[1], decision[2])
 
@@ -584,7 +620,7 @@ def lift_suspension(request, profile_id):
         return safe_back(request, reverse('agent_users'))
 
     me = profile_of(request)
-    back = target.properties.filter(is_archived=True).count()
+    back = target.properties.filter(hidden_by_suspension=True).count()
     target.lift_suspension(by=me)
     AgentAction.objects.create(
         agent=me, subject=target, action=AgentAction.Action.LIFTED,

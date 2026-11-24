@@ -267,7 +267,8 @@ def property_detail(request, pk, slug=None):
                        .exclude(pk=listing.pk).with_cards()[:3])
     annotate_saved(similar, profile)
 
-    can_review = bool(profile and profile != listing.user and not my_review)
+    can_review = bool(profile and profile != listing.user and not my_review
+                      and listing.is_live and Booking.has_visited(profile, listing))
 
     # every photo, in gallery order, for the tiles and the lightbox
     photos = [i.image.url for i in listing.images.all() if i.image]
@@ -831,8 +832,14 @@ def write_review(request, property_id):
     if me == listing.user:
         messages.error(request, 'You cannot review your own listing.')
         return redirect('property_detail', pk=listing.pk)
+    if not listing.is_live:
+        messages.error(request, 'That listing is not taking reviews right now.')
+        return redirect('property_detail', pk=listing.pk)
 
     existing = PropertyReview.objects.filter(property=listing, author=me).first()
+    if not existing and not Booking.has_visited(me, listing):
+        messages.error(request, 'You can review a place after you have visited it.')
+        return redirect('property_detail', pk=listing.pk)
     form = PropertyReviewForm(request.POST, instance=existing)
     if form.is_valid():
         review = form.save(commit=False)
@@ -919,15 +926,6 @@ def book_property(request, property_id):
 def bookings(request):
     me = profile_of(request)
 
-    # An accepted visit whose date has passed is finished, whether or not
-    # anyone remembered to press the button. Leaving them "accepted" for ever
-    # made the list unreadable after a few weeks.
-    Booking.objects.filter(
-        Q(owner=me) | Q(renter=me),
-        status=Booking.Status.ACCEPTED,
-        visit_date__lt=timezone.localdate(),
-    ).update(status=Booking.Status.COMPLETED)
-
     tab = request.GET.get('tab', 'incoming' if me.properties.exists() else 'mine')
 
     incoming = (me.bookings_received
@@ -974,6 +972,10 @@ def booking_action(request, booking_id, action):
             request,
             f'That visit is already {booking.get_status_display().lower()}.'
         )
+        return redirect('bookings')
+
+    if action == 'accept' and booking.is_past():
+        messages.error(request, 'That date has passed. Ask for a new time.')
         return redirect('bookings')
 
     if action == 'accept' and is_owner:

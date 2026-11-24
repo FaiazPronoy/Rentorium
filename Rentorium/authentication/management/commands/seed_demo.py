@@ -349,6 +349,14 @@ class Command(BaseCommand):
                 action=AgentAction.Action.APPROVED,
                 reason='Details and photos check out.',
             )
+            if listing.Property_Documents:
+                AllProperty.objects.filter(pk=listing.pk).update(
+                    papers_verified_at=now - timedelta(days=2), papers_verified_by=agent)
+                listing.refresh_from_db(fields=['papers_verified_at', 'papers_verified_by'])
+                AgentAction.objects.create(
+                    agent=agent, property=listing, action=AgentAction.Action.VERIFIED,
+                    reason='Ownership paper read.',
+                )
             listings.append(listing)
 
         pools = [
@@ -487,6 +495,13 @@ class Command(BaseCommand):
         for i, listing in enumerate(listings[:len(review_counts)]):
             for j, renter in enumerate(renters[:review_counts[i]]):
                 rating, title, comment = REVIEWS[(i * 2 + j) % len(REVIEWS)]
+                # a review needs a visit, so the demo data has one behind each
+                Booking.objects.get_or_create(
+                    property=listing, renter=renter,
+                    visit_date=(now - timedelta(days=30 + j)).date(),
+                    visit_time=timezone.datetime.min.time().replace(hour=11),
+                    defaults={'owner': listing.user, 'status': Booking.Status.COMPLETED},
+                )
                 PropertyReview.objects.get_or_create(
                     property=listing, author=renter,
                     defaults={'rating': rating, 'title': title, 'comment': comment},

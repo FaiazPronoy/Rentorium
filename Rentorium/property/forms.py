@@ -376,6 +376,7 @@ class BookingForm(forms.ModelForm):
             duplicate = Booking.objects.filter(
                 property=self.property, renter=self.renter,
                 visit_date=day, visit_time=at,
+                status__in=[Booking.Status.PENDING, Booking.Status.ACCEPTED],
             ).exclude(pk=self.instance.pk or 0).exists()
             if duplicate:
                 raise ValidationError('You have already asked for that slot.')
