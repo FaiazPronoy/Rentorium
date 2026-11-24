@@ -12,6 +12,7 @@ urlpatterns = [
     path('delete-account', views.delete_account, name='delete_account'),
 
     path('dashboard/', views.dashboard, name='dashboard'),
+    path('export/', views.export_my_data, name='export_my_data'),
     path('change-password/', views.change_password, name='change_password'),
     path('two-step/on/', views.two_step_on, name='two_step_on'),
     path('two-step/confirm/', views.two_step_confirm, name='two_step_confirm'),

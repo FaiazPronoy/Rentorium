@@ -31,7 +31,8 @@ while an agent checks every listing before it goes live.
 - "What can I afford?" slider that turns your income into a comfortable rent
 - Save searches and properties, and compare up to 4 side by side
 - Book a viewing on a date and time you pick
-- Message the owner, and review a place you have seen
+- Message the owner, and review a place after you have visited it
+- Download everything you have put into the site
 
 **For owners**
 - A guided form that only asks for what each type of property needs
@@ -43,7 +44,8 @@ while an agent checks every listing before it goes live.
 **For the agent**
 - An approval queue with photos, details and the ownership paper on one screen
 - Approve, or send back with a reason the owner can read
-- Verify ownership papers, which gives the owner a verified badge
+- Verify ownership papers, which gives the listing a "Papers checked" badge
+- Risk notes in the queue: price far from the area median, a shared phone number, a copied title
 - Feature a listing on the home page
 - Platform stats, charts and a full decision log
 
@@ -66,7 +68,7 @@ while an agent checks every listing before it goes live.
 | Images | Pillow, to resize uploads |
 | Tests | Django's test runner, Playwright |
 
-Fonts: Outfit and Be Vietnam Pro. Icons are inline SVG.
+Font: Albert Sans. Icons are inline SVG.
 
 ---
 
@@ -123,7 +125,7 @@ Copy `Rentorium/.env.example` to `Rentorium/.env` (the launcher does this for yo
 
 ## Tests
 
-- `python manage.py test` runs **198 tests**
+- `python manage.py test` runs **232 tests**
 - They cover search, bookings, messages, two-step sign in, who can edit or delete what, and who can see ownership papers
 - `tools/browser_checks.py` opens every page in light and dark mode and checks contrast and phone width
 
@@ -141,6 +143,12 @@ Rentorium/
   static/          CSS, JavaScript and photos
 tools/             browser checks
 ```
+
+---
+
+## Engineering docs
+
+Architecture, data model, security, testing and a viva guide are in [docs/engineering](docs/engineering).
 
 ---
 

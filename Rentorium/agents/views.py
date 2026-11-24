@@ -5,6 +5,8 @@ from django.contrib import messages
 from django.core.mail import send_mail
 from django.http import Http404, HttpResponse
 from django.db import transaction
+
+from property.risk import signals_for
 from django.db.models import Avg, Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -71,7 +73,10 @@ def agent_dashboard(request):
         )
 
     pending_total = pending.count()
-    pending = pending.with_cards()[:40]
+    pending = list(pending.with_cards()[:40])
+    risk = signals_for(pending)
+    for p in pending:
+        p.risk = risk[p.pk]
 
     counts = {
         'pending': AllProperty.objects.filter(status=AllProperty.Status.PENDING).count(),

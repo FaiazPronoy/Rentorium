@@ -104,6 +104,7 @@
                 {% endif %}
               </div>
               <h3 class="mb0"><a href="{{ p.get_absolute_url }}">{{ p.Property_Name }}</a></h3>
+              {% for s in p.risk %}<p class="small risk-note">Check: {{ s.text }}.</p>{% endfor %}
               <div class="muted small">{% icon "pin" %} {{ p.full_address }}</div>
               <div style="font-weight:900;color:var(--brand-dark);margin:.3rem 0">
                 {{ CURRENCY_SIGN }} {{ p.Price|money }}

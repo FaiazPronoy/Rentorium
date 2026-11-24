@@ -1159,3 +1159,4 @@ html{background-image:none}
 :root[data-theme="dark"] .text-link .i-moon{display:none}
 img[data-fade]{opacity:1;transition:none}
 .home-block .feature-ico,.cat .feature-ico{display:none}
+.risk-note{margin:.2rem 0;padding:.15rem .5rem;border-left:3px solid var(--warn);background:var(--warn-soft);color:var(--text)}
