@@ -126,7 +126,9 @@ DATABASES = {
         'ENGINE': 'django.db.backends.sqlite3',
         # a different file for checks and backups; the default is the usual one
         'NAME': env('DJANGO_DB_PATH', BASE_DIR / 'db.sqlite3'),
-        'OPTIONS': {'timeout': 20},
+        # A transaction that reads and then writes cannot wait for the lock, SQLite just
+        # refuses it. IMMEDIATE takes the write lock at the start, where the timeout applies.
+        'OPTIONS': {'timeout': 20, 'transaction_mode': 'IMMEDIATE'},
     }
 }
 
