@@ -9,6 +9,16 @@
    ===================================================================== */
 
 /* 1. Tokens ------------------------------------------------------------ */
+/* Bangla: SolaimanLipi, a Bangladeshi face from Ekushey. Only Bangla characters and the taka
+   sign use it, and the files load only on pages that contain them. size-adjust matches
+   its height to Albert Sans. */
+@font-face{font-family:"SolaimanLipi";font-style:normal;font-weight:400 550;font-display:swap;size-adjust:108%;
+  src:url("../fonts/solaimanlipi-normal.woff2") format("woff2");
+  unicode-range:U+0964-0965,U+0980-09FF,U+200C-200D,U+25CC}
+@font-face{font-family:"SolaimanLipi";font-style:normal;font-weight:600 900;font-display:swap;size-adjust:108%;
+  src:url("../fonts/solaimanlipi-bold.woff2") format("woff2");
+  unicode-range:U+0964-0965,U+0980-09FF,U+200C-200D,U+25CC}
+
 :root{
   color-scheme:light;
 
@@ -53,7 +63,7 @@
   --info:#0B6E7A;
   --info-soft:#DDF1F3;
 
-  --f-sans:"Albert Sans","Noto Sans Bengali","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --f-sans:"Albert Sans","SolaimanLipi","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
   --f-display:var(--f-sans);
   --f-serif:var(--f-sans);
   --f-num:var(--f-sans);
@@ -880,7 +890,7 @@ body:has(.compare-bar:not(.hide)) #toTop{bottom:clamp(5rem,10vw,6rem)}
 .auth-logo h1{font-size:clamp(1.8rem,1.4rem + 1.2vw,2.3rem);margin-bottom:.3rem}
 .auth-logo p{color:var(--muted);font-size:1rem}
 .auth hr{border:0;border-top:1px solid var(--border);margin:1.3rem 0 1rem}
-.auth-back{position:absolute;top:1.4rem;right:clamp(1.2rem,4vw,3rem);display:inline-flex;align-items:center;gap:.4rem;
+.auth-back{display:inline-flex;align-items:center;gap:.4rem;
   font-size:.93rem;font-weight:650;color:var(--muted)}
 .auth-back:hover{color:var(--text);text-decoration:none}
 @media (max-width:900px){
@@ -1159,3 +1169,20 @@ img[data-fade]{opacity:1;transition:none}
 .said-list p{font-size:1.02rem;line-height:1.6;color:var(--text);margin:.5rem 0 .8rem}
 .said-list footer{font-size:.9rem;color:var(--muted)}
 .said-list footer b{color:var(--text);font-weight:600;margin-right:.35rem}
+
+/* Language ------------------------------------------------------------- */
+.lang-form{flex:none;margin:0 0 0 auto}
+.auth-top .lang-form{margin:0 0 0 -.7rem}
+.lang-btn{min-height:44px;min-width:44px;padding:0 .7rem;border:0;border-radius:var(--r-pill);background:transparent;
+  color:var(--text-2);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.lang-btn:hover{background:var(--surface-2);color:var(--text)}
+.auth-top{position:absolute;top:.8rem;left:clamp(1.2rem,4vw,3rem);right:clamp(1.2rem,4vw,3rem);
+  display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:1rem}
+
+/* Bangla letters hang from a joining line and carry marks above and below it, so they
+   need no tracking and taller lines. */
+html[lang="bn"] *{letter-spacing:0 !important}
+html[lang="bn"] .code-input{letter-spacing:.3em !important}
+html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,html[lang="bn"] h4,
+html[lang="bn"] .hero-photo h1{line-height:1.35}
+html[lang="bn"] body{line-height:1.7}

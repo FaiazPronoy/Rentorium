@@ -1,18 +1,17 @@
 {% extends 'base.html' %}
-{% block title %}Documents &middot; {{ listing.Property_Name }}{% endblock %}
+{% block title %}{% blocktranslate with Property_Name=listing.Property_Name %}Documents &middot; {{ Property_Name }}{% endblocktranslate %}{% endblock %}
 {% block body %}
 <main class="wrap-md section">
   <div class="between" style="margin-bottom:1rem">
     <div>
-      <h1 class="mb0">Ownership papers</h1>
+      <h1 class="mb0">{% translate "Ownership papers" %}</h1>
       <p class="muted mb0">{{ listing.Property_Name }}</p>
     </div>
-    <a class="btn btn-ghost btn-sm" href="{{ listing.get_absolute_url }}">Back</a>
+    <a class="btn btn-ghost btn-sm" href="{{ listing.get_absolute_url }}">{% translate "Back" %}</a>
   </div>
 
   <div class="alert alert-info" style="margin-bottom:1rem">
-    <span>Only the owner and a verified agent can open this page.
-      Nothing here is shown on the public listing.</span>
+    <span>{% translate "Only the owner and a verified agent can open this page. Nothing here is shown on the public listing." %}</span>
   </div>
 
   <div class="card" style="margin-bottom:1.2rem">
@@ -20,29 +19,28 @@
       <div class="between" style="margin-bottom:.8rem">
         <div>
           <div style="font-weight:800">{{ document_name }}</div>
-          <div class="tiny muted">Uploaded with the listing</div>
+          <div class="tiny muted">{% translate "Uploaded with the listing" %}</div>
         </div>
         <a class="btn btn-primary btn-sm" href="{{ document_url }}" target="_blank"
-           rel="noopener">Open</a>
+           rel="noopener">{% translate "Open" %}</a>
       </div>
       {% if is_pdf %}
-        <iframe src="{{ document_url }}" title="Ownership document"
+        <iframe src="{{ document_url }}" title="{% translate "Ownership document" %}"
                 style="width:100%;height:600px;border:1px solid var(--border);
                        border-radius:var(--r-sm);background:var(--surface-2)">
-          <p class="muted">Your browser cannot show a PDF here.
-            <a href="{{ document_url }}" target="_blank" rel="noopener">Open it
-            in a new tab</a> instead.</p>
+          <p class="muted">{% translate "Your browser cannot show a PDF here." %}
+            <a href="{{ document_url }}" target="_blank" rel="noopener">{% translate "Open it in a new tab" %}</a> {% translate "instead." %}</p>
         </iframe>
       {% else %}
-        <img src="{{ document_url }}" alt="Ownership document"
+        <img src="{{ document_url }}" alt="{% translate "Ownership document" %}"
              style="border-radius:var(--r-sm)">
       {% endif %}
     {% else %}
       <div class="empty"><div class="big">{% icon "file" %}</div>
-        <p class="mb0">No document was uploaded for this listing.</p>
+        <p class="mb0">{% translate "No document was uploaded for this listing." %}</p>
         {% if listing.user == profile %}
           <a class="btn btn-primary btn-sm" style="margin-top:.6rem"
-             href="{% url 'update_property' listing.pk %}">Add one now</a>
+             href="{% url 'update_property' listing.pk %}">{% translate "Add one now" %}</a>
         {% endif %}
       </div>
     {% endif %}
@@ -50,7 +48,7 @@
 
   {% if is_agent %}
     <div class="card">
-      <div class="card-title">Agent actions on this listing</div>
+      <div class="card-title">{% translate "Agent actions on this listing" %}</div>
       {% for a in agent_actions %}
         <div class="entry" style="padding:.5rem 0">
           <span class="body">
@@ -62,13 +60,13 @@
           <span class="badge {{ a.badge_class }}">{{ a.action }}</span>
         </div>
       {% empty %}
-        <p class="muted tiny mb0">No decisions recorded yet.</p>
+        <p class="muted tiny mb0">{% translate "No decisions recorded yet." %}</p>
       {% endfor %}
       <form method="post" action="{% url 'verify_documents' listing.pk %}" style="margin-top:.8rem">
         {% csrf_token %}
-        <input name="reason" placeholder="Note, optional" style="margin-bottom:.4rem">
+        <input name="reason" placeholder="{% translate "Note, optional" %}" style="margin-bottom:.4rem">
         <button class="btn btn-success btn-block btn-sm" type="submit">
-          Mark the papers as checked
+          {% translate "Mark the papers as checked" %}
         </button>
       </form>
     </div>

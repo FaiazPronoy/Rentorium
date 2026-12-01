@@ -11,7 +11,7 @@
         <div class="tiny muted">{{ other.display_role }}</div>
       </div>
     </div>
-    <a class="btn btn-ghost btn-sm" href="{% url 'inbox' %}">All conversations</a>
+    <a class="btn btn-ghost btn-sm" href="{% url 'inbox' %}">{% translate "All conversations" %}</a>
   </div>
 
   <div class="card" style="margin-bottom:1rem">
@@ -27,9 +27,9 @@
         <a href="{{ thread.property.get_absolute_url }}" style="font-weight:800">
           {{ thread.property.Property_Name }}</a>
         <div class="tiny muted">{{ thread.property.Area }} &middot;
-          {{ CURRENCY_SIGN }} {{ thread.property.Price|money }} {{ thread.property.price_label }}</div>
+          {{ CURRENCY_SIGN }} {{ thread.property.Price|money }} {{ thread.property.price_label|bn }}</div>
       </div>
-      <a class="btn btn-ghost btn-sm" href="{{ thread.property.get_absolute_url }}">Open</a>
+      <a class="btn btn-ghost btn-sm" href="{{ thread.property.get_absolute_url }}">{% translate "Open" %}</a>
     </div>
   </div>
 
@@ -41,7 +41,7 @@
           <span class="when">{{ m.created_at|date:"d M, H:i" }}</span>
         </div>
       {% empty %}
-        <p class="muted center tiny">No messages yet.</p>
+        <p class="muted center tiny">{% translate "No messages yet." %}</p>
       {% endfor %}
     </div>
 
@@ -49,7 +49,7 @@
       {% csrf_token %}
       {{ form.body }}
       {% for e in form.body.errors %}<div class="err">{{ e }}</div>{% endfor %}
-      <button class="btn btn-primary btn-block" style="margin-top:.6rem" type="submit">Send</button>
+      <button class="btn btn-primary btn-block" style="margin-top:.6rem" type="submit">{% translate "Send" %}</button>
     </form>
   </div>
 </main>

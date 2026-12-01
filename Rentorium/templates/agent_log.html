@@ -1,21 +1,21 @@
 {% extends 'base.html' %}
-{% block title %}Decision log &middot; {{ SITE_NAME }}{% endblock %}
+{% block title %}{% blocktranslate %}Decision log &middot; {{ SITE_NAME }}{% endblocktranslate %}{% endblock %}
 {% block body %}
 <main class="wrap section">
   <div class="between" style="margin-bottom:1rem">
     <div>
-      <h1 class="mb0">Decision log</h1>
-      <p class="muted mb0">Every moderation decision, kept for good.</p>
+      <h1 class="mb0">{% translate "Decision log" %}</h1>
+      <p class="muted mb0">{% translate "Every moderation decision, kept for good." %}</p>
     </div>
-    <a class="btn btn-ghost btn-sm" href="{% url 'agent_dashboard' %}">Back to the queue</a>
+    <a class="btn btn-ghost btn-sm" href="{% url 'agent_dashboard' %}">{% translate "Back to the queue" %}</a>
   </div>
 
   <form method="get" class="card" style="margin-bottom:1.2rem" data-autosubmit>
     <div class="row" style="align-items:flex-end">
       <div class="col field mb0">
-        <label for="agent">Agent</label>
+        <label for="agent">{% translate "Agent" %}</label>
         <select id="agent" name="agent">
-          <option value="">Everyone</option>
+          <option value="">{% translate "Everyone" %}</option>
           {% for a in agents %}
             <option value="{{ a.pk }}" {% if who == a.pk|stringformat:"s" %}selected{% endif %}>
               {{ a.name }}</option>
@@ -23,16 +23,16 @@
         </select>
       </div>
       <div class="col field mb0">
-        <label for="action">Action</label>
+        <label for="action">{% translate "Action" %}</label>
         <select id="action" name="action">
-          <option value="">Any action</option>
+          <option value="">{% translate "Any action" %}</option>
           {% for value, label in actions %}
             <option value="{{ value }}" {% if action == value %}selected{% endif %}>{{ label }}</option>
           {% endfor %}
         </select>
       </div>
       <div class="col" style="flex:0 1 auto">
-        <a class="btn btn-ghost" href="{% url 'agent_log' %}">Clear</a>
+        <a class="btn btn-ghost" href="{% url 'agent_log' %}">{% translate "Clear" %}</a>
       </div>
     </div>
   </form>
@@ -40,7 +40,7 @@
   <div class="card">
     <div class="table-wrap">
       <table>
-        <thead><tr><th>When</th><th>Agent</th><th>Action</th><th>About</th><th>Reason</th></tr></thead>
+        <thead><tr><th>{% translate "When" %}</th><th>{% translate "Agent" %}</th><th>{% translate "Action" %}</th><th>{% translate "About" %}</th><th>{% translate "Reason" %}</th></tr></thead>
         <tbody>
         {% for a in rows %}
           <tr>
@@ -53,15 +53,15 @@
                   {{ a.property.Property_Name|truncatechars:38 }}</a>
               {% elif a.subject %}
                 <a href="{{ a.subject.get_absolute_url }}">{{ a.subject.name }}</a>
-                <span class="tiny muted">(account)</span>
+                <span class="tiny muted">{% translate "(account)" %}</span>
               {% else %}
-                <span class="muted">removed record</span>
+                <span class="muted">{% translate "removed record" %}</span>
               {% endif %}
             </td>
             <td class="tiny muted">{{ a.reason|default:"-" }}</td>
           </tr>
         {% empty %}
-          <tr><td colspan="5" class="center muted" style="padding:2rem">Nothing recorded yet.</td></tr>
+          <tr><td colspan="5" class="center muted" style="padding:2rem">{% translate "Nothing recorded yet." %}</td></tr>
         {% endfor %}
         </tbody>
       </table>

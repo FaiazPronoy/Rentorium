@@ -69,7 +69,7 @@ while an agent checks every listing before it goes live.
 | Images | Pillow, to resize uploads |
 | Tests | Django's test runner, Playwright |
 
-Font: Albert Sans. Icons are inline SVG.
+Fonts: Albert Sans, and SolaimanLipi for Bangla. Icons are inline SVG. The site reads in English and Bangla; after editing `Rentorium/locale/bn/LC_MESSAGES/django.po`, run `python tools/compile_bn.py`.
 
 ---
 

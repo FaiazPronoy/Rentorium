@@ -11,6 +11,19 @@
   var root = document.documentElement;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // static/js/bn.js is loaded first when the page is in Bangla; in English t() only
+  // fills in the blanks.
+  var BN = window.RT_BN;
+  function num(v) {
+    return BN ? String(v).replace(/[0-9]/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }) : String(v);
+  }
+  function t(text, vars) {
+    var out = (BN && BN[text]) || text;
+    Object.keys(vars || {}).forEach(function (k) { out = out.replace('{' + k + '}', num(vars[k])); });
+    return out;
+  }
+  window.t = t;
+
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
   function $$(sel, ctx) {
     return Array.prototype.slice.call((ctx || document).querySelectorAll(sel));
@@ -174,13 +187,13 @@
       btn.type = 'button';
       btn.className = 'pw-toggle';
       btn.innerHTML = EYE;
-      btn.setAttribute('aria-label', 'Show password');
-      btn.title = 'Show password';
+      btn.setAttribute('aria-label', t('Show password'));
+      btn.title = t('Show password');
       btn.addEventListener('click', function () {
         var showing = input.type === 'text';
         input.type = showing ? 'password' : 'text';
         btn.classList.toggle('shown', !showing);
-        btn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+        btn.setAttribute('aria-label', showing ? t('Show password') : t('Hide password'));
         btn.title = btn.getAttribute('aria-label');
         input.focus();
         var v = input.value; input.value = ''; input.value = v;
@@ -213,14 +226,14 @@
             btn.classList.remove('pop');
             void btn.offsetWidth;
             if (data.saved) btn.classList.add('pop');
-            btn.title = data.saved ? 'Saved' : 'Save this property';
+            btn.title = data.saved ? t('Saved') : t('Save this property');
             btn.setAttribute('aria-pressed', data.saved ? 'true' : 'false');
           }
           var counter = document.getElementById('favCount');
           if (counter && typeof data.count === 'number') counter.textContent = data.count;
           var label = form.querySelector('[data-fav-label]');
-          if (label) label.textContent = data.saved ? 'Saved' : 'Save';
-          toast(data.saved ? 'Saved to your list.' : 'Removed from saved.', 'ok');
+          if (label) label.textContent = data.saved ? t('Saved') : t('Save');
+          toast(data.saved ? t('Saved to your list.') : t('Removed from saved.'), 'ok');
         }).catch(function () { form.submit(); });
       });
     });
@@ -237,7 +250,7 @@
           if (btn) {
             btn.classList.toggle('on', !!data.added);
             var text = btn.querySelector('[data-compare-label]');
-            if (text) text.textContent = data.added ? 'Comparing' : 'Compare';
+            if (text) text.textContent = data.added ? t('Comparing') : t('Compare');
           }
           paintCompareBar(data.count);
         }).catch(function () { form.submit(); });
@@ -250,7 +263,7 @@
     if (!bar) return;
     var label = bar.querySelector('[data-compare-count]');
     if (label) {
-      label.textContent = count + ' propert' + (count === 1 ? 'y' : 'ies') + ' to compare';
+      label.textContent = t(count === 1 ? '{n} property to compare' : '{n} properties to compare', { n: count });
     }
     bar.classList.toggle('hide', !count);
   }
@@ -296,12 +309,12 @@
     el.className = 'lightbox';
     el.id = 'lightbox';
     el.innerHTML =
-      '<button class="lb-btn lb-close" type="button" aria-label="Close">' +
+      '<button class="lb-btn lb-close" type="button" aria-label="' + t('Close') + '">' +
         '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
-      '<button class="lb-btn lb-prev" type="button" aria-label="Previous">' +
+      '<button class="lb-btn lb-prev" type="button" aria-label="' + t('Previous') + '">' +
         '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>' +
       '<img alt="">' +
-      '<button class="lb-btn lb-next" type="button" aria-label="Next">' +
+      '<button class="lb-btn lb-next" type="button" aria-label="' + t('Next') + '">' +
         '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>' +
       '<div class="lb-count"></div>';
     document.body.appendChild(el);
@@ -319,7 +332,7 @@
     void img.offsetWidth;
     img.style.animation = '';
     img.src = lb.images[lb.at];
-    $('.lb-count', lb.el).textContent = (lb.at + 1) + ' of ' + lb.images.length;
+    $('.lb-count', lb.el).textContent = t('{n} of {total}', { n: lb.at + 1, total: lb.images.length });
     var many = lb.images.length > 1;
     $('.lb-prev', lb.el).style.display = many ? '' : 'none';
     $('.lb-next', lb.el).style.display = many ? '' : 'none';
@@ -433,7 +446,7 @@
         if (b) setTimeout(function () {
           b.disabled = true;
           b.dataset.was = b.innerHTML;
-          b.textContent = 'Please wait…';
+          b.textContent = t('Please wait…');
         }, 10);
       });
     });
@@ -465,18 +478,18 @@
 
   window.copyText = function (text, btn) {
     var done = function () {
-      toast('Link copied.', 'ok');
+      toast(t('Link copied.'), 'ok');
       if (!btn) return;
       var old = btn.innerHTML;
-      btn.textContent = 'Copied';
+      btn.textContent = t('Copied');
       setTimeout(function () { btn.innerHTML = old; }, 1500);
     };
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
     else {
-      var t = document.createElement('textarea');
-      t.value = text; document.body.appendChild(t); t.select();
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
       try { document.execCommand('copy'); done(); } catch (e) {}
-      document.body.removeChild(t);
+      document.body.removeChild(ta);
     }
   };
 
@@ -488,7 +501,7 @@
     function draw() {
       var p = parseFloat(price.value || '0'), a = parseFloat(area.value || '0');
       out.textContent = (p > 0 && a > 0)
-        ? 'That works out to ৳ ' + (p / a).toFixed(2) + ' per square foot.'
+        ? t('That works out to ৳ {n} per square foot.', { n: (p / a).toFixed(2) })
         : '';
     }
     price.addEventListener('input', draw);
@@ -575,7 +588,7 @@
         slides.forEach(function (s, n) {
           var b = document.createElement('button');
           b.type = 'button';
-          b.setAttribute('aria-label', 'Show picture ' + (n + 1));
+          b.setAttribute('aria-label', t('Show picture {n}', { n: n + 1 }));
           b.addEventListener('click', function () { go(n, true); });
           dots.appendChild(b);
           pips.push(b);
@@ -742,7 +755,7 @@
           if (g.title) {
             html += '<div class="grp"><span>' + esc(g.title) + '</span>' +
               (g.items[0].kind === 'recent'
-                ? '<button type="button" data-clear>Clear</button>' : '') +
+                ? '<button type="button" data-clear>' + t('Clear') + '</button>' : '') +
               '</div>';
           }
           g.items.forEach(function (it) {
@@ -754,7 +767,7 @@
           });
         });
         panel.innerHTML = html ||
-          '<div class="none">Nothing matches that yet. Press enter to search anyway.</div>';
+          '<div class="none">' + t('Nothing matches that yet. Press enter to search anyway.') + '</div>';
         links = $$('a', panel);
         highlight(-1);
         open();
@@ -772,7 +785,7 @@
               }
             }).then(function () {
               cache = {};
-              panel.innerHTML = '<div class="none">Recent searches cleared.</div>';
+              panel.innerHTML = '<div class="none">' + t('Recent searches cleared.') + '</div>';
               links = [];
             }).catch(function () {});
           });
@@ -843,8 +856,8 @@
       var n = picked.length;
       if (count) {
         count.textContent = n
-          ? n + ' listing' + (n === 1 ? '' : 's') + ' selected'
-          : 'Select listings to act on several at once';
+          ? t(n === 1 ? '{n} listing selected' : '{n} listings selected', { n: n })
+          : t('Select listings to act on several at once');
       }
       bar.classList.toggle('idle', n === 0);
       if (all) {
@@ -869,19 +882,19 @@
         var n = boxes.filter(function (b) { return b.checked; }).length;
         if (!n) {
           e.preventDefault();
-          toast('Tick the listings you want to act on first.', 'warn');
+          toast(t('Tick the listings you want to act on first.'), 'warn');
           return;
         }
         if (btn.getAttribute('data-bulk-do') === 'reject' &&
             reason && !reason.value.trim()) {
           e.preventDefault();
           reason.focus();
-          toast('Sending listings back needs a reason.', 'warn');
+          toast(t('Sending listings back needs a reason.'), 'warn');
           return;
         }
         var what = btn.getAttribute('data-bulk-do') === 'approve'
-          ? 'Publish ' + n + ' listing' + (n === 1 ? '' : 's') + '?'
-          : 'Send ' + n + ' listing' + (n === 1 ? '' : 's') + ' back to their owners?';
+          ? t(n === 1 ? 'Publish {n} listing?' : 'Publish {n} listings?', { n: n })
+          : t(n === 1 ? 'Send {n} listing back to its owner?' : 'Send {n} listings back to their owners?', { n: n });
         if (!window.confirm(what)) e.preventDefault();
       });
     });
@@ -962,9 +975,9 @@
 
   function taka(n) {
     n = Math.round(n);
-    if (n >= 10000000) return (n / 10000000).toFixed(2).replace(/\.?0+$/, '') + ' crore';
-    if (n >= 100000) return (n / 100000).toFixed(2).replace(/\.?0+$/, '') + ' lakh';
-    return n.toLocaleString('en-IN');
+    if (n >= 10000000) return num((n / 10000000).toFixed(2).replace(/\.?0+$/, '')) + ' ' + t('crore');
+    if (n >= 100000) return num((n / 100000).toFixed(2).replace(/\.?0+$/, '')) + ' ' + t('lakh');
+    return num(n.toLocaleString('en-IN'));
   }
 
   function wireStrips() {
@@ -1073,7 +1086,7 @@
       var n = Math.max(1, Number(years.value) || 1) * 12;
       var emi = r ? loan * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : loan / n;
       out.textContent = sign + ' ' + taka(emi);
-      loanOut.textContent = 'on a loan of ' + sign + ' ' + taka(loan);
+      loanOut.textContent = t('on a loan of {sum}', { sum: sign + ' ' + taka(loan) });
     }
     [down, rate, years].forEach(function (el) { el.addEventListener('input', update); });
     update();
@@ -1111,12 +1124,12 @@
       points.forEach(function (p) {
         var icon = L.divIcon({
           className: '', iconSize: null,
-          html: '<span class="map-pin ' + (p.on === 'sale' ? 'sale' : '') + '">' + escapeHtml(p.price) + '</span>'
+          html: '<span class="map-pin ' + (p.on === 'sale' ? 'sale' : '') + '">' + escapeHtml(num(p.price)) + '</span>'
         });
         var pop = '<a class="map-pop" href="' + escapeHtml(p.url) + '">' +
           (p.img ? '<img src="' + escapeHtml(p.img) + '" alt="">' : '') +
           '<span><b>' + escapeHtml(p.title) + '</b><span>' + escapeHtml(p.area) + '</span>' +
-          '<em>' + escapeHtml(p.price) + ' ' + escapeHtml(p.unit) + '</em></span></a>';
+          '<em>' + escapeHtml(num(p.price)) + ' ' + escapeHtml(t(p.unit)) + '</em></span></a>';
         var marker = L.marker([p.lat, p.lng], { icon: icon }).addTo(map).bindPopup(pop);
         markers[p.id] = marker;
         marker.on('popupopen', function () { pick(p.id); });
@@ -1132,7 +1145,7 @@
       if (bounds.length) map.fitBounds(bounds, { padding: [48, 48], maxZoom: 14 });
       else map.setView([23.8103, 90.4125], 12);
     } else if (el) {
-      el.innerHTML = '<div class="map-fallback">The map could not load. Check your connection, or use the grid view.</div>';
+      el.innerHTML = '<div class="map-fallback">' + t('The map could not load. Check your connection, or use the grid view.') + '</div>';
     }
     var mini = document.getElementById('miniMap');
     if (mini && L) {
@@ -1141,7 +1154,7 @@
       tiles(m);
       L.circle(ll, { radius: 650, color: '#B83C16', weight: 2, fillColor: '#B83C16', fillOpacity: .14 }).addTo(m);
     } else if (mini) {
-      mini.innerHTML = '<div class="map-fallback">The map could not load right now.</div>';
+      mini.innerHTML = '<div class="map-fallback">' + t('The map could not load right now.') + '</div>';
     }
   }
 

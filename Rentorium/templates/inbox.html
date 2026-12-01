@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
-{% block title %}Inbox &middot; {{ SITE_NAME }}{% endblock %}
+{% block title %}{% blocktranslate %}Inbox &middot; {{ SITE_NAME }}{% endblocktranslate %}{% endblock %}
 {% block body %}
 <main class="wrap-md section">
-  <h1>Inbox</h1>
-  <p class="muted">Every conversation is tied to one property, so nothing gets mixed up.</p>
+  <h1>{% translate "Inbox" %}</h1>
+  <p class="muted">{% translate "Every conversation is tied to one property, so nothing gets mixed up." %}</p>
 
   <div class="card">
     {% for r in rows %}
@@ -12,7 +12,7 @@
           {{ r.other.initials }}</span>
         <span class="body">
           <span class="t">{{ r.other.name }}
-            {% if r.unread %}<span class="badge badge-pending">{{ r.unread }} new</span>{% endif %}
+            {% if r.unread %}<span class="badge badge-pending">{% blocktranslate with unread=r.unread %}{{ unread }} new{% endblocktranslate %}</span>{% endif %}
           </span>
           <span class="s">{{ r.thread.property.Property_Name|truncatechars:44 }}</span>
           {% if r.last %}
@@ -24,9 +24,9 @@
     {% empty %}
       <div class="empty">
         <div class="big">{% icon "mail" %}</div>
-        <h3>No conversations yet</h3>
-        <p class="muted">Message an owner from any listing and the thread appears here.</p>
-        <a class="btn btn-primary" href="{% url 'property_list' %}">Browse properties</a>
+        <h3>{% translate "No conversations yet" %}</h3>
+        <p class="muted">{% translate "Message an owner from any listing and the thread appears here." %}</p>
+        <a class="btn btn-primary" href="{% url 'property_list' %}">{% translate "Browse properties" %}</a>
       </div>
     {% endfor %}
   </div>

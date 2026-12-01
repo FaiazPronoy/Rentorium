@@ -1,0 +1,2166 @@
+# Bangla for Rentorium. After editing, run: python ../tools/compile_bn.py
+msgid ""
+msgstr ""
+"Language: bn\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Page not found &middot; %(SITE_NAME)s"
+msgstr "পেজটি পাওয়া যায়নি &middot; %(SITE_NAME)s"
+
+msgid "We cannot find that page"
+msgstr "পেজটি খুঁজে পাওয়া যায়নি"
+
+msgid "It may have been taken down, or it may not be yours to look at."
+msgstr "হয়তো সরিয়ে ফেলা হয়েছে, অথবা এটি আপনার দেখার জন্য নয়।"
+
+msgid "Back to home"
+msgstr "হোমে ফিরে যান"
+
+msgid "Browse properties"
+msgstr "প্রপার্টি দেখুন"
+
+msgid "Something went wrong &middot; %(SITE_NAME)s"
+msgstr "কিছু একটা সমস্যা হয়েছে &middot; %(SITE_NAME)s"
+
+msgid "Something went wrong"
+msgstr "কিছু একটা সমস্যা হয়েছে"
+
+msgid "The server had a problem. Please try again in a moment."
+msgstr "সার্ভারে সমস্যা হয়েছে। একটু পরে আবার চেষ্টা করুন।"
+
+msgid "Users"
+msgstr "ব্যবহারকারী"
+
+msgid "Reported listings"
+msgstr "রিপোর্ট করা লিস্টিং"
+
+msgid "Export"
+msgstr "এক্সপোর্ট"
+
+msgid "All listings"
+msgstr "সব লিস্টিং"
+
+msgid "Listings waiting"
+msgstr "অপেক্ষমাণ লিস্টিং"
+
+msgid "Contact enquiries"
+msgstr "যোগাযোগের বার্তা"
+
+msgid "Moderation log"
+msgstr "সিদ্ধান্তের লগ"
+
+msgid "Customer reviews"
+msgstr "গ্রাহকদের রিভিউ"
+
+msgid "Contact"
+msgstr "যোগাযোগ"
+
+msgid "Find a place"
+msgstr "বাসা খুঁজুন"
+
+msgid "Terms of use"
+msgstr "ব্যবহারের শর্ত"
+
+msgid "Privacy and legal"
+msgstr "গোপনীয়তা ও আইনি তথ্য"
+
+msgid "Browse by category"
+msgstr "ধরন অনুযায়ী দেখুন"
+
+msgid "Email us"
+msgstr "ইমেইল করুন"
+
+msgid "Call us"
+msgstr "কল করুন"
+
+msgid "Places to rent"
+msgstr "ভাড়ার জায়গা"
+
+msgid "Places to buy"
+msgstr "কেনার জায়গা"
+
+msgid "Newest listings"
+msgstr "নতুন লিস্টিং"
+
+msgid "List with us"
+msgstr "লিস্টিং দিন"
+
+msgid "Add a property"
+msgstr "প্রপার্টি যোগ করুন"
+
+msgid "Manage my listings"
+msgstr "আমার লিস্টিং সামলান"
+
+msgid "How approval works"
+msgstr "যাচাই যেভাবে হয়"
+
+msgid "Company"
+msgstr "প্রতিষ্ঠান"
+
+msgid "About us"
+msgstr "আমাদের সম্পর্কে"
+
+msgid "%(SITE_NAME)s. A student project. The listings are sample data."
+msgstr "%(SITE_NAME)s. এটি একটি স্টুডেন্ট প্রজেক্ট। লিস্টিংগুলো নমুনা ডেটা।"
+
+msgid "Made in Dhaka by Faiaz Abrar Zaman Pronoy, Sinthia Khandoker and Md. Jahirul Islam Zishan"
+msgstr "ঢাকায় তৈরি করেছেন ফাইয়াজ আবরার জামান প্রণয়, সিনথিয়া খন্দকার ও মো. জাহিরুল ইসলাম জিসান"
+
+msgid "Switch to dark theme"
+msgstr "ডার্ক থিম চালু করুন"
+
+msgid "Switch to light theme"
+msgstr "লাইট থিম চালু করুন"
+
+msgid "Approval queue"
+msgstr "অনুমোদনের তালিকা"
+
+msgid "Platform stats"
+msgstr "প্ল্যাটফর্মের পরিসংখ্যান"
+
+msgid "About"
+msgstr "আমাদের কথা"
+
+msgid "Visits"
+msgstr "ভিজিট"
+
+msgid "Compare"
+msgstr "তুলনা"
+
+msgid "Browse"
+msgstr "প্রপার্টি"
+
+msgid "My profile"
+msgstr "আমার প্রোফাইল"
+
+msgid "Land"
+msgstr "জমি"
+
+msgid "My listings"
+msgstr "আমার লিস্টিং"
+
+msgid "Notifications"
+msgstr "নোটিফিকেশন"
+
+msgid "Sign in"
+msgstr "সাইন ইন"
+
+msgid "Saved"
+msgstr "সেভ করা"
+
+msgid "Saved searches"
+msgstr "সেভ করা সার্চ"
+
+msgid "%(SITE_NAME)s, home"
+msgstr "%(SITE_NAME)s, হোম"
+
+msgid "Search listings"
+msgstr "লিস্টিং খুঁজুন"
+
+msgid "Where do you want to live?"
+msgstr "কোথায় থাকতে চান?"
+
+msgid "Open the menu"
+msgstr "মেনু খুলুন"
+
+msgid "Messages"
+msgstr "মেসেজ"
+
+msgid "Console"
+msgstr "কনসোল"
+
+msgid "List your place"
+msgstr "লিস্টিং দিন"
+
+msgid "Dashboard"
+msgstr "ড্যাশবোর্ড"
+
+msgid "People"
+msgstr "মানুষ"
+
+msgid "Sign out"
+msgstr "সাইন আউট"
+
+msgid "Join free"
+msgstr "ফ্রি যোগ দিন"
+
+msgid "To rent"
+msgstr "ভাড়া"
+
+msgid "To buy"
+msgstr "কেনা"
+
+msgid "Residential"
+msgstr "আবাসিক"
+
+msgid "Commercial"
+msgstr "বাণিজ্যিক"
+
+msgid "All categories"
+msgstr "সব ধরন"
+
+msgid "Pagination"
+msgstr "পেজ নম্বর"
+
+msgid "Previous page"
+msgstr "আগের পেজ"
+
+msgid "Previous"
+msgstr "আগের"
+
+msgid "Next page"
+msgstr "পরের পেজ"
+
+msgid "Next"
+msgstr "পরের"
+
+msgid "Page %(number)s of %(num_pages)s"
+msgstr "পেজ %(number)s, মোট %(num_pages)s"
+
+msgid "Taken"
+msgstr "আর খালি নেই"
+
+msgid "Papers checked"
+msgstr "কাগজ যাচাই করা"
+
+msgid "Comparing"
+msgstr "তুলনায় আছে"
+
+msgid "%(Property_Name)s, photo %(counter)s"
+msgstr "%(Property_Name)s, ছবি %(counter)s"
+
+msgid "Previous photo"
+msgstr "আগের ছবি"
+
+msgid "Next photo"
+msgstr "পরের ছবি"
+
+msgid "For sale"
+msgstr "বিক্রির জন্য"
+
+msgid "Papers checked by an agent"
+msgstr "একজন এজেন্ট কাগজ যাচাই করেছেন"
+
+msgid "In your comparison"
+msgstr "আপনার তুলনায় আছে"
+
+msgid "Add to comparison"
+msgstr "তুলনায় যোগ করুন"
+
+msgid "Save this place"
+msgstr "এই জায়গাটি সেভ করুন"
+
+msgid "%(rating_count)s review%(s)s"
+msgstr "%(rating_count)sটি রিভিউ"
+
+msgid "New"
+msgstr "নতুন"
+
+msgid "%(CURRENCY_SIGN)s&nbsp;%(price_per_sqft)s/sq ft"
+msgstr "%(CURRENCY_SIGN)s&nbsp;%(price_per_sqft)s/বর্গফুট"
+
+msgid "About us &middot; %(SITE_NAME)s"
+msgstr "আমাদের সম্পর্কে &middot; %(SITE_NAME)s"
+
+msgid "About Rentorium"
+msgstr "Rentorium সম্পর্কে"
+
+msgid "Rentorium is a platform to rent or buy homes, offices and land in Bangladesh. Owners list their property, an agent checks it, and people can search, book a viewing and message the owner in one place."
+msgstr "Rentorium-এ বাংলাদেশে বাসা, অফিস ও জমি ভাড়া নেওয়া বা কেনা যায়। মালিক প্রপার্টির তথ্য দেন, একজন এজেন্ট যাচাই করেন, আর আপনি এক জায়গাতেই খোঁজা, ভিজিট বুক করা ও মালিককে মেসেজ দেওয়ার কাজ সারতে পারেন।"
+
+msgid "Live listings"
+msgstr "চালু লিস্টিং"
+
+msgid "Areas covered"
+msgstr "এলাকা"
+
+msgid "Owners listing"
+msgstr "মালিক লিস্টিং দিয়েছেন"
+
+msgid "How Rentorium works"
+msgstr "Rentorium যেভাবে কাজ করে"
+
+msgid "Every listing is checked"
+msgstr "প্রতিটি লিস্টিং যাচাই করা হয়"
+
+msgid "Someone on our team reads the details and looks at the ownership paper before a property is published. Nothing goes live automatically."
+msgstr "প্রকাশের আগে আমাদের টিমের একজন তথ্য পড়েন ও মালিকানার কাগজ দেখেন। কোনো কিছুই আপনা-আপনি প্রকাশ হয় না।"
+
+msgid "Viewings are booked online"
+msgstr "ভিজিট বুক হয় অনলাইনে"
+
+msgid "Pick a date and time, and the owner confirms it. The same slot cannot be booked twice."
+msgstr "তারিখ ও সময় বেছে নিন, মালিক নিশ্চিত করবেন। একই সময় দুবার বুক করা যায় না।"
+
+msgid "Private papers stay private"
+msgstr "ব্যক্তিগত কাগজ গোপন থাকে"
+
+msgid "Ownership documents are visible only to the owner and to a verified member of our team. They are never served from a public address."
+msgstr "মালিকানার কাগজ দেখতে পান শুধু মালিক ও আমাদের টিমের একজন ভেরিফায়েড সদস্য। কোনো পাবলিক ঠিকানা থেকে তা খোলা যায় না।"
+
+msgid "Fair reviews"
+msgstr "ন্যায্য রিভিউ"
+
+msgid "Each person can review a property once, and owners cannot review their own listings."
+msgstr "একজন একটি প্রপার্টির রিভিউ একবারই দিতে পারেন, আর মালিক নিজের লিস্টিংয়ে রিভিউ দিতে পারেন না।"
+
+msgid "Who we build for"
+msgstr "যাদের জন্য তৈরি"
+
+msgid "Renters and buyers looking for a place, owners who want to list a property, and agents who check listings before they go live."
+msgstr "যাঁরা ভাড়া বা কেনার জায়গা খুঁজছেন, যে মালিকেরা প্রপার্টির লিস্টিং দিতে চান, আর যে এজেন্টরা প্রকাশের আগে লিস্টিং যাচাই করেন।"
+
+msgid "Where to find us"
+msgstr "আমাদের ঠিকানা"
+
+msgid "We reply within one working day"
+msgstr "এক কর্মদিবসের মধ্যে উত্তর দিই"
+
+msgid "List a property &middot; %(SITE_NAME)s"
+msgstr "প্রপার্টি লিস্টিং দিন &middot; %(SITE_NAME)s"
+
+msgid "What are you listing?"
+msgstr "কীসের লিস্টিং দিচ্ছেন?"
+
+msgid "Pick a type and we will ask only for the details that matter to it."
+msgstr "ধরন বেছে নিন, শুধু দরকারি তথ্যটুকুই চাইব।"
+
+msgid "Flats, houses, duplexes"
+msgstr "ফ্ল্যাট, বাড়ি, ডুপ্লেক্স"
+
+msgid "Offices, shops, warehouses"
+msgstr "অফিস, দোকান, গুদাম"
+
+msgid "Plots and farmland"
+msgstr "প্লট ও কৃষিজমি"
+
+msgid "Continue"
+msgstr "এগিয়ে যান"
+
+msgid "Before you start"
+msgstr "শুরু করার আগে"
+
+msgid "Have a few clear photos ready. Listings with photos get far more views."
+msgstr "কয়েকটি পরিষ্কার ছবি হাতে রাখুন। ছবি থাকলে লিস্টিং অনেক বেশি মানুষ দেখেন।"
+
+msgid "Upload the ownership paper if you have it. Verified owners rank higher."
+msgstr "থাকলে মালিকানার কাগজ আপলোড করুন। ভেরিফায়েড মালিকের লিস্টিং ওপরে থাকে।"
+
+msgid "An agent checks every listing before it goes live, usually within a day."
+msgstr "প্রকাশের আগে একজন এজেন্ট প্রতিটি লিস্টিং যাচাই করেন, সাধারণত এক দিনের মধ্যে।"
+
+msgid "You already have %(my_count)s listing%(s)s."
+msgstr "আপনার %(my_count)sটি লিস্টিং আছে।"
+
+msgid "Manage them"
+msgstr "সেগুলো সামলান"
+
+msgid "Add a %(type_label)s property &middot; %(SITE_NAME)s"
+msgstr "%(type_label)s প্রপার্টি যোগ করুন &middot; %(SITE_NAME)s"
+
+msgid "New %(type_label)s listing"
+msgstr "নতুন লিস্টিং: %(type_label)s"
+
+msgid "Fields marked * are required."
+msgstr "* দেওয়া ঘরগুলো পূরণ করতেই হবে।"
+
+msgid "Change type"
+msgstr "ধরন বদলান"
+
+msgid "Please fix the highlighted fields below."
+msgstr "চিহ্নিত ঘরগুলো ঠিক করুন।"
+
+msgid "The basics"
+msgstr "মূল তথ্য"
+
+msgid "Money"
+msgstr "টাকা-পয়সা"
+
+msgid "%(negotiable)s Price is negotiable"
+msgstr "%(negotiable)s দাম আলোচনা সাপেক্ষ"
+
+msgid "Where it is"
+msgstr "কোথায় অবস্থিত"
+
+msgid "About the %(type_label)s"
+msgstr "বিস্তারিত: %(type_label)s"
+
+msgid "What is included"
+msgstr "যা যা থাকছে"
+
+msgid "Photos and papers"
+msgstr "ছবি ও কাগজপত্র"
+
+msgid "More photos"
+msgstr "আরও ছবি"
+
+msgid "Up to 8 photos, 5 MB each. The first one becomes the cover."
+msgstr "সর্বোচ্চ ৮টি ছবি, প্রতিটি ৫ এমবি। প্রথমটি কভার হবে।"
+
+msgid "Only you and a verified agent can open the ownership paper. It is never shown on the public page."
+msgstr "মালিকানার কাগজ শুধু আপনি ও একজন ভেরিফায়েড এজেন্ট খুলতে পারেন। পাবলিক পেজে কখনো দেখানো হয় না।"
+
+msgid "Submit for approval"
+msgstr "অনুমোদনের জন্য জমা দিন"
+
+msgid "Agent console &middot; %(SITE_NAME)s"
+msgstr "এজেন্ট কনসোল &middot; %(SITE_NAME)s"
+
+msgid "%(pending)s waiting &middot; you have handled %(my_actions_today)s today."
+msgstr "%(pending)sটি অপেক্ষায় &middot; আজ আপনি %(my_actions_today)sটির কাজ সেরেছেন।"
+
+msgid "Showing the 40 oldest."
+msgstr "সবচেয়ে পুরোনো ৪০টি দেখানো হচ্ছে।"
+
+msgid "Reports"
+msgstr "রিপোর্ট"
+
+msgid "Enquiries"
+msgstr "বার্তা"
+
+msgid "Decision log"
+msgstr "সিদ্ধান্তের লগ"
+
+msgid "Waiting"
+msgstr "অপেক্ষমাণ"
+
+msgid "Live"
+msgstr "চালু"
+
+msgid "Open reports"
+msgstr "খোলা রিপোর্ট"
+
+msgid "Suspended accounts"
+msgstr "স্থগিত অ্যাকাউন্ট"
+
+msgid "Search the queue"
+msgstr "তালিকায় খুঁজুন"
+
+msgid "Title, area or owner"
+msgstr "শিরোনাম, এলাকা বা মালিক"
+
+msgid "Search"
+msgstr "খুঁজুন"
+
+msgid "Clear"
+msgstr "মুছুন"
+
+msgid "Select all"
+msgstr "সব বাছুন"
+
+msgid "Select listings to act on several at once"
+msgstr "একসঙ্গে কয়েকটির সিদ্ধান্ত নিতে লিস্টিং বাছুন"
+
+msgid "Reason, if sending back"
+msgstr "ফেরত পাঠালে কারণ লিখুন"
+
+msgid "Approve selected"
+msgstr "বাছাইগুলো অনুমোদন করুন"
+
+msgid "Send selected back"
+msgstr "বাছাইগুলো ফেরত পাঠান"
+
+msgid "Select for a bulk decision"
+msgstr "একসঙ্গে সিদ্ধান্তের জন্য বাছুন"
+
+msgid "Select %(Property_Name)s"
+msgstr "%(Property_Name)s বাছুন"
+
+msgid "%(count)s photo%(s)s"
+msgstr "%(count)sটি ছবি"
+
+msgid "For %(get_Property_on_display)s"
+msgstr "%(get_Property_on_display)s"
+
+msgid "Has papers"
+msgstr "কাগজ আছে"
+
+msgid "No papers"
+msgstr "কাগজ নেই"
+
+msgid "Check: %(text)s."
+msgstr "দেখে নিন: %(text)s।"
+
+msgid "By"
+msgstr "মালিক"
+
+msgid "verified"
+msgstr "ভেরিফায়েড"
+
+msgid "&middot; submitted %(created_at)s ago &middot; %(listing_count)s listing%(s)s total"
+msgstr "&middot; %(created_at)s আগে জমা &middot; মোট %(listing_count)sটি লিস্টিং"
+
+msgid "Open the listing"
+msgstr "লিস্টিং খুলুন"
+
+msgid "Check the papers"
+msgstr "কাগজ দেখুন"
+
+msgid "Approve and publish"
+msgstr "অনুমোদন করে প্রকাশ করুন"
+
+msgid "Send back"
+msgstr "ফেরত পাঠান"
+
+msgid "The queue is clear"
+msgstr "তালিকা খালি"
+
+msgid "Nothing is waiting for a decision."
+msgstr "সিদ্ধান্তের অপেক্ষায় কিছু নেই।"
+
+msgid "See the platform stats"
+msgstr "প্ল্যাটফর্মের পরিসংখ্যান দেখুন"
+
+msgid "Recent decisions"
+msgstr "সাম্প্রতিক সিদ্ধান্ত"
+
+msgid "Full log"
+msgstr "পুরো লগ"
+
+msgid "Send this back"
+msgstr "এটি ফেরত পাঠান"
+
+msgid "What needs to change?"
+msgstr "কী বদলাতে হবে?"
+
+msgid "The photos do not match the description, and the ownership paper is missing."
+msgstr "ছবির সঙ্গে বর্ণনা মেলে না, মালিকানার কাগজও নেই।"
+
+msgid "The owner sees this word for word, so be specific and civil."
+msgstr "মালিক হুবহু এই লেখাটাই দেখবেন, তাই স্পষ্ট ও ভদ্রভাবে লিখুন।"
+
+msgid "Cancel"
+msgstr "বাতিল"
+
+msgid "Send it back"
+msgstr "ফেরত পাঠান"
+
+msgid "Enquiries &middot; %(SITE_NAME)s"
+msgstr "বার্তা &middot; %(SITE_NAME)s"
+
+msgid "Contact form enquiries"
+msgstr "যোগাযোগ ফর্মের বার্তা"
+
+msgid "%(new)s new &middot; %(answered)s answered"
+msgstr "%(new)sটি নতুন &middot; %(answered)sটির উত্তর দেওয়া হয়েছে"
+
+msgid "Back to the queue"
+msgstr "তালিকায় ফিরুন"
+
+msgid "<strong>Replied:</strong> %(reply)s"
+msgstr "<strong>উত্তর:</strong> %(reply)s"
+
+msgid "Write the reply you are sending them."
+msgstr "যে উত্তর পাঠাবেন তা লিখুন।"
+
+msgid "Save the reply and close"
+msgstr "উত্তর সেভ করে বন্ধ করুন"
+
+msgid "Nothing in this bucket."
+msgstr "এখানে কিছু নেই।"
+
+msgid "Decision log &middot; %(SITE_NAME)s"
+msgstr "সিদ্ধান্তের লগ &middot; %(SITE_NAME)s"
+
+msgid "Every moderation decision, kept for good."
+msgstr "প্রতিটি সিদ্ধান্ত, স্থায়ীভাবে রাখা।"
+
+msgid "Agent"
+msgstr "এজেন্ট"
+
+msgid "Everyone"
+msgstr "সবাই"
+
+msgid "Action"
+msgstr "কাজ"
+
+msgid "Any action"
+msgstr "যেকোনো কাজ"
+
+msgid "When"
+msgstr "কখন"
+
+msgid "Reason"
+msgstr "কারণ"
+
+msgid "(account)"
+msgstr "(অ্যাকাউন্ট)"
+
+msgid "removed record"
+msgstr "মুছে ফেলা রেকর্ড"
+
+msgid "Nothing recorded yet."
+msgstr "এখনো কিছু নেই।"
+
+msgid "Reported listings &middot; %(SITE_NAME)s"
+msgstr "রিপোর্ট করা লিস্টিং &middot; %(SITE_NAME)s"
+
+msgid "%(open)s open &middot; %(upheld)s upheld &middot; %(dismissed)s dismissed."
+msgstr "%(open)sটি খোলা &middot; %(upheld)sটি সঠিক &middot; %(dismissed)sটি খারিজ।"
+
+msgid "Export CSV"
+msgstr "CSV নামান"
+
+msgid "Status"
+msgstr "অবস্থা"
+
+msgid "All"
+msgstr "সব"
+
+msgid "Any reason"
+msgstr "যেকোনো কারণ"
+
+msgid "Filter"
+msgstr "ফিল্টার করুন"
+
+msgid "Listing is %(get_status_display)s"
+msgstr "লিস্টিংয়ের অবস্থা: %(get_status_display)s"
+
+msgid "Reported by"
+msgstr "রিপোর্ট করেছেন"
+
+msgid "a removed account"
+msgstr "মুছে ফেলা অ্যাকাউন্ট"
+
+msgid "&middot; %(created_at)s &middot; owner"
+msgstr "&middot; %(created_at)s &middot; মালিক"
+
+msgid "removed"
+msgstr "মুছে ফেলা"
+
+msgid "%(get_status_display)s by %(name)s &middot; %(handled_at)s"
+msgstr "%(get_status_display)s, সিদ্ধান্ত %(name)s &middot; %(handled_at)s"
+
+msgid "Uphold and take down"
+msgstr "রিপোর্ট সঠিক, লিস্টিং নামান"
+
+msgid "Dismiss the report"
+msgstr "রিপোর্ট খারিজ করুন"
+
+msgid "Nothing to look at"
+msgstr "দেখার কিছু নেই"
+
+msgid "No report matches those filters."
+msgstr "এই ফিল্টারে কোনো রিপোর্ট মেলেনি।"
+
+msgid "Resolve this report"
+msgstr "রিপোর্টের নিষ্পত্তি করুন"
+
+msgid "Note for the log"
+msgstr "লগের জন্য নোট"
+
+msgid "Checked the deed against the listing; the address does not exist."
+msgstr "দলিলের সঙ্গে লিস্টিং মিলিয়েছি; ঠিকানাটির অস্তিত্ব নেই।"
+
+msgid "An upheld report shows this to the owner as the reason."
+msgstr "রিপোর্ট সঠিক হলে মালিক এটিকে কারণ হিসেবে দেখবেন।"
+
+msgid "Confirm"
+msgstr "নিশ্চিত করুন"
+
+msgid "Platform stats &middot; %(SITE_NAME)s"
+msgstr "প্ল্যাটফর্মের পরিসংখ্যান &middot; %(SITE_NAME)s"
+
+msgid "Listings"
+msgstr "লিস্টিং"
+
+msgid "%(live)s live"
+msgstr "%(live)sটি চালু"
+
+msgid "%(owners)s listing something"
+msgstr "%(owners)s জন লিস্টিং দিয়েছেন"
+
+msgid "Page views"
+msgstr "পেজ ভিউ"
+
+msgid "Visit requests"
+msgstr "ভিজিটের অনুরোধ"
+
+msgid "%(accepted)s accepted"
+msgstr "%(accepted)sটি গৃহীত"
+
+msgid "Saves"
+msgstr "সেভ"
+
+msgid "Reviews"
+msgstr "রিভিউ"
+
+msgid "%(avg_rating)s average"
+msgstr "গড় %(avg_rating)s"
+
+msgid "Open enquiries"
+msgstr "খোলা বার্তা"
+
+msgid "Handle them"
+msgstr "উত্তর দিন"
+
+msgid "Page views, last 14 days"
+msgstr "পেজ ভিউ, গত ১৪ দিন"
+
+msgid "Busiest listings"
+msgstr "সবচেয়ে বেশি দেখা লিস্টিং"
+
+msgid "Property"
+msgstr "প্রপার্টি"
+
+msgid "Area"
+msgstr "এলাকা"
+
+msgid "Price"
+msgstr "দাম"
+
+msgid "Views"
+msgstr "ভিউ"
+
+msgid "Nothing yet."
+msgstr "এখনো কিছু নেই।"
+
+msgid "By type"
+msgstr "ধরন অনুযায়ী"
+
+msgid "average %(CURRENCY_SIGN)s %(avg_price)s"
+msgstr "গড় %(CURRENCY_SIGN)s %(avg_price)s"
+
+msgid "By area"
+msgstr "এলাকা অনুযায়ী"
+
+msgid "average %(CURRENCY_SIGN)s %(avg)s"
+msgstr "গড় %(CURRENCY_SIGN)s %(avg)s"
+
+msgid "No live listings yet."
+msgstr "এখনো কোনো চালু লিস্টিং নেই।"
+
+msgid "New sign ups, 6 months"
+msgstr "নতুন অ্যাকাউন্ট, ৬ মাস"
+
+msgid "Users &middot; %(SITE_NAME)s"
+msgstr "ব্যবহারকারী &middot; %(SITE_NAME)s"
+
+msgid "%(total)s account%(s)s"
+msgstr "%(total)sটি অ্যাকাউন্ট"
+
+msgid ", %(suspended)s suspended"
+msgstr ", %(suspended)sটি স্থগিত"
+
+msgid "Name, email or phone"
+msgstr "নাম, ইমেইল বা ফোন"
+
+msgid "Role"
+msgstr "ভূমিকা"
+
+msgid "Any role"
+msgstr "যেকোনো ভূমিকা"
+
+msgid "Standing"
+msgstr "অবস্থা"
+
+msgid "Active only"
+msgstr "শুধু সক্রিয়"
+
+msgid "Suspended only"
+msgstr "শুধু স্থগিত"
+
+msgid "Person"
+msgstr "ব্যক্তি"
+
+msgid "Joined"
+msgstr "যোগ দিয়েছেন"
+
+msgid "agent"
+msgstr "এজেন্ট"
+
+msgid "Suspended %(suspended_at)s"
+msgstr "স্থগিত %(suspended_at)s"
+
+msgid "Let %(name)s back in? Their listings go live again."
+msgstr "%(name)s-কে ফিরিয়ে আনবেন? তাঁর লিস্টিং আবার চালু হবে।"
+
+msgid "Reinstate"
+msgstr "ফিরিয়ে আনুন"
+
+msgid "Suspend"
+msgstr "স্থগিত করুন"
+
+msgid "No users match."
+msgstr "কোনো ব্যবহারকারী মেলেনি।"
+
+msgid "Suspend this account"
+msgstr "অ্যাকাউন্ট স্থগিত করুন"
+
+msgid "They will not be able to sign in, and anything they have listed comes off the site until the suspension is lifted. Nothing is deleted."
+msgstr "স্থগিত থাকা পর্যন্ত তিনি সাইন ইন করতে পারবেন না, তাঁর লিস্টিংও সাইটে থাকবে না। কিছুই মুছে যায় না।"
+
+msgid "Why?"
+msgstr "কেন?"
+
+msgid "Three fake listings for flats that do not exist, after a warning."
+msgstr "সতর্ক করার পরও তিনটি অস্তিত্বহীন ফ্ল্যাটের ভুয়া লিস্টিং।"
+
+msgid "The person is shown this when they try to sign in."
+msgstr "সাইন ইন করতে গেলে তিনি এটি দেখবেন।"
+
+msgid "Suspend the account"
+msgstr "অ্যাকাউন্টটি স্থগিত করুন"
+
+msgid "Back to %(SITE_NAME)s"
+msgstr "%(SITE_NAME)s-এ ফিরে যান"
+
+msgid "%(SITE_NAME)s | Homes, Offices and Land to Rent or Buy"
+msgstr "%(SITE_NAME)s | ভাড়া ও কেনার জন্য বাসা, অফিস ও জমি"
+
+msgid "Skip to content"
+msgstr "মূল অংশে যান"
+
+msgid "%(compare_count)s propert%(s)s to compare"
+msgstr "তুলনার জন্য %(compare_count)sটি প্রপার্টি"
+
+msgid "Clear the comparison"
+msgstr "তুলনা মুছুন"
+
+msgid "Back to the top"
+msgstr "ওপরে ফিরে যান"
+
+msgid "Visits &middot; %(SITE_NAME)s"
+msgstr "ভিজিট &middot; %(SITE_NAME)s"
+
+msgid "Property visits"
+msgstr "প্রপার্টি ভিজিট"
+
+msgid "Requests you made, and requests people made to you."
+msgstr "আপনার করা অনুরোধ, আর আপনার কাছে আসা অনুরোধ।"
+
+msgid "To my places"
+msgstr "আমার প্রপার্টিতে"
+
+msgid "My requests"
+msgstr "আমার অনুরোধ"
+
+msgid "%(name)s wants to see"
+msgstr "%(name)s দেখতে চান"
+
+msgid "%(visit_date)s at %(visit_time)s &middot; ref %(reference)s"
+msgstr "%(visit_date)s, %(visit_time)s &middot; রেফ %(reference)s"
+
+msgid "Phone %(contact_no)s"
+msgstr "ফোন %(contact_no)s"
+
+msgid "Accept"
+msgstr "গ্রহণ করুন"
+
+msgid "Decline"
+msgstr "না করে দিন"
+
+msgid "Mark as done"
+msgstr "সম্পন্ন হয়েছে"
+
+msgid "Nobody has asked to visit your places yet."
+msgstr "এখনো কেউ আপনার জায়গা দেখতে চাননি।"
+
+msgid "Owner said: \"%(owner_response)s\""
+msgstr "মালিক বলেছেন: \"%(owner_response)s\""
+
+msgid "Owner phone %(contact_no)s"
+msgstr "মালিকের ফোন %(contact_no)s"
+
+msgid "Cancel this visit?"
+msgstr "ভিজিটটি বাতিল করবেন?"
+
+msgid "You have not booked any visits yet."
+msgstr "আপনি এখনো কোনো ভিজিট বুক করেননি।"
+
+msgid "Decline this visit"
+msgstr "ভিজিটটি না করে দিন"
+
+msgid "Say why, or suggest another time"
+msgstr "কারণ লিখুন, অথবা অন্য সময় বলুন"
+
+msgid "Sorry, that morning does not work. Would Saturday suit?"
+msgstr "দুঃখিত, ওই সকালে সম্ভব নয়। শনিবার হলে চলবে?"
+
+msgid "Keep it"
+msgstr "রেখে দিন"
+
+msgid "Change password &middot; %(SITE_NAME)s"
+msgstr "পাসওয়ার্ড বদলান &middot; %(SITE_NAME)s"
+
+msgid "Change password"
+msgstr "পাসওয়ার্ড বদলান"
+
+msgid "Back"
+msgstr "ফিরে যান"
+
+msgid "New password"
+msgstr "নতুন পাসওয়ার্ড"
+
+msgid "Side by side &middot; %(SITE_NAME)s"
+msgstr "পাশাপাশি তুলনা &middot; %(SITE_NAME)s"
+
+msgid "Home"
+msgstr "হোম"
+
+msgid "Side by side"
+msgstr "পাশাপাশি তুলনা"
+
+msgid "Up to four properties at a time."
+msgstr "একসঙ্গে সর্বোচ্চ চারটি প্রপার্টি।"
+
+msgid "Clear all"
+msgstr "সব মুছুন"
+
+msgid "Remove"
+msgstr "সরান"
+
+msgid "Open listing"
+msgstr "লিস্টিং খুলুন"
+
+msgid "A listing that has since been taken down is removed from this table automatically."
+msgstr "পরে নামিয়ে নেওয়া লিস্টিং এই টেবিল থেকে আপনা-আপনি সরে যায়।"
+
+msgid "Nothing to compare yet"
+msgstr "তুলনা করার কিছু নেই"
+
+msgid "Press <strong>Compare</strong> on any listing and it will appear here next to the others."
+msgstr "যেকোনো লিস্টিংয়ে <strong>তুলনা</strong> চাপুন, সেটি এখানে অন্যগুলোর পাশে দেখা যাবে।"
+
+msgid "Contact us &middot; %(SITE_NAME)s"
+msgstr "যোগাযোগ &middot; %(SITE_NAME)s"
+
+msgid "Get in touch"
+msgstr "যোগাযোগ করুন"
+
+msgid "A question the common questions page does not answer, or something that looks wrong? Write to us and a person will read it."
+msgstr "সাধারণ প্রশ্নের পেজে উত্তর নেই, বা কিছু ভুল মনে হচ্ছে? আমাদের লিখুন, একজন মানুষই পড়বেন।"
+
+msgid "Send message"
+msgstr "মেসেজ পাঠান"
+
+msgid "Other ways to reach us"
+msgstr "যোগাযোগের অন্য উপায়"
+
+msgid "Bangladesh"
+msgstr "বাংলাদেশ"
+
+msgid "Faster answers"
+msgstr "দ্রুত উত্তর"
+
+msgid "Read the common questions"
+msgstr "সাধারণ প্রশ্নগুলো পড়ুন"
+
+msgid "How to list a property"
+msgstr "যেভাবে লিস্টিং দেবেন"
+
+msgid "All conversations"
+msgstr "সব কথোপকথন"
+
+msgid "Open"
+msgstr "খুলুন"
+
+msgid "No messages yet."
+msgstr "এখনো কোনো মেসেজ নেই।"
+
+msgid "Send"
+msgstr "পাঠান"
+
+msgid "Dashboard &middot; %(SITE_NAME)s"
+msgstr "ড্যাশবোর্ড &middot; %(SITE_NAME)s"
+
+msgid "Hello, %(first_name)s"
+msgstr "স্বাগতম, %(first_name)s"
+
+msgid "Here is what is happening with your account."
+msgstr "আপনার অ্যাকাউন্টে যা যা হচ্ছে।"
+
+msgid "List a property"
+msgstr "প্রপার্টির লিস্টিং দিন"
+
+msgid "%(live)s live, %(pending)s waiting"
+msgstr "%(live)sটি চালু, %(pending)sটি অপেক্ষায়"
+
+msgid "Total views"
+msgstr "মোট ভিউ"
+
+msgid "Saved by others"
+msgstr "অন্যরা সেভ করেছেন"
+
+msgid "Places I saved"
+msgstr "আমি সেভ করেছি"
+
+msgid "Views across all your listings &middot; last 14 days"
+msgstr "আপনার সব লিস্টিংয়ের ভিউ &middot; গত ১৪ দিন"
+
+msgid "Viewing requests for your places"
+msgstr "আপনার জায়গা দেখার অনুরোধ"
+
+msgid "All visits"
+msgstr "সব ভিজিট"
+
+msgid "%(visit_date)s at %(visit_time)s"
+msgstr "%(visit_date)s, %(visit_time)s"
+
+msgid "No requests yet."
+msgstr "এখনো কোনো অনুরোধ নেই।"
+
+msgid "Your listings"
+msgstr "আপনার লিস্টিং"
+
+msgid "Manage all"
+msgstr "সব সামলান"
+
+msgid "%(Area)s &middot; %(CURRENCY_SIGN)s %(Price)s &middot; %(view_count)s view%(s)s"
+msgstr "%(Area)s &middot; %(CURRENCY_SIGN)s %(Price)s &middot; %(view_count)s ভিউ"
+
+msgid "You have not listed anything yet."
+msgstr "আপনি এখনো কোনো লিস্টিং দেননি।"
+
+msgid "List your first property"
+msgstr "প্রথম প্রপার্টির লিস্টিং দিন"
+
+msgid "Recent notifications"
+msgstr "সাম্প্রতিক নোটিফিকেশন"
+
+msgid "Conversations"
+msgstr "কথোপকথন"
+
+msgid "Inbox"
+msgstr "ইনবক্স"
+
+msgid "My visit requests"
+msgstr "আমার ভিজিটের অনুরোধ"
+
+msgid "You have not asked to see anything yet."
+msgstr "আপনি এখনো কিছু দেখতে চাননি।"
+
+msgid "Edit profile &middot; %(SITE_NAME)s"
+msgstr "প্রোফাইল সম্পাদনা &middot; %(SITE_NAME)s"
+
+msgid "Edit profile"
+msgstr "প্রোফাইল সম্পাদনা"
+
+msgid "Save changes"
+msgstr "পরিবর্তন সেভ করুন"
+
+msgid "Questions &middot; %(SITE_NAME)s"
+msgstr "প্রশ্ন &middot; %(SITE_NAME)s"
+
+msgid "Common questions"
+msgstr "সাধারণ প্রশ্ন"
+
+msgid "If yours is not here,"
+msgstr "আপনার প্রশ্নটি এখানে না থাকলে"
+
+msgid "write to us"
+msgstr "আমাদের লিখুন"
+
+msgid "No questions have been published yet."
+msgstr "এখনো কোনো প্রশ্ন প্রকাশ করা হয়নি।"
+
+msgid "Saved places &middot; %(SITE_NAME)s"
+msgstr "সেভ করা জায়গা &middot; %(SITE_NAME)s"
+
+msgid "Saved places"
+msgstr "সেভ করা জায়গা"
+
+msgid "%(favourites)s propert%(s)s kept for later."
+msgstr "পরে দেখার জন্য %(favourites)sটি প্রপার্টি রাখা আছে।"
+
+msgid "Find more"
+msgstr "আরও খুঁজুন"
+
+msgid "Nothing saved yet"
+msgstr "এখনো কিছু সেভ করা নেই"
+
+msgid "Listings you save appear here."
+msgstr "আপনি যা সেভ করবেন তা এখানে দেখা যাবে।"
+
+msgid "Inbox &middot; %(SITE_NAME)s"
+msgstr "ইনবক্স &middot; %(SITE_NAME)s"
+
+msgid "Every conversation is tied to one property, so nothing gets mixed up."
+msgstr "প্রতিটি কথোপকথন একটি প্রপার্টির সঙ্গে বাঁধা, তাই কিছু গুলিয়ে যায় না।"
+
+msgid "%(unread)s new"
+msgstr "%(unread)sটি নতুন"
+
+msgid "No conversations yet"
+msgstr "এখনো কোনো কথোপকথন নেই"
+
+msgid "Message an owner from any listing and the thread appears here."
+msgstr "যেকোনো লিস্টিং থেকে মালিককে মেসেজ দিন, কথোপকথন এখানে দেখা যাবে।"
+
+msgid "Find a flat, an office or a plot in Dhaka and beyond. Book a viewing and talk to the owner, all in one place."
+msgstr "ঢাকা ও আশপাশে ফ্ল্যাট, অফিস বা প্লট খুঁজুন। ভিজিট বুক করুন, মালিকের সঙ্গে কথা বলুন, সব এক জায়গায়।"
+
+msgid "Find a place to rent or buy"
+msgstr "ভাড়া বা কেনার জায়গা খুঁজুন"
+
+msgid "Flats, offices and plots in Bangladesh. Book a viewing and talk to the owner directly."
+msgstr "বাংলাদেশে ফ্ল্যাট, অফিস ও প্লট। ভিজিট বুক করুন, সরাসরি মালিকের সঙ্গে কথা বলুন।"
+
+msgid "Rent or buy"
+msgstr "ভাড়া না কেনা"
+
+msgid "Rent"
+msgstr "ভাড়া"
+
+msgid "Buy"
+msgstr "কেনা"
+
+msgid "Where are you looking?"
+msgstr "কোথায় খুঁজছেন?"
+
+msgid "Area, type and budget"
+msgstr "এলাকা, ধরন ও বাজেট"
+
+msgid "Close search"
+msgstr "সার্চ বন্ধ করুন"
+
+msgid "Where"
+msgstr "কোথায়"
+
+msgid "Gulshan, Dhanmondi, Uttara"
+msgstr "গুলশান, ধানমন্ডি, উত্তরা"
+
+msgid "Property type"
+msgstr "প্রপার্টির ধরন"
+
+msgid "Any type"
+msgstr "যেকোনো ধরন"
+
+msgid "Office or shop"
+msgstr "অফিস বা দোকান"
+
+msgid "Max budget (%(CURRENCY_SIGN)s)"
+msgstr "সর্বোচ্চ বাজেট (%(CURRENCY_SIGN)s)"
+
+msgid "No limit"
+msgstr "সীমা নেই"
+
+msgid "Popular:"
+msgstr "জনপ্রিয়:"
+
+msgid "Browse by type"
+msgstr "ধরন অনুযায়ী দেখুন"
+
+msgid "Homes"
+msgstr "বাসা"
+
+msgid "%(residential)s flat%(s)s and houses"
+msgstr "%(residential)sটি ফ্ল্যাট ও বাড়ি"
+
+msgid "Offices and shops"
+msgstr "অফিস ও দোকান"
+
+msgid "%(commercial)s space%(s)s"
+msgstr "%(commercial)sটি জায়গা"
+
+msgid "%(land)s plot%(s)s"
+msgstr "%(land)sটি প্লট"
+
+msgid "Explore properties"
+msgstr "প্রপার্টি ঘুরে দেখুন"
+
+msgid "See all listings"
+msgstr "সব লিস্টিং দেখুন"
+
+msgid "No listings yet"
+msgstr "এখনো কোনো লিস্টিং নেই"
+
+msgid "No properties are live at the moment."
+msgstr "এই মুহূর্তে কোনো প্রপার্টি চালু নেই।"
+
+msgid "Browse by area"
+msgstr "এলাকা অনুযায়ী দেখুন"
+
+msgid "Open the map"
+msgstr "ম্যাপ খুলুন"
+
+msgid "%(n)s place%(s)s"
+msgstr "%(n)sটি জায়গা"
+
+msgid ", rent from %(CURRENCY_SIGN)s&nbsp;%(from_rent)s"
+msgstr ", ভাড়া %(CURRENCY_SIGN)s&nbsp;%(from_rent)s থেকে"
+
+msgid "How much rent can you pay?"
+msgstr "কত ভাড়া আপনার সাধ্যের মধ্যে?"
+
+msgid "A common rule is to keep rent near a third of your household income. Move the slider to your monthly income."
+msgstr "সাধারণ নিয়ম হলো ভাড়া পরিবারের আয়ের এক-তৃতীয়াংশের কাছাকাছি রাখা। স্লাইডার টেনে মাসিক আয় ঠিক করুন।"
+
+msgid "Household income each month"
+msgstr "পরিবারের মাসিক আয়"
+
+msgid "Rent that fits"
+msgstr "মানানসই ভাড়া"
+
+msgid "About a third of your monthly income."
+msgstr "মাসিক আয়ের প্রায় এক-তৃতীয়াংশ।"
+
+msgid "Show places in this budget"
+msgstr "এই বাজেটের জায়গা দেখুন"
+
+msgid "What people say"
+msgstr "মানুষ যা বলছেন"
+
+msgid "Read all reviews"
+msgstr "সব রিভিউ পড়ুন"
+
+msgid "Privacy and legal &middot; %(SITE_NAME)s"
+msgstr "গোপনীয়তা ও আইনি তথ্য &middot; %(SITE_NAME)s"
+
+msgid "How we handle your information, and who we are."
+msgstr "আপনার তথ্য আমরা যেভাবে রাখি, আর আমরা কারা।"
+
+msgid "What we collect"
+msgstr "আমরা যা সংগ্রহ করি"
+
+msgid "Your name, email address and phone number, so owners know who they are speaking to. If you list a property we also keep the details you enter, the photographs you upload and, where you provide it, the ownership document."
+msgstr "আপনার নাম, ইমেইল ও ফোন নম্বর, যাতে মালিক জানেন কার সঙ্গে কথা বলছেন। লিস্টিং দিলে আপনার দেওয়া তথ্য, আপলোড করা ছবি এবং দিয়ে থাকলে মালিকানার কাগজও রাখি।"
+
+msgid "Who can see it"
+msgstr "কে দেখতে পায়"
+
+msgid "Your name, profile photograph and the properties you have listed are public. Your phone number is shared with the other party only after a viewing has been accepted. Ownership documents are shown to you and to a verified member of our team, and to nobody else."
+msgstr "আপনার নাম, প্রোফাইল ছবি ও আপনার দেওয়া লিস্টিং সবাই দেখতে পায়। ভিজিট গৃহীত হলেই কেবল অন্য পক্ষ আপনার ফোন নম্বর পায়। মালিকানার কাগজ দেখেন শুধু আপনি ও আমাদের টিমের একজন ভেরিফায়েড সদস্য, আর কেউ নয়।"
+
+msgid "Cookies"
+msgstr "কুকি"
+
+msgid "One cookie keeps you signed in and remembers the properties you have added to a comparison. We do not run advertising or third party tracking."
+msgstr "একটি কুকি আপনাকে সাইন ইন অবস্থায় রাখে এবং তুলনায় যোগ করা প্রপার্টি মনে রাখে। আমরা বিজ্ঞাপন বা তৃতীয় পক্ষের ট্র্যাকিং চালাই না।"
+
+msgid "Deleting your account"
+msgstr "অ্যাকাউন্ট মুছে ফেলা"
+
+msgid "You can delete your account from your profile page at any time. Your listings, messages, bookings and documents are removed with it."
+msgstr "প্রোফাইল পেজ থেকে যেকোনো সময় অ্যাকাউন্ট মুছতে পারেন। সঙ্গে আপনার লিস্টিং, মেসেজ, বুকিং ও কাগজপত্রও মুছে যায়।"
+
+msgid "Company details"
+msgstr "প্রতিষ্ঠানের তথ্য"
+
+msgid "Registered name"
+msgstr "নিবন্ধিত নাম"
+
+msgid "Registered office"
+msgstr "নিবন্ধিত অফিস"
+
+msgid "Email"
+msgstr "ইমেইল"
+
+msgid "Telephone"
+msgstr "টেলিফোন"
+
+msgid "Photography"
+msgstr "ছবি"
+
+msgid "Photographs on a listing are supplied by the owner of that property. If you believe an image has been used without permission,"
+msgstr "লিস্টিংয়ের ছবি দেন সেই প্রপার্টির মালিক। অনুমতি ছাড়া কোনো ছবি ব্যবহার হয়েছে মনে হলে"
+
+msgid "tell us"
+msgstr "আমাদের জানান,"
+
+msgid "and we will take it down while we look into it."
+msgstr "খতিয়ে দেখার সময় আমরা সেটি নামিয়ে রাখব।"
+
+msgid "Photos &middot; %(Property_Name)s"
+msgstr "ছবি &middot; %(Property_Name)s"
+
+msgid "Photos"
+msgstr "ছবি"
+
+msgid "Edit details"
+msgstr "তথ্য সম্পাদনা"
+
+msgid "View listing"
+msgstr "লিস্টিং দেখুন"
+
+msgid "Add photos"
+msgstr "ছবি যোগ করুন"
+
+msgid "Room for %(room)s more, 5 MB each."
+msgstr "আরও %(room)sটি ছবির জায়গা আছে, প্রতিটি ৫ এমবি।"
+
+msgid "This listing is full. Delete one to add another."
+msgstr "লিস্টিংয়ে আর জায়গা নেই। নতুন ছবি দিতে একটি মুছুন।"
+
+msgid "Upload photos"
+msgstr "ছবি আপলোড করুন"
+
+msgid "Current photos (%(images)s)"
+msgstr "এখনকার ছবি (%(images)s)"
+
+msgid "Cover"
+msgstr "কভার"
+
+msgid "Use as the cover photo"
+msgstr "কভার ছবি করুন"
+
+msgid "Delete this photo?"
+msgstr "ছবিটি মুছবেন?"
+
+msgid "Delete this photo"
+msgstr "ছবিটি মুছুন"
+
+msgid "The first photo is the one people see on the search results. Hover a photo to change it."
+msgstr "সার্চের ফলাফলে প্রথম ছবিটিই দেখা যায়। বদলাতে ছবির ওপর মাউস রাখুন।"
+
+msgid "No photos yet. Listings with photos get far more views."
+msgstr "এখনো কোনো ছবি নেই। ছবি থাকলে লিস্টিং অনেক বেশি মানুষ দেখেন।"
+
+msgid "Notifications &middot; %(SITE_NAME)s"
+msgstr "নোটিফিকেশন &middot; %(SITE_NAME)s"
+
+msgid "Mark all read"
+msgstr "সব পড়া হয়েছে"
+
+msgid "Unread"
+msgstr "না পড়া"
+
+msgid "new"
+msgstr "নতুন"
+
+msgid "Mark read"
+msgstr "পড়া হয়েছে"
+
+msgid "Nothing unread."
+msgstr "না পড়া কিছু নেই।"
+
+msgid "No notifications yet."
+msgstr "এখনো কোনো নোটিফিকেশন নেই।"
+
+msgid "Reset your password &middot; %(SITE_NAME)s"
+msgstr "পাসওয়ার্ড রিসেট &middot; %(SITE_NAME)s"
+
+msgid "Reset your password"
+msgstr "পাসওয়ার্ড রিসেট করুন"
+
+msgid "Give us the email you signed up with and we will send a link."
+msgstr "যে ইমেইল দিয়ে অ্যাকাউন্ট খুলেছেন তা দিন, আমরা একটি লিংক পাঠাব।"
+
+msgid "Send the link"
+msgstr "লিংক পাঠান"
+
+msgid "Back to sign in"
+msgstr "সাইন ইনে ফিরে যান"
+
+msgid "Password changed &middot; %(SITE_NAME)s"
+msgstr "পাসওয়ার্ড বদলেছে &middot; %(SITE_NAME)s"
+
+msgid "Password changed"
+msgstr "পাসওয়ার্ড বদলেছে"
+
+msgid "You can sign in with it now."
+msgstr "এখন এটি দিয়ে সাইন ইন করতে পারেন।"
+
+msgid "Choose a new password &middot; %(SITE_NAME)s"
+msgstr "নতুন পাসওয়ার্ড দিন &middot; %(SITE_NAME)s"
+
+msgid "Choose a new password"
+msgstr "নতুন পাসওয়ার্ড দিন"
+
+msgid "Save the new password"
+msgstr "নতুন পাসওয়ার্ড সেভ করুন"
+
+msgid "Check your email &middot; %(SITE_NAME)s"
+msgstr "ইমেইল দেখুন &middot; %(SITE_NAME)s"
+
+msgid "Check your email"
+msgstr "ইমেইল দেখুন"
+
+msgid "If that address has an account, a reset link is on its way. It expires in a few hours."
+msgstr "ওই ঠিকানায় অ্যাকাউন্ট থাকলে রিসেট লিংক পাঠানো হয়েছে। কয়েক ঘণ্টা পর লিংকটি আর কাজ করবে না।"
+
+msgid "My listings &middot; %(SITE_NAME)s"
+msgstr "আমার লিস্টিং &middot; %(SITE_NAME)s"
+
+msgid "%(total_views)s view%(s)s across everything you have posted."
+msgstr "আপনার সব লিস্টিং মিলিয়ে %(total_views)s ভিউ।"
+
+msgid "List another"
+msgstr "আরেকটি লিস্টিং দিন"
+
+msgid "Needs changes"
+msgstr "বদলাতে হবে"
+
+msgid "Actions"
+msgstr "কাজ"
+
+msgid "%(Area)s &middot; %(get_Property_type_display)s &middot; %(count)s photo%(s)s"
+msgstr "%(Area)s &middot; %(get_Property_type_display)s &middot; %(count)sটি ছবি"
+
+msgid "hidden"
+msgstr "লুকানো"
+
+msgid "Edit"
+msgstr "সম্পাদনা"
+
+msgid "Stats"
+msgstr "পরিসংখ্যান"
+
+msgid "Relist"
+msgstr "আবার লিস্টিং দিন"
+
+msgid "Unhide"
+msgstr "দেখান"
+
+msgid "Mark taken"
+msgstr "আর খালি নেই"
+
+msgid "Delete this listing and all its photos?"
+msgstr "লিস্টিং ও এর সব ছবি মুছবেন?"
+
+msgid "Nothing here"
+msgstr "এখানে কিছু নেই"
+
+msgid "You have no listings in this state."
+msgstr "এই অবস্থায় আপনার কোনো লিস্টিং নেই।"
+
+msgid "My profile &middot; %(SITE_NAME)s"
+msgstr "আমার প্রোফাইল &middot; %(SITE_NAME)s"
+
+msgid "Download my data"
+msgstr "আমার তথ্য নামান"
+
+msgid "Verified"
+msgstr "ভেরিফায়েড"
+
+msgid "Member since %(created_at)s"
+msgstr "সদস্য %(created_at)s থেকে"
+
+msgid "See public view"
+msgstr "পাবলিক প্রোফাইল দেখুন"
+
+msgid "Live now"
+msgstr "এখন চালু"
+
+msgid "Your details"
+msgstr "আপনার তথ্য"
+
+msgid "Full name"
+msgstr "পুরো নাম"
+
+msgid "Phone"
+msgstr "ফোন"
+
+msgid "Gender"
+msgstr "লিঙ্গ"
+
+msgid "NID"
+msgstr "এনআইডি"
+
+msgid "Date of birth"
+msgstr "জন্ম তারিখ"
+
+msgid "Address"
+msgstr "ঠিকানা"
+
+msgid "Recent sign in attempts"
+msgstr "সাম্প্রতিক সাইন ইনের চেষ্টা"
+
+msgid "From"
+msgstr "কোথা থেকে"
+
+msgid "Result"
+msgstr "ফলাফল"
+
+msgid "success"
+msgstr "সফল"
+
+msgid "failed"
+msgstr "ব্যর্থ"
+
+msgid "Nothing recorded."
+msgstr "কিছু নেই।"
+
+msgid "Two-step sign in"
+msgstr "দুই ধাপের সাইন ইন"
+
+msgid "on"
+msgstr "চালু"
+
+msgid "off"
+msgstr "বন্ধ"
+
+msgid "Each sign in asks for your password and then a 6 digit code sent to %(email)s."
+msgstr "প্রতিবার সাইন ইনে পাসওয়ার্ডের পর %(email)s ঠিকানায় পাঠানো ৬ সংখ্যার কোড লাগে।"
+
+msgid "Type your password to turn it off"
+msgstr "বন্ধ করতে পাসওয়ার্ড দিন"
+
+msgid "Turn off"
+msgstr "বন্ধ করুন"
+
+msgid "Enter the code we sent to %(email)s."
+msgstr "%(email)s ঠিকানায় পাঠানো কোডটি দিন।"
+
+msgid "Turn on"
+msgstr "চালু করুন"
+
+msgid "Demo accounts keep this off so everyone can still sign in to them."
+msgstr "ডেমো অ্যাকাউন্টে এটি বন্ধ থাকে, যাতে সবাই সাইন ইন করতে পারেন।"
+
+msgid "After your password, we email a 6 digit code to %(email)s. Someone who learns your password still cannot get in."
+msgstr "পাসওয়ার্ডের পর আমরা %(email)s ঠিকানায় ৬ সংখ্যার কোড পাঠাই। কেউ পাসওয়ার্ড জেনে গেলেও ঢুকতে পারবে না।"
+
+msgid "Delete this account"
+msgstr "অ্যাকাউন্ট মুছে ফেলুন"
+
+msgid "Everything goes: your listings, photos, messages, bookings and reviews. This cannot be undone."
+msgstr "সব মুছে যাবে: লিস্টিং, ছবি, মেসেজ, বুকিং ও রিভিউ। আর ফেরানো যাবে না।"
+
+msgid "Delete your account and everything on it? This cannot be undone."
+msgstr "অ্যাকাউন্ট ও এর সবকিছু মুছবেন? আর ফেরানো যাবে না।"
+
+msgid "Type your password to confirm"
+msgstr "নিশ্চিত করতে পাসওয়ার্ড দিন"
+
+msgid "Delete my account"
+msgstr "আমার অ্যাকাউন্ট মুছুন"
+
+msgid "Stats &middot; %(Property_Name)s"
+msgstr "পরিসংখ্যান &middot; %(Property_Name)s"
+
+msgid "Insights"
+msgstr "পরিসংখ্যান"
+
+msgid "How this listing is doing"
+msgstr "লিস্টিংটি কেমন চলছে"
+
+msgid "View"
+msgstr "দেখুন"
+
+msgid "Views, all time"
+msgstr "মোট ভিউ"
+
+msgid "Views, 30 days"
+msgstr "ভিউ, ৩০ দিন"
+
+msgid "Saved by"
+msgstr "সেভ করেছেন"
+
+msgid "Visits accepted"
+msgstr "গৃহীত ভিজিট"
+
+msgid "Rating"
+msgstr "রেটিং"
+
+msgid "Views, last 30 days"
+msgstr "ভিউ, গত ৩০ দিন"
+
+msgid "People who saved this"
+msgstr "যাঁরা সেভ করেছেন"
+
+msgid "Nobody has saved it yet."
+msgstr "এখনো কেউ সেভ করেননি।"
+
+msgid "Only you and our team can see this page."
+msgstr "পেজটি শুধু আপনি ও আমাদের টিম দেখতে পান।"
+
+msgid "Breadcrumb"
+msgstr "পথনির্দেশ"
+
+msgid "Featured"
+msgstr "ফিচারড"
+
+msgid "Negotiable"
+msgstr "আলোচনা সাপেক্ষ"
+
+msgid "Verified owner"
+msgstr "ভেরিফায়েড মালিক"
+
+msgid "An agent compared the ownership paper with the listing details before it went live."
+msgstr "প্রকাশের আগে একজন এজেন্ট মালিকানার কাগজের সঙ্গে লিস্টিংয়ের তথ্য মিলিয়ে দেখেছেন।"
+
+msgid "Checked by"
+msgstr "যাচাই করেছেন"
+
+msgid "Approved on"
+msgstr "অনুমোদনের তারিখ"
+
+msgid "&middot; plus %(CURRENCY_SIGN)s %(service_charge)s service"
+msgstr "&middot; সঙ্গে %(CURRENCY_SIGN)s %(service_charge)s সার্ভিস চার্জ"
+
+msgid "%(photos)s photo%(s)s"
+msgstr "%(photos)sটি ছবি"
+
+msgid "%(Property_Name)s photo %(counter)s"
+msgstr "%(Property_Name)s, ছবি %(counter)s"
+
+msgid "+%(photos)s more"
+msgstr "আরও %(photos)sটি"
+
+msgid "No photographs have been added to this listing yet."
+msgstr "এই লিস্টিংয়ে এখনো কোনো ছবি নেই।"
+
+msgid "Key facts"
+msgstr "মূল তথ্য"
+
+msgid "About this place"
+msgstr "জায়গাটি সম্পর্কে"
+
+msgid "What you would pay"
+msgstr "আপনার যা খরচ হবে"
+
+msgid "Monthly rent"
+msgstr "মাসিক ভাড়া"
+
+msgid "Service charge"
+msgstr "সার্ভিস চার্জ"
+
+msgid "Every month"
+msgstr "প্রতি মাসে"
+
+msgid "Advance"
+msgstr "অগ্রিম"
+
+msgid "%(security_deposit_months)s month%(s)s of rent"
+msgstr "%(security_deposit_months)s মাসের ভাড়া"
+
+msgid "To get the keys, bring about"
+msgstr "চাবি পেতে প্রায় লাগবে"
+
+msgid "%(CURRENCY_SIGN)s %(advance)s advance, plus"
+msgstr "%(CURRENCY_SIGN)s %(advance)s অগ্রিম, সঙ্গে"
+
+msgid "the first month's rent and service charge."
+msgstr "প্রথম মাসের ভাড়া ও সার্ভিস চার্জ।"
+
+msgid "What the monthly instalment could be"
+msgstr "মাসিক কিস্তি কত হতে পারে"
+
+msgid "Rough numbers for a home loan, so you know where you stand before you talk to a bank. Change any box."
+msgstr "হোম লোনের মোটামুটি হিসাব, ব্যাংকে কথা বলার আগে ধারণা পেতে। যেকোনো ঘর বদলে দেখুন।"
+
+msgid "Down payment (%%)"
+msgstr "ডাউন পেমেন্ট (%%)"
+
+msgid "Interest a year (%%)"
+msgstr "বার্ষিক সুদ (%%)"
+
+msgid "Years"
+msgstr "বছর"
+
+msgid "Every month, roughly"
+msgstr "প্রতি মাসে, প্রায়"
+
+msgid "More in %(Area)s on the map"
+msgstr "ম্যাপে %(Area)s-এর আরও"
+
+msgid "The circle shows the neighbourhood. The owner shares the exact address once your viewing is confirmed."
+msgstr "বৃত্তটি এলাকা দেখায়। ভিজিট নিশ্চিত হলে মালিক পুরো ঠিকানা দেন।"
+
+msgid "&middot; %(rating)s out of 5 from %(rating_count)s"
+msgstr "&middot; %(rating_count)sটি রিভিউয়ে ৫-এর মধ্যে %(rating)s"
+
+msgid "Write a review"
+msgstr "রিভিউ লিখুন"
+
+msgid "Edit my review"
+msgstr "রিভিউ সম্পাদনা"
+
+msgid "Delete this review?"
+msgstr "রিভিউটি মুছবেন?"
+
+msgid "Delete this review"
+msgstr "রিভিউটি মুছুন"
+
+msgid "Showing the 10 most recent of %(rating_count)s reviews."
+msgstr "%(rating_count)sটির মধ্যে সর্বশেষ ১০টি রিভিউ।"
+
+msgid "No reviews yet."
+msgstr "এখনো কোনো রিভিউ নেই।"
+
+msgid "Be the first to leave one."
+msgstr "প্রথম রিভিউটি আপনিই দিন।"
+
+msgid "You might also like"
+msgstr "আরও যা পছন্দ হতে পারে"
+
+msgid "Listed by"
+msgstr "লিস্টিং দিয়েছেন"
+
+msgid "%(display_role)s &middot; %(listing_count)s listing%(s)s"
+msgstr "%(display_role)s &middot; %(listing_count)sটি লিস্টিং"
+
+msgid "See their other places"
+msgstr "তাঁর অন্য জায়গা দেখুন"
+
+msgid "This is your listing"
+msgstr "এটি আপনার লিস্টিং"
+
+msgid "Agent tools"
+msgstr "এজেন্টের কাজ"
+
+msgid "Photos (%(count)s)"
+msgstr "ছবি (%(count)s)"
+
+msgid "How it is doing"
+msgstr "কেমন চলছে"
+
+msgid "Interested?"
+msgstr "আগ্রহী?"
+
+msgid "Book a viewing"
+msgstr "ভিজিট বুক করুন"
+
+msgid "Message the owner"
+msgstr "মালিককে মেসেজ দিন"
+
+msgid "Call"
+msgstr "কল করুন"
+
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+msgid "Save"
+msgstr "সেভ করুন"
+
+msgid "Sign in to book a viewing, message the owner or save this place for later."
+msgstr "ভিজিট বুক করতে, মালিককে মেসেজ দিতে বা জায়গাটি সেভ করতে সাইন ইন করুন।"
+
+msgid "Create an account"
+msgstr "অ্যাকাউন্ট খুলুন"
+
+msgid "Ownership papers"
+msgstr "মালিকানার কাগজ"
+
+msgid "At a glance"
+msgstr "এক নজরে"
+
+msgid "Listed"
+msgstr "লিস্টিং"
+
+msgid "%(created_at)s ago"
+msgstr "%(created_at)s আগে"
+
+msgid "Available from"
+msgstr "যেদিন থেকে পাওয়া যাবে"
+
+msgid "Copy the link"
+msgstr "লিংক কপি করুন"
+
+msgid "You have reported this listing. An agent is looking at it."
+msgstr "আপনি লিস্টিংটি রিপোর্ট করেছেন। একজন এজেন্ট দেখছেন।"
+
+msgid "Something wrong with this listing?"
+msgstr "লিস্টিংয়ে কোনো সমস্যা?"
+
+msgid "Awaiting your decision"
+msgstr "আপনার সিদ্ধান্তের অপেক্ষায়"
+
+msgid "What needs fixing?"
+msgstr "কী ঠিক করতে হবে?"
+
+msgid "Already taken:"
+msgstr "আগেই বুক হওয়া:"
+
+msgid "Request this slot"
+msgstr "এই সময়টি চাই"
+
+msgid "About %(Property_Name)s"
+msgstr "%(Property_Name)s প্রসঙ্গে"
+
+msgid "Report this listing"
+msgstr "লিস্টিংটি রিপোর্ট করুন"
+
+msgid "A person reads every report. The owner is not told who sent it."
+msgstr "প্রতিটি রিপোর্ট একজন মানুষ পড়েন। কে পাঠিয়েছেন তা মালিককে জানানো হয় না।"
+
+msgid "What is wrong?"
+msgstr "কী সমস্যা?"
+
+msgid "Anything else we should know?"
+msgstr "আর কিছু জানাতে চান?"
+
+msgid "The photos are of a different building, the price is not what the owner asked for on the phone…"
+msgstr "ছবিগুলো অন্য বাড়ির, ফোনে মালিক অন্য দাম চেয়েছেন…"
+
+msgid "Send report"
+msgstr "রিপোর্ট পাঠান"
+
+msgid "Edit your review"
+msgstr "আপনার রিভিউ সম্পাদনা"
+
+msgid "Your rating"
+msgstr "আপনার রেটিং"
+
+msgid "%(value)s out of 5"
+msgstr "৫-এর মধ্যে %(value)s"
+
+msgid "Update review"
+msgstr "রিভিউ আপডেট করুন"
+
+msgid "Post review"
+msgstr "রিভিউ দিন"
+
+msgid "Browse properties &middot; %(SITE_NAME)s"
+msgstr "প্রপার্টি দেখুন &middot; %(SITE_NAME)s"
+
+msgid "Search results"
+msgstr "সার্চের ফলাফল"
+
+msgid "%(total)s place%(s)s"
+msgstr "%(total)sটি জায়গা"
+
+msgid "match your filters"
+msgstr "আপনার ফিল্টারে মিলেছে"
+
+msgid "live right now"
+msgstr "এখন চালু আছে"
+
+msgid "Filters"
+msgstr "ফিল্টার"
+
+msgid "How to show the results"
+msgstr "ফলাফল যেভাবে দেখাবে"
+
+msgid "Grid"
+msgstr "গ্রিড"
+
+msgid "List"
+msgstr "তালিকা"
+
+msgid "Map"
+msgstr "ম্যাপ"
+
+msgid "Close the filters"
+msgstr "ফিল্টার বন্ধ করুন"
+
+msgid "Price range (%(CURRENCY_SIGN)s)"
+msgstr "দামের সীমা (%(CURRENCY_SIGN)s)"
+
+msgid "Conference room"
+msgstr "কনফারেন্স রুম"
+
+msgid "Security"
+msgstr "নিরাপত্তা"
+
+msgid "Amenities"
+msgstr "সুবিধা"
+
+msgid "Apply filters"
+msgstr "ফিল্টার প্রয়োগ করুন"
+
+msgid "Save this search"
+msgstr "এই সার্চ সেভ করুন"
+
+msgid "The map needs JavaScript. The grid view shows every listing without it."
+msgstr "ম্যাপের জন্য JavaScript লাগে। গ্রিডে সব লিস্টিং এমনিতেই দেখা যায়।"
+
+msgid "Pins show the neighbourhood, not the building. Owners share the exact address once a viewing is agreed."
+msgstr "পিন এলাকা দেখায়, বাড়ি নয়। ভিজিট ঠিক হলে মালিক পুরো ঠিকানা দেন।"
+
+msgid "No matching properties"
+msgstr "কোনো প্রপার্টি মেলেনি"
+
+msgid "Try a wider budget or fewer filters. You can also save this search."
+msgstr "বাজেট বাড়িয়ে বা ফিল্টার কমিয়ে দেখুন। সার্চটি সেভ করেও রাখতে পারেন।"
+
+msgid "Clear all filters"
+msgstr "সব ফিল্টার মুছুন"
+
+msgid "We will keep these filters, and tell you how many new properties have matched since you last looked."
+msgstr "ফিল্টারগুলো রেখে দেব, আর শেষবার দেখার পর কতটি নতুন প্রপার্টি মিলেছে তা জানাব।"
+
+msgid "Name this search"
+msgstr "সার্চের নাম দিন"
+
+msgid "Three bed flats in Dhanmondi under 40k"
+msgstr "ধানমন্ডিতে ৪০ হাজারের মধ্যে তিন বেডের ফ্ল্যাট"
+
+msgid "Count new matches for me"
+msgstr "নতুন মিলগুলো গুনে রাখুন"
+
+msgid "Save search"
+msgstr "সার্চ সেভ করুন"
+
+msgid "Browse by category &middot; %(SITE_NAME)s"
+msgstr "ধরন অনুযায়ী দেখুন &middot; %(SITE_NAME)s"
+
+msgid "Categories"
+msgstr "ধরন"
+
+msgid "Pick a type of property, or jump straight to an area."
+msgstr "প্রপার্টির ধরন বাছুন, অথবা সরাসরি কোনো এলাকায় যান।"
+
+msgid "%(count)s listing%(s)s available"
+msgstr "%(count)sটি লিস্টিং আছে"
+
+msgid "%(rent)s to rent"
+msgstr "ভাড়ার জন্য %(rent)sটি"
+
+msgid "%(sale)s to buy"
+msgstr "কেনার জন্য %(sale)sটি"
+
+msgid "Where the listings are"
+msgstr "লিস্টিং যেখানে আছে"
+
+msgid "%(display_role)s &middot; member since %(created_at)s"
+msgstr "%(display_role)s &middot; সদস্য %(created_at)s থেকে"
+
+msgid "Places listed by %(first_name)s"
+msgstr "%(first_name)s-এর লিস্টিং"
+
+msgid "Nothing live at the moment."
+msgstr "এই মুহূর্তে কিছু চালু নেই।"
+
+msgid "Saved searches &middot; %(SITE_NAME)s"
+msgstr "সেভ করা সার্চ &middot; %(SITE_NAME)s"
+
+msgid "Come straight back to a set of filters you use often."
+msgstr "বারবার ব্যবহার করা ফিল্টারে সোজা ফিরে আসুন।"
+
+msgid "New search"
+msgstr "নতুন সার্চ"
+
+msgid "<strong>%(new_total)s new propert%(s)s</strong> matched your saved searches since you last looked."
+msgstr "আপনি শেষবার দেখার পর সেভ করা সার্চে <strong>%(new_total)sটি নতুন প্রপার্টি</strong> মিলেছে।"
+
+msgid "%(new)s new"
+msgstr "%(new)sটি নতুন"
+
+msgid "%(matches)s propert%(s)s match"
+msgstr "%(matches)sটি প্রপার্টি মেলে"
+
+msgid "&middot; counting new matches"
+msgstr "&middot; নতুন মিল গোনা হচ্ছে"
+
+msgid "Run it"
+msgstr "সার্চ চালান"
+
+msgid "Delete this saved search?"
+msgstr "সেভ করা সার্চটি মুছবেন?"
+
+msgid "Delete"
+msgstr "মুছুন"
+
+msgid "You can keep up to twelve saved searches."
+msgstr "সর্বোচ্চ বারোটি সার্চ সেভ রাখতে পারেন।"
+
+msgid "No saved searches yet"
+msgstr "এখনো কোনো সার্চ সেভ করা নেই"
+
+msgid "Set some filters on the browse page and press <strong>Save this search</strong>."
+msgstr "প্রপার্টি পেজে ফিল্টার ঠিক করে <strong>এই সার্চ সেভ করুন</strong> চাপুন।"
+
+msgid "Homes, offices and land to rent or buy."
+msgstr "ভাড়া ও কেনার জন্য বাসা, অফিস ও জমি।"
+
+msgid "Every listing is checked by an agent before it goes live."
+msgstr "প্রকাশের আগে একজন এজেন্ট প্রতিটি লিস্টিং যাচাই করেন।"
+
+msgid "Welcome <em>back</em>"
+msgstr "আবার <em>স্বাগতম</em>"
+
+msgid "Sign in to your account."
+msgstr "আপনার অ্যাকাউন্টে সাইন ইন করুন।"
+
+msgid "Forgot your password?"
+msgstr "পাসওয়ার্ড ভুলে গেছেন?"
+
+msgid "Demo accounts"
+msgstr "ডেমো অ্যাকাউন্ট"
+
+msgid "Enter your code"
+msgstr "কোড দিন"
+
+msgid "Two-step sign in keeps your listings and messages safe even if someone learns your password."
+msgstr "কেউ পাসওয়ার্ড জেনে গেলেও দুই ধাপের সাইন ইন আপনার লিস্টিং ও মেসেজ নিরাপদ রাখে।"
+
+msgid "Check your <em>email</em>"
+msgstr "আপনার <em>ইমেইল</em> দেখুন"
+
+msgid "We sent a 6 digit code to <b>%(email)s</b>. It works once and expires in 10 minutes."
+msgstr "<b>%(email)s</b> ঠিকানায় ৬ সংখ্যার কোড পাঠিয়েছি। একবারই কাজ করবে, মেয়াদ ১০ মিনিট।"
+
+msgid "Send a new code"
+msgstr "নতুন কোড পাঠান"
+
+msgid "Start again"
+msgstr "আবার শুরু করুন"
+
+msgid "Save places, book viewings or list your own property."
+msgstr "জায়গা সেভ করুন, ভিজিট বুক করুন বা নিজের প্রপার্টির লিস্টিং দিন।"
+
+msgid "Account type"
+msgstr "অ্যাকাউন্টের ধরন"
+
+msgid "Password"
+msgstr "পাসওয়ার্ড"
+
+msgid "I agree to the"
+msgstr "আমি মেনে নিচ্ছি"
+
+msgid "terms of use"
+msgstr "ব্যবহারের শর্ত"
+
+msgid "and the"
+msgstr "এবং"
+
+msgid "privacy notice"
+msgstr "গোপনীয়তা নীতি"
+
+msgid "Create account"
+msgstr "অ্যাকাউন্ট খুলুন"
+
+msgid "Already have an account?"
+msgstr "আগে থেকেই অ্যাকাউন্ট আছে?"
+
+msgid "Terms of use &middot; %(SITE_NAME)s"
+msgstr "ব্যবহারের শর্ত &middot; %(SITE_NAME)s"
+
+msgid "Last updated"
+msgstr "সর্বশেষ হালনাগাদ"
+
+msgid ". These terms cover how you may use %(SITE_NAME)s. They are written plainly on purpose; they are not legal advice."
+msgstr "। আপনি %(SITE_NAME)s কীভাবে ব্যবহার করতে পারবেন, শর্তগুলো তা নিয়েই। ইচ্ছা করেই সহজ ভাষায় লেখা; এটি আইনি পরামর্শ নয়।"
+
+msgid "1. Using the site"
+msgstr "১. সাইট ব্যবহার"
+
+msgid "You need an account to list a property, book a viewing or message an owner. Keep your password to yourself and tell us straight away if you think somebody else has it."
+msgstr "লিস্টিং দিতে, ভিজিট বুক করতে বা মালিককে মেসেজ দিতে অ্যাকাউন্ট লাগে। পাসওয়ার্ড নিজের কাছে রাখুন, অন্য কেউ জেনে গেছে মনে হলে সঙ্গে সঙ্গে আমাদের জানান।"
+
+msgid "2. Listing a property"
+msgstr "২. লিস্টিং দেওয়া"
+
+msgid "List only what you own or are authorised to let. The details and the photographs must be the real ones. Our team reviews every listing and can send it back for changes or take it down."
+msgstr "যা আপনার নিজের বা যা ভাড়া দেওয়ার অনুমতি আছে, শুধু তারই লিস্টিং দিন। তথ্য ও ছবি আসল হতে হবে। আমাদের টিম প্রতিটি লিস্টিং দেখে এবং বদলানোর জন্য ফেরত পাঠাতে বা নামিয়ে দিতে পারে।"
+
+msgid "3. Viewings"
+msgstr "৩. ভিজিট"
+
+msgid "A booking is a request until the owner accepts it. Turning up without an accepted booking is a matter between you and the owner."
+msgstr "মালিক গ্রহণ না করা পর্যন্ত বুকিং একটি অনুরোধ মাত্র। গৃহীত বুকিং ছাড়া হাজির হলে সেটি আপনার ও মালিকের ব্যাপার।"
+
+msgid "4. Reviews"
+msgstr "৪. রিভিউ"
+
+msgid "One review per person per property. Write about the place and the experience, not about the person. Abusive reviews are removed."
+msgstr "প্রতি প্রপার্টিতে একজনের একটি রিভিউ। জায়গা ও অভিজ্ঞতা নিয়ে লিখুন, ব্যক্তিকে নিয়ে নয়। আপত্তিকর রিভিউ সরিয়ে ফেলা হয়।"
+
+msgid "5. Your data"
+msgstr "৫. আপনার তথ্য"
+
+msgid "We keep what you give us so the service can work. Ownership documents are shown only to you and to a verified member of our team. Delete your account and everything attached to it goes with it."
+msgstr "সেবা চালাতে আপনার দেওয়া তথ্য আমরা রাখি। মালিকানার কাগজ দেখেন শুধু আপনি ও আমাদের টিমের একজন ভেরিফায়েড সদস্য। অ্যাকাউন্ট মুছলে তার সঙ্গে থাকা সবকিছু মুছে যায়।"
+
+msgid "6. What we do not do"
+msgstr "৬. আমরা যা করি না"
+
+msgid "We do not hold deposits, act as a broker, or guarantee any listing. Inspect the property and the paperwork yourself before money changes hands."
+msgstr "আমরা জামানত রাখি না, দালালি করি না, কোনো লিস্টিংয়ের নিশ্চয়তাও দিই না। টাকা দেওয়ার আগে প্রপার্টি ও কাগজপত্র নিজে যাচাই করুন।"
+
+msgid "7. Changes"
+msgstr "৭. পরিবর্তন"
+
+msgid "If these terms change in a way that affects you, we will say so on this page and date the change at the top."
+msgstr "শর্ত এমনভাবে বদলালে যা আপনার ওপর প্রভাব ফেলে, আমরা এই পেজে জানাব এবং ওপরে তারিখ লিখব।"
+
+msgid "Reviews &middot; %(SITE_NAME)s"
+msgstr "রিভিউ &middot; %(SITE_NAME)s"
+
+msgid "What people say about %(SITE_NAME)s"
+msgstr "%(SITE_NAME)s নিয়ে মানুষ যা বলছেন"
+
+msgid "%(review_count)s review%(s)s"
+msgstr "%(review_count)sটি রিভিউ"
+
+msgid "&middot; %(average)s out of 5 on average"
+msgstr "&middot; গড়ে ৫-এর মধ্যে %(average)s"
+
+msgid "Sign in to review"
+msgstr "রিভিউ দিতে সাইন ইন করুন"
+
+msgid "from %(review_count)s review%(s)s"
+msgstr "%(review_count)sটি রিভিউ থেকে"
+
+msgid "%(star)s star"
+msgstr "%(star)s তারা"
+
+msgid "Delete your review?"
+msgstr "আপনার রিভিউ মুছবেন?"
+
+msgid "No reviews yet"
+msgstr "এখনো কোনো রিভিউ নেই"
+
+msgid "Be the first to say how %(SITE_NAME)s worked out for you."
+msgstr "%(SITE_NAME)s আপনার কেমন কাজে লেগেছে, প্রথম আপনিই জানান।"
+
+msgid "Update"
+msgstr "আপডেট করুন"
+
+msgid "Edit %(Property_Name)s &middot; %(SITE_NAME)s"
+msgstr "%(Property_Name)s সম্পাদনা &middot; %(SITE_NAME)s"
+
+msgid "Edit listing"
+msgstr "লিস্টিং সম্পাদনা"
+
+msgid "<strong>An agent asked for changes:</strong> %(rejection_reason)s"
+msgstr "<strong>একজন এজেন্ট পরিবর্তন চেয়েছেন:</strong> %(rejection_reason)s"
+
+msgid "Add more photos"
+msgstr "আরও ছবি যোগ করুন"
+
+msgid "An edit sends the listing back to the approval queue."
+msgstr "সম্পাদনা করলে লিস্টিং আবার অনুমোদনের তালিকায় যায়।"
+
+msgid "Documents &middot; %(Property_Name)s"
+msgstr "কাগজপত্র &middot; %(Property_Name)s"
+
+msgid "Only the owner and a verified agent can open this page. Nothing here is shown on the public listing."
+msgstr "পেজটি শুধু মালিক ও একজন ভেরিফায়েড এজেন্ট খুলতে পারেন। এখানকার কিছুই পাবলিক লিস্টিংয়ে দেখানো হয় না।"
+
+msgid "Uploaded with the listing"
+msgstr "লিস্টিংয়ের সঙ্গে আপলোড করা"
+
+msgid "Ownership document"
+msgstr "মালিকানার কাগজ"
+
+msgid "Your browser cannot show a PDF here."
+msgstr "আপনার ব্রাউজার এখানে PDF দেখাতে পারছে না।"
+
+msgid "Open it in a new tab"
+msgstr "নতুন ট্যাবে খুলুন"
+
+msgid "instead."
+msgstr "।"
+
+msgid "No document was uploaded for this listing."
+msgstr "এই লিস্টিংয়ে কোনো কাগজ আপলোড করা হয়নি।"
+
+msgid "Add one now"
+msgstr "এখনই একটি যোগ করুন"
+
+msgid "Agent actions on this listing"
+msgstr "এই লিস্টিংয়ে এজেন্টের কাজ"
+
+msgid "No decisions recorded yet."
+msgstr "এখনো কোনো সিদ্ধান্ত নেই।"
+
+msgid "Note, optional"
+msgstr "নোট, ঐচ্ছিক"
+
+msgid "Mark the papers as checked"
+msgstr "কাগজ যাচাই করা হয়েছে"
+
+msgid "crore"
+msgstr "কোটি"
+
+msgid "lakh"
+msgstr "লাখ"
+
+msgid "Reset your Rentorium password"
+msgstr "Rentorium পাসওয়ার্ড রিসেট করুন"
+
+msgid "Hello,"
+msgstr "স্বাগতম,"
+
+msgid "Someone asked to reset the password for this Rentorium account. If it was you, open the link below and choose a new one."
+msgstr "এই Rentorium অ্যাকাউন্টের পাসওয়ার্ড রিসেট করতে বলা হয়েছে। আপনি হলে নিচের লিংক খুলে নতুন পাসওয়ার্ড দিন।"
+
+msgid "If it was not you, nothing has changed and you can ignore this email."
+msgstr "আপনি না হলে কিছুই বদলায়নি, ইমেইলটি উপেক্ষা করতে পারেন।"
+
+msgid "- The Rentorium team"
+msgstr "- Rentorium টিম"

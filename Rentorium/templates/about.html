@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}About us &middot; {{ SITE_NAME }}{% endblock %}
+{% block title %}{% blocktranslate %}About us &middot; {{ SITE_NAME }}{% endblocktranslate %}{% endblock %}
 {% block body %}
 <main>
 
@@ -8,10 +8,8 @@
     <div class="hero-photo" style="min-height:420px">
       <div class="hero-media"><img src="{% static 'img/photos/about.jpg' %}" alt=""></div>
       <div class="hero-body">
-        <h1>About Rentorium</h1>
-        <p>Rentorium is a platform to rent or buy homes, offices and land in Bangladesh.
-           Owners list their property, an agent checks it, and people can search, book a
-           viewing and message the owner in one place.</p>
+        <h1>{% translate "About Rentorium" %}</h1>
+        <p>{% translate "Rentorium is a platform to rent or buy homes, offices and land in Bangladesh. Owners list their property, an agent checks it, and people can search, book a viewing and message the owner in one place." %}</p>
       </div>
     </div>
   </section>
@@ -19,13 +17,13 @@
   <section class="wrap">
     <div class="grid grid-4" style="margin-block:2.4rem">
       <div class="figure"><span class="n" data-count="{{ stats.listings }}">{{ stats.listings }}</span>
-        <span class="l">Live listings</span></div>
+        <span class="l">{% translate "Live listings" %}</span></div>
       <div class="figure"><span class="n" data-count="{{ stats.areas }}">{{ stats.areas }}</span>
-        <span class="l">Areas covered</span></div>
+        <span class="l">{% translate "Areas covered" %}</span></div>
       <div class="figure"><span class="n" data-count="{{ stats.owners }}">{{ stats.owners }}</span>
-        <span class="l">Owners listing</span></div>
+        <span class="l">{% translate "Owners listing" %}</span></div>
       <div class="figure"><span class="n" data-count="{{ stats.reviews }}">{{ stats.reviews }}</span>
-        <span class="l">Customer reviews</span></div>
+        <span class="l">{% translate "Customer reviews" %}</span></div>
     </div>
   </section>
 
@@ -33,34 +31,30 @@
    <div class="wrap">
   <div class="section-head">
     <div>
-      <h2 class="mb0">How Rentorium works</h2>
+      <h2 class="mb0">{% translate "How Rentorium works" %}</h2>
     </div>
   </div>
 
   <div class="grid grid-2">
     <div class="tile">
       <div class="feature-ico">{% icon "shield-check" %}</div>
-      <h3>Every listing is checked</h3>
-      <p>Someone on our team reads the details and looks at the ownership paper before
-         a property is published. Nothing goes live automatically.</p>
+      <h3>{% translate "Every listing is checked" %}</h3>
+      <p>{% translate "Someone on our team reads the details and looks at the ownership paper before a property is published. Nothing goes live automatically." %}</p>
     </div>
     <div class="tile">
       <div class="feature-ico">{% icon "calendar" %}</div>
-      <h3>Viewings are booked online</h3>
-      <p>Pick a date and time, and the owner confirms it. The same slot cannot be
-         booked twice.</p>
+      <h3>{% translate "Viewings are booked online" %}</h3>
+      <p>{% translate "Pick a date and time, and the owner confirms it. The same slot cannot be booked twice." %}</p>
     </div>
     <div class="tile">
       <div class="feature-ico">{% icon "lock" %}</div>
-      <h3>Private papers stay private</h3>
-      <p>Ownership documents are visible only to the owner and to a verified member of
-         our team. They are never served from a public address.</p>
+      <h3>{% translate "Private papers stay private" %}</h3>
+      <p>{% translate "Ownership documents are visible only to the owner and to a verified member of our team. They are never served from a public address." %}</p>
     </div>
     <div class="tile">
       <div class="feature-ico">{% icon "star" %}</div>
-      <h3>Fair reviews</h3>
-      <p>Each person can review a property once, and owners cannot review their own
-         listings.</p>
+      <h3>{% translate "Fair reviews" %}</h3>
+      <p>{% translate "Each person can review a property once, and owners cannot review their own listings." %}</p>
     </div>
   </div>
 
@@ -71,14 +65,13 @@
   <div class="row">
     <div class="col">
       <div class="card">
-        <div class="card-title">Who we build for</div>
-        <p class="mb0">Renters and buyers looking for a place, owners who want to list
-          a property, and agents who check listings before they go live.</p>
+        <div class="card-title">{% translate "Who we build for" %}</div>
+        <p class="mb0">{% translate "Renters and buyers looking for a place, owners who want to list a property, and agents who check listings before they go live." %}</p>
       </div>
     </div>
     <div class="col">
       <div class="card">
-        <div class="card-title">Where to find us</div>
+        <div class="card-title">{% translate "Where to find us" %}</div>
         <div class="entry">
           <span class="ico">{% icon "building" %}</span>
           <span class="body"><span class="t">{{ SITE_ADDRESS }}</span>
@@ -88,7 +81,7 @@
         <div class="entry">
           <span class="ico">{% icon "mail" %}</span>
           <span class="body"><span class="t">{{ SITE_EMAIL }}</span>
-            <span class="s">We reply within one working day</span></span>
+            <span class="s">{% translate "We reply within one working day" %}</span></span>
         </div>
         {% endif %}
         {% if SITE_PHONE %}

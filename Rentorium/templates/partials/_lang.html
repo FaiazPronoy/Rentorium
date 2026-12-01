@@ -1,0 +1,9 @@
+<form class="lang-form" method="post" action="{% url 'set_language' %}">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  {% if LANGUAGE_CODE == 'bn' %}
+    <button class="lang-btn" type="submit" name="language" value="en" lang="en" aria-label="Read in English" translate="no">English</button>
+  {% else %}
+    <button class="lang-btn" type="submit" name="language" value="bn" lang="bn" aria-label="বাংলায় পড়ুন">বাংলা</button>
+  {% endif %}
+</form>

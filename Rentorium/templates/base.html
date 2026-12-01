@@ -1,10 +1,10 @@
 {% load static %}<!DOCTYPE html>
-<html lang="en">
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FFF6EF">
-<title>{% block title %}{{ SITE_NAME }} | Homes, Offices and Land to Rent or Buy{% endblock %}</title>
+<title>{% block title %}{% blocktranslate %}{{ SITE_NAME }} | Homes, Offices and Land to Rent or Buy{% endblocktranslate %}{% endblock %}</title>
 <meta name="author" content="Faiaz Abrar Zaman Pronoy, Sinthia Khandoker and Md. Jahirul Islam Zishan">
 <meta name="description" content="{% block description %}{{ SITE_TAGLINE }}{% endblock %}">
 <meta property="og:site_name" content="{{ SITE_NAME }}">
@@ -15,7 +15,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,400..700;1,400&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@600&text=%E0%A7%B3&display=swap">
 <link rel="stylesheet" href="{% static 'css/app.css' %}?v={{ ASSET_VERSION }}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23D23A1C'/><path d='M7 14.5 16 7.5l9 7V24a1 1 0 0 1-1 1h-5v-6h-6v6H8a1 1 0 0 1-1-1z' fill='none' stroke='white' stroke-width='2.2' stroke-linejoin='round'/></svg>">
 
@@ -29,7 +28,7 @@
 </head>
 <body>
 
-<a class="skip-link" href="#content">Skip to content</a>
+<a class="skip-link" href="#content">{% translate "Skip to content" %}</a>
 
 <span hidden data-icon-sprite>{% icon "history" %}{% icon "pin" %}{% icon "building" %}{% icon "search" %}</span>
 
@@ -55,11 +54,11 @@
 {% if request.resolver_match.url_name != 'compare' %}
   <div class="compare-bar no-print {% if not compare_count %}hide{% endif %}" id="compareBar">
     {% icon "compare" %}
-    <span data-compare-count>{{ compare_count }} propert{{ compare_count|pluralize:"y,ies" }} to compare</span>
-    <a class="btn btn-primary btn-sm" href="{% url 'compare' %}">Compare</a>
+    <span data-compare-count>{% blocktranslate with s=compare_count|pluralize:"y,ies" %}{{ compare_count }} propert{{ s }} to compare{% endblocktranslate %}</span>
+    <a class="btn btn-primary btn-sm" href="{% url 'compare' %}">{% translate "Compare" %}</a>
     <form method="post" action="{% url 'clear_compare' %}" class="inline-form">
       {% csrf_token %}
-      <button type="submit" class="x" title="Clear the comparison" aria-label="Clear the comparison">
+      <button type="submit" class="x" title="{% translate "Clear the comparison" %}" aria-label="{% translate "Clear the comparison" %}">
         {% icon "close" %}
       </button>
     </form>
@@ -68,10 +67,11 @@
 
 {% include 'partials/_footer.html' %}
 
-<button id="toTop" type="button" class="no-print" aria-label="Back to the top">
+<button id="toTop" type="button" class="no-print" aria-label="{% translate "Back to the top" %}">
   {% icon "arrow-up" %}</button>
 
-<script src="{% static 'js/app.js' %}?v={{ ASSET_VERSION }}"></script>
+{% if LANGUAGE_CODE == 'bn' %}<script src="{% static 'js/bn.js' %}?v={{ ASSET_VERSION }}"></script>
+{% endif %}<script src="{% static 'js/app.js' %}?v={{ ASSET_VERSION }}"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

@@ -1,21 +1,21 @@
 {% extends 'base.html' %}
-{% block title %}Notifications &middot; {{ SITE_NAME }}{% endblock %}
+{% block title %}{% blocktranslate %}Notifications &middot; {{ SITE_NAME }}{% endblocktranslate %}{% endblock %}
 {% block body %}
 <main class="wrap-md section">
   <div class="between" style="margin-bottom:1rem">
-    <h1 class="mb0">Notifications</h1>
+    <h1 class="mb0">{% translate "Notifications" %}</h1>
     {% if unread %}
       <form method="post" action="{% url 'read_all_notifications' %}">
         {% csrf_token %}
-        <button class="btn btn-ghost btn-sm" type="submit">Mark all read</button>
+        <button class="btn btn-ghost btn-sm" type="submit">{% translate "Mark all read" %}</button>
       </form>
     {% endif %}
   </div>
 
   <div class="tabs">
-    <a href="?show=all" class="{% if show == 'all' %}on{% endif %}">All</a>
+    <a href="?show=all" class="{% if show == 'all' %}on{% endif %}">{% translate "All" %}</a>
     <a href="?show=unread" class="{% if show == 'unread' %}on{% endif %}">
-      Unread {% if unread %}<span class="badge badge-pending">{{ unread }}</span>{% endif %}</a>
+      {% translate "Unread" %} {% if unread %}<span class="badge badge-pending">{{ unread }}</span>{% endif %}</a>
   </div>
 
   <div class="card">
@@ -28,21 +28,21 @@
         </span>
         <span class="body">
           <span class="t">{{ n.title }}
-            {% if not n.is_read %}<span class="badge badge-pending">new</span>{% endif %}</span>
+            {% if not n.is_read %}<span class="badge badge-pending">{% translate "new" %}</span>{% endif %}</span>
           <span class="s" style="white-space:normal">{{ n.body }}</span>
           <span class="tiny muted">{{ n.created_at|since }}</span>
         </span>
         <form method="post" action="{% url 'read_notification' n.pk %}">
           {% csrf_token %}
           <button class="btn btn-ghost btn-sm" type="submit"
-                  title="{% if n.link %}Open{% else %}Mark read{% endif %}">
-            {% if n.link %}Open{% else %}{% icon "check" %}{% endif %}</button>
+                  title="{% if n.link %}{% translate "Open" %}{% else %}{% translate "Mark read" %}{% endif %}">
+            {% if n.link %}{% translate "Open" %}{% else %}{% icon "check" %}{% endif %}</button>
         </form>
       </div>
     {% empty %}
       <div class="empty">
         <div class="big">{% icon "bell" %}</div>
-        <p class="mb0">{% if show == 'unread' %}Nothing unread.{% else %}No notifications yet.{% endif %}</p>
+        <p class="mb0">{% if show == 'unread' %}{% translate "Nothing unread." %}{% else %}{% translate "No notifications yet." %}{% endif %}</p>
       </div>
     {% endfor %}
   </div>

@@ -1,21 +1,21 @@
 {% extends 'base.html' %}
 {% load property_filters %}
-{% block title %}Side by side &middot; {{ SITE_NAME }}{% endblock %}
+{% block title %}{% blocktranslate %}Side by side &middot; {{ SITE_NAME }}{% endblocktranslate %}{% endblock %}
 {% block body %}
 <main class="wrap section">
-  <nav class="breadcrumb"><a href="{% url 'home' %}">Home</a>
-    <span class="sep">/</span><a href="{% url 'property_list' %}">Browse</a>
-    <span class="sep">/</span><span>Compare</span></nav>
+  <nav class="breadcrumb"><a href="{% url 'home' %}">{% translate "Home" %}</a>
+    <span class="sep">/</span><a href="{% url 'property_list' %}">{% translate "Browse" %}</a>
+    <span class="sep">/</span><span>{% translate "Compare" %}</span></nav>
 
   <div class="section-head">
     <div>
-      <h1 class="mb0">Side by side</h1>
-      <p class="muted mb0">Up to four properties at a time.</p>
+      <h1 class="mb0">{% translate "Side by side" %}</h1>
+      <p class="muted mb0">{% translate "Up to four properties at a time." %}</p>
     </div>
     {% if listings %}
       <form method="post" action="{% url 'clear_compare' %}">
         {% csrf_token %}
-        <button class="btn btn-ghost btn-sm" type="submit">{% icon "trash" %} Clear all</button>
+        <button class="btn btn-ghost btn-sm" type="submit">{% icon "trash" %} {% translate "Clear all" %}</button>
       </form>
     {% endif %}
   </div>
@@ -45,7 +45,7 @@
                         style="margin-top:.55rem">
                     {% csrf_token %}
                     <button class="btn btn-ghost btn-sm btn-block" type="submit">
-                      {% icon "close" %} Remove</button>
+                      {% icon "close" %} {% translate "Remove" %}</button>
                   </form>
                 </th>
               {% endfor %}
@@ -62,7 +62,7 @@
               <th scope="row"></th>
               {% for p in listings %}
                 <td><a class="btn btn-primary btn-sm" href="{{ p.get_absolute_url }}">
-                  Open listing</a></td>
+                  {% translate "Open listing" %}</a></td>
               {% endfor %}
             </tr>
           </tbody>
@@ -70,14 +70,13 @@
       </div>
     </div>
     <p class="tiny muted center" style="margin-top:1rem">
-      A listing that has since been taken down is removed from this table automatically.</p>
+      {% translate "A listing that has since been taken down is removed from this table automatically." %}</p>
   {% else %}
     <div class="card empty">
       <div class="big">{% icon "compare" %}</div>
-      <h3>Nothing to compare yet</h3>
-      <p class="muted">Press <strong>Compare</strong> on any listing and it will appear
-        here next to the others.</p>
-      <a class="btn btn-primary" href="{% url 'property_list' %}">Browse properties</a>
+      <h3>{% translate "Nothing to compare yet" %}</h3>
+      <p class="muted">{% translate "Press <strong>Compare</strong> on any listing and it will appear here next to the others." %}</p>
+      <a class="btn btn-primary" href="{% url 'property_list' %}">{% translate "Browse properties" %}</a>
     </div>
   {% endif %}
 </main>

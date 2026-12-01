@@ -90,6 +90,8 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',
+    'pages.bangla.BanglaMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -111,11 +113,12 @@ TEMPLATES = [
             'context_processors': [
                 'django.template.context_processors.debug',
                 'django.template.context_processors.request',
+                'django.template.context_processors.i18n',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'pages.context_processors.site_context',
             ],
-            'builtins': ['pages.templatetags.icons'],
+            'builtins': ['pages.templatetags.icons', 'django.templatetags.i18n'],
         },
     },
 ]
@@ -146,7 +149,11 @@ LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/'
 
 # i18n/tz
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'en'
+LANGUAGES = [('en', 'English'), ('bn', 'বাংলা')]
+LOCALE_PATHS = [BASE_DIR / 'locale']
+LANGUAGE_COOKIE_AGE = 60 * 60 * 24 * 365
+LANGUAGE_COOKIE_SAMESITE = 'Lax'
 TIME_ZONE = 'Asia/Dhaka'
 USE_I18N = True
 USE_TZ = True
@@ -170,7 +177,7 @@ def _asset_version():
     either file is edited, and stays stable otherwise.
     """
     stamps = []
-    for rel in ('css/app.css', 'js/app.js'):
+    for rel in ('css/app.css', 'js/app.js', 'js/bn.js'):
         f = BASE_DIR / 'static' / rel
         if f.exists():
             stamps.append(int(f.stat().st_mtime))

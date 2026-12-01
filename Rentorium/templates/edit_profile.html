@@ -1,10 +1,10 @@
 {% extends 'base.html' %}
-{% block title %}Edit profile &middot; {{ SITE_NAME }}{% endblock %}
+{% block title %}{% blocktranslate %}Edit profile &middot; {{ SITE_NAME }}{% endblocktranslate %}{% endblock %}
 {% block body %}
 <main class="wrap-md section">
   <div class="between" style="margin-bottom:1rem">
-    <h1 class="mb0">Edit profile</h1>
-    <a class="btn btn-ghost btn-sm" href="{% url 'profile' %}">Back</a>
+    <h1 class="mb0">{% translate "Edit profile" %}</h1>
+    <a class="btn btn-ghost btn-sm" href="{% url 'profile' %}">{% translate "Back" %}</a>
   </div>
 
   <form class="card" method="post" enctype="multipart/form-data" data-once>
@@ -25,7 +25,7 @@
     {% include 'partials/_field.html' with field=form.address %}
     {% include 'partials/_field.html' with field=form.bio %}
     {% include 'partials/_field.html' with field=form.profile_picture %}
-    <button class="btn btn-primary btn-block" type="submit">Save changes</button>
+    <button class="btn btn-primary btn-block" type="submit">{% translate "Save changes" %}</button>
   </form>
 </main>
 {% endblock %}

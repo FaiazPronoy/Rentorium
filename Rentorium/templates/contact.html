@@ -1,12 +1,11 @@
 {% extends 'base.html' %}
-{% block title %}Contact us &middot; {{ SITE_NAME }}{% endblock %}
+{% block title %}{% blocktranslate %}Contact us &middot; {{ SITE_NAME }}{% endblocktranslate %}{% endblock %}
 {% block body %}
 <main class="wrap section">
-  <nav class="breadcrumb"><a href="{% url 'home' %}">Home</a>
-    <span class="sep">/</span><span>Contact</span></nav>
-  <h1>Get in touch</h1>
-  <p class="muted">A question the common questions page does not answer, or something
-     that looks wrong? Write to us and a person will read it.</p>
+  <nav class="breadcrumb"><a href="{% url 'home' %}">{% translate "Home" %}</a>
+    <span class="sep">/</span><span>{% translate "Contact" %}</span></nav>
+  <h1>{% translate "Get in touch" %}</h1>
+  <p class="muted">{% translate "A question the common questions page does not answer, or something that looks wrong? Write to us and a person will read it." %}</p>
 
   <div class="row" style="margin-top:1.2rem;align-items:flex-start">
     <div class="col" style="flex:1.4 1 380px">
@@ -19,29 +18,29 @@
         </div>
         {% include 'partials/_field.html' with field=form.subject %}
         {% include 'partials/_field.html' with field=form.message %}
-        <button class="btn btn-primary btn-block" type="submit">Send message</button>
+        <button class="btn btn-primary btn-block" type="submit">{% translate "Send message" %}</button>
       </form>
     </div>
 
     <div class="col" style="flex:1 1 260px">
       <div class="card" style="margin-bottom:1.2rem">
-        <div class="card-title">Other ways to reach us</div>
+        <div class="card-title">{% translate "Other ways to reach us" %}</div>
         {% if SITE_EMAIL %}<div class="entry"><span class="ico">{% icon "mail" %}</span>
           <span class="body"><span class="t">{{ SITE_EMAIL }}</span>
-            <span class="s">We reply within one working day</span></span></div>{% endif %}
+            <span class="s">{% translate "We reply within one working day" %}</span></span></div>{% endif %}
         {% if SITE_PHONE %}<div class="entry"><span class="ico">{% icon "phone" %}</span>
           <span class="body"><span class="t">{{ SITE_PHONE }}</span>
             <span class="s">{{ SITE_HOURS }}</span></span></div>{% endif %}
         <div class="entry"><span class="ico">{% icon "building" %}</span>
           <span class="body"><span class="t">{{ SITE_ADDRESS }}</span>
-            <span class="s">Bangladesh</span></span></div>
+            <span class="s">{% translate "Bangladesh" %}</span></span></div>
       </div>
       <div class="card">
-        <div class="card-title">Faster answers</div>
+        <div class="card-title">{% translate "Faster answers" %}</div>
         <div class="links small">
-          <a href="{% url 'faqs' %}">Read the common questions</a><br>
-          <a href="{% url 'terms' %}">Terms of use</a><br>
-          <a href="{% url 'add_property' %}">How to list a property</a>
+          <a href="{% url 'faqs' %}">{% translate "Read the common questions" %}</a><br>
+          <a href="{% url 'terms' %}">{% translate "Terms of use" %}</a><br>
+          <a href="{% url 'add_property' %}">{% translate "How to list a property" %}</a>
         </div>
       </div>
     </div>

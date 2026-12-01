@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
-{% block title %}List a property &middot; {{ SITE_NAME }}{% endblock %}
+{% block title %}{% blocktranslate %}List a property &middot; {{ SITE_NAME }}{% endblocktranslate %}{% endblock %}
 {% block body %}
 <main class="wrap-md section">
-  <h1>What are you listing?</h1>
-  <p class="muted">Pick a type and we will ask only for the details that matter to it.</p>
+  <h1>{% translate "What are you listing?" %}</h1>
+  <p class="muted">{% translate "Pick a type and we will ask only for the details that matter to it." %}</p>
 
   <form method="post" class="card" data-once>
     {% csrf_token %}
@@ -19,30 +19,30 @@
           </div>
           <div style="font-weight:800">{{ radio.choice_label }}</div>
           <div class="tiny muted">
-            {% if radio.data.value == 'residential' %}Flats, houses, duplexes
-            {% elif radio.data.value == 'commercial' %}Offices, shops, warehouses
-            {% else %}Plots and farmland{% endif %}
+            {% if radio.data.value == 'residential' %}{% translate "Flats, houses, duplexes" %}
+            {% elif radio.data.value == 'commercial' %}{% translate "Offices, shops, warehouses" %}
+            {% else %}{% translate "Plots and farmland" %}{% endif %}
           </div>
         </label>
       {% endfor %}
     </div>
     {% for e in form.Type.errors %}<div class="err">{{ e }}</div>{% endfor %}
     <button class="btn btn-primary btn-block" style="margin-top:1.2rem" type="submit">
-      Continue
+      {% translate "Continue" %}
     </button>
   </form>
 
   <div class="card" style="margin-top:1.2rem">
-    <div class="card-title">Before you start</div>
+    <div class="card-title">{% translate "Before you start" %}</div>
     <ul class="small muted" style="margin:0;padding-left:1.2rem">
-      <li>Have a few clear photos ready. Listings with photos get far more views.</li>
-      <li>Upload the ownership paper if you have it. Verified owners rank higher.</li>
-      <li>An agent checks every listing before it goes live, usually within a day.</li>
+      <li>{% translate "Have a few clear photos ready. Listings with photos get far more views." %}</li>
+      <li>{% translate "Upload the ownership paper if you have it. Verified owners rank higher." %}</li>
+      <li>{% translate "An agent checks every listing before it goes live, usually within a day." %}</li>
     </ul>
     {% if my_count %}
       <p class="tiny muted" style="margin:.8rem 0 0">
-        You already have {{ my_count }} listing{{ my_count|pluralize }}.
-        <a href="{% url 'posted_properties' %}">Manage them</a>.
+        {% blocktranslate with s=my_count|pluralize %}You already have {{ my_count }} listing{{ s }}.{% endblocktranslate %}
+        <a href="{% url 'posted_properties' %}">{% translate "Manage them" %}</a>.
       </p>
     {% endif %}
   </div>
