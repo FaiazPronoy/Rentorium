@@ -1,27 +1,27 @@
 {% extends 'base.html' %}
-{% block title %}Edit {{ listing.Property_Name }} &middot; {{ SITE_NAME }}{% endblock %}
+{% block title %}{% blocktranslate with Property_Name=listing.Property_Name %}Edit {{ Property_Name }} &middot; {{ SITE_NAME }}{% endblocktranslate %}{% endblock %}
 {% block body %}
 <main class="wrap-md section">
   <div class="between" style="margin-bottom:1rem">
     <div>
-      <h1 class="mb0">Edit listing</h1>
+      <h1 class="mb0">{% translate "Edit listing" %}</h1>
       <p class="muted mb0">{{ listing.Property_Name }}</p>
     </div>
     <div class="btn-group">
-      <a class="btn btn-ghost btn-sm" href="{% url 'manage_images' listing.pk %}">Photos</a>
-      <a class="btn btn-ghost btn-sm" href="{{ listing.get_absolute_url }}">View</a>
+      <a class="btn btn-ghost btn-sm" href="{% url 'manage_images' listing.pk %}">{% translate "Photos" %}</a>
+      <a class="btn btn-ghost btn-sm" href="{{ listing.get_absolute_url }}">{% translate "View" %}</a>
     </div>
   </div>
 
   {% if listing.rejection_reason %}
     <div class="alert alert-warn" style="margin-bottom:1rem">
-      <span><strong>An agent asked for changes:</strong> {{ listing.rejection_reason }}</span>
+      <span>{% blocktranslate with rejection_reason=listing.rejection_reason %}<strong>An agent asked for changes:</strong> {{ rejection_reason }}{% endblocktranslate %}</span>
     </div>
   {% endif %}
 
   {% if form.errors %}
     <div class="alert alert-error" style="margin-bottom:1rem">
-      <span>Please fix the highlighted fields below.</span>
+      <span>{% translate "Please fix the highlighted fields below." %}</span>
     </div>
   {% endif %}
 
@@ -37,14 +37,14 @@
       {% endfor %}
     </div>
     <div class="field">
-      <label for="id_images">Add more photos</label>
+      <label for="id_images">{% translate "Add more photos" %}</label>
       <input type="file" name="images" id="id_images" multiple accept="image/*"
              data-preview="imgPreview">
       <div id="imgPreview" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem"></div>
     </div>
-    <button class="btn btn-primary btn-block" type="submit">Save changes</button>
+    <button class="btn btn-primary btn-block" type="submit">{% translate "Save changes" %}</button>
     <p class="tiny muted center" style="margin:.8rem 0 0">
-      An edit sends the listing back to the approval queue.
+      {% translate "An edit sends the listing back to the approval queue." %}
     </p>
   </form>
 </main>

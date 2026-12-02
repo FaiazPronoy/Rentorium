@@ -42,7 +42,7 @@ def home(request):
             ('sale', 'For sale', tabs['sale']),
         ],
         'top_review': Reviews.objects.filter(is_published=True)
-                                     .select_related('user')[:9],
+                                     .select_related('user')[:3],
         'counts': {
             'residential': live.filter(Property_type='residential').count(),
             'commercial': live.filter(Property_type='commercial').count(),

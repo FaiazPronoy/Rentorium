@@ -1,14 +1,14 @@
 {% extends 'auth_base.html' %}
-{% block title %}Enter your code{% endblock %}
+{% block title %}{% translate "Enter your code" %}{% endblock %}
 {% block aside %}
-    <blockquote>Two-step sign in</blockquote>
-    <p>Two-step sign in keeps your listings and messages safe even if someone learns your password.</p>
+    <blockquote>{% translate "Two-step sign in" %}</blockquote>
+    <p>{% translate "Two-step sign in keeps your listings and messages safe even if someone learns your password." %}</p>
 {% endblock %}
 {% block card %}
 <div class="auth-card">
     <div class="auth-logo">
-      <h1>Check your <em>email</em></h1>
-      <p>We sent a 6 digit code to <b>{{ email }}</b>. It works once and expires in 10 minutes.</p>
+      <h1>{% translate "Check your <em>email</em>" %}</h1>
+      <p>{% blocktranslate %}We sent a 6 digit code to <b>{{ email }}</b>. It works once and expires in 10 minutes.{% endblocktranslate %}</p>
     </div>
 
     {% if messages %}
@@ -21,14 +21,14 @@
     <form method="post" data-once>
       {% csrf_token %}
       {% include 'partials/_field.html' with field=form.code %}
-      <button class="btn btn-primary btn-block btn-lg" type="submit">Sign in</button>
+      <button class="btn btn-primary btn-block btn-lg" type="submit">{% translate "Sign in" %}</button>
     </form>
 
     <form method="post" class="between" style="margin-top:1.1rem;font-size:.93rem">
       {% csrf_token %}
       <input type="hidden" name="action" value="resend">
-      <button class="btn btn-ghost btn-sm" type="submit">Send a new code</button>
-      <a href="{% url 'signin' %}">Start again</a>
+      <button class="btn btn-ghost btn-sm" type="submit">{% translate "Send a new code" %}</button>
+      <a href="{% url 'signin' %}">{% translate "Start again" %}</a>
     </form>
   </div>
 {% endblock %}

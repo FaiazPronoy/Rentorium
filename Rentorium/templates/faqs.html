@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
-{% block title %}Questions &middot; {{ SITE_NAME }}{% endblock %}
+{% block title %}{% blocktranslate %}Questions &middot; {{ SITE_NAME }}{% endblocktranslate %}{% endblock %}
 {% block body %}
 <main class="wrap-md section">
-  <h1>Common questions</h1>
-  <p class="muted">If yours is not here, <a href="{% url 'contact' %}">write to us</a>.</p>
+  <h1>{% translate "Common questions" %}</h1>
+  <p class="muted">{% translate "If yours is not here," %} <a href="{% url 'contact' %}">{% translate "write to us" %}</a>.</p>
 
   <div class="card">
     {% for f in faqs %}
@@ -12,7 +12,7 @@
         <p class="small muted" style="margin:.6rem 0 0;white-space:pre-line">{{ f.answer }}</p>
       </details>
     {% empty %}
-      <div class="empty"><p class="mb0">No questions have been published yet.</p></div>
+      <div class="empty"><p class="mb0">{% translate "No questions have been published yet." %}</p></div>
     {% endfor %}
   </div>
 </main>

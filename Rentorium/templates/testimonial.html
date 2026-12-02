@@ -1,23 +1,23 @@
 {% extends 'base.html' %}
 {% load property_filters %}
-{% block title %}Reviews &middot; {{ SITE_NAME }}{% endblock %}
+{% block title %}{% blocktranslate %}Reviews &middot; {{ SITE_NAME }}{% endblocktranslate %}{% endblock %}
 {% block body %}
 <main class="wrap section">
-  <nav class="breadcrumb"><a href="{% url 'home' %}">Home</a>
-    <span class="sep">/</span><span>Customer reviews</span></nav>
+  <nav class="breadcrumb"><a href="{% url 'home' %}">{% translate "Home" %}</a>
+    <span class="sep">/</span><span>{% translate "Customer reviews" %}</span></nav>
   <div class="section-head">
     <div>
-      <h1 class="mb0">What people say about {{ SITE_NAME }}</h1>
-      <p class="muted mb0">{{ review_count }} review{{ review_count|pluralize }}
-        {% if average %}&middot; {{ average }} out of 5 on average{% endif %}</p>
+      <h1 class="mb0">{% blocktranslate %}What people say about {{ SITE_NAME }}{% endblocktranslate %}</h1>
+      <p class="muted mb0">{% blocktranslate with s=review_count|pluralize %}{{ review_count }} review{{ s }}{% endblocktranslate %}
+        {% if average %}{% blocktranslate %}&middot; {{ average }} out of 5 on average{% endblocktranslate %}{% endif %}</p>
     </div>
     {% if is_logged_in %}
       <button class="btn btn-primary btn-sm" onclick="openModal('reviewModal')">
-        {% if mine %}Edit my review{% else %}Write a review{% endif %}
+        {% if mine %}{% translate "Edit my review" %}{% else %}{% translate "Write a review" %}{% endif %}
       </button>
     {% else %}
       <a class="btn btn-primary btn-sm"
-         href="{% url 'signin' %}?next={{ request.path|urlencode }}">Sign in to review</a>
+         href="{% url 'signin' %}?next={{ request.path|urlencode }}">{% translate "Sign in to review" %}</a>
     {% endif %}
   </div>
 
@@ -28,7 +28,7 @@
           <div class="score">{{ average }}</div>
           {{ average|stars }}
           <div class="tiny muted" style="margin-top:.4rem">
-            from {{ review_count }} review{{ review_count|pluralize }}</div>
+            {% blocktranslate with s=review_count|pluralize %}from {{ review_count }} review{{ s }}{% endblocktranslate %}</div>
         </div>
       </div>
       <div class="col">
@@ -36,7 +36,7 @@
           <div class="rating-rows">
             {% for b in breakdown %}
               <div class="r">
-                <span class="lbl">{{ b.star }} star</span>
+                <span class="lbl">{% blocktranslate with star=b.star %}{{ star }} star{% endblocktranslate %}</span>
                 <div class="bar"><i style="width:{{ b.pct }}%"></i></div>
                 <span class="n">{{ b.count }}</span>
               </div>
@@ -64,7 +64,7 @@
             </div>
             {% if r.user == profile %}
               <form method="post" action="{% url 'delete_testimonial' %}"
-                    data-confirm="Delete your review?">
+                    data-confirm="{% translate "Delete your review?" %}">
                 {% csrf_token %}
                 <button class="btn btn-ghost btn-sm" type="submit">{% icon "close" %}</button>
               </form>
@@ -77,8 +77,8 @@
   {% else %}
     <div class="card empty">
       <div class="big">{% icon "star" %}</div>
-      <h3>No reviews yet</h3>
-      <p class="muted">Be the first to say how {{ SITE_NAME }} worked out for you.</p>
+      <h3>{% translate "No reviews yet" %}</h3>
+      <p class="muted">{% blocktranslate %}Be the first to say how {{ SITE_NAME }} worked out for you.{% endblocktranslate %}</p>
     </div>
   {% endif %}
 </main>
@@ -86,11 +86,11 @@
 {% if is_logged_in %}
   <div class="modal" id="reviewModal">
     <div class="modal-box">
-      <h2>{% if mine %}Edit your review{% else %}Write a review{% endif %}</h2>
+      <h2>{% if mine %}{% translate "Edit your review" %}{% else %}{% translate "Write a review" %}{% endif %}</h2>
       <form method="post" data-once>
         {% csrf_token %}
         <div class="field">
-          <label>Your rating</label>
+          <label>{% translate "Your rating" %}</label>
           <div class="star-input">
             {% for radio in form.rating reversed %}
               <input type="radio" name="rating" id="s{{ radio.data.value }}"
@@ -103,9 +103,9 @@
         {% include 'partials/_field.html' with field=form.comment %}
         <div class="btn-group">
           <button class="btn btn-ghost btn-block" type="button"
-                  onclick="closeModal('reviewModal')">Cancel</button>
+                  onclick="closeModal('reviewModal')">{% translate "Cancel" %}</button>
           <button class="btn btn-primary btn-block" type="submit">
-            {% if mine %}Update{% else %}Post review{% endif %}</button>
+            {% if mine %}{% translate "Update" %}{% else %}{% translate "Post review" %}{% endif %}</button>
         </div>
       </form>
     </div>

@@ -1,12 +1,12 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}Browse by category &middot; {{ SITE_NAME }}{% endblock %}
+{% block title %}{% blocktranslate %}Browse by category &middot; {{ SITE_NAME }}{% endblocktranslate %}{% endblock %}
 {% block body %}
 <main class="wrap section">
-  <nav class="breadcrumb"><a href="{% url 'home' %}">Home</a>
-    <span class="sep">/</span><span>Categories</span></nav>
-  <h1>Browse by category</h1>
-  <p class="muted">Pick a type of property, or jump straight to an area.</p>
+  <nav class="breadcrumb"><a href="{% url 'home' %}">{% translate "Home" %}</a>
+    <span class="sep">/</span><span>{% translate "Categories" %}</span></nav>
+  <h1>{% translate "Browse by category" %}</h1>
+  <p class="muted">{% translate "Pick a type of property, or jump straight to an area." %}</p>
 
   <div class="cat-grid" style="margin:1.6rem 0 2rem">
     {% for g in groups %}
@@ -15,17 +15,17 @@
         <div class="feature-ico">{{ g.key|type_icon }}</div>
         <div>
           <h3>{{ g.label }}</h3>
-          <div class="sub">{{ g.count }} listing{{ g.count|pluralize }} available</div>
+          <div class="sub">{% blocktranslate with count=g.count s=g.count|pluralize %}{{ count }} listing{{ s }} available{% endblocktranslate %}</div>
           <div class="chips" style="margin-top:.7rem">
-            <span class="badge">{{ g.rent }} to rent</span>
-            <span class="badge">{{ g.sale }} to buy</span>
+            <span class="badge">{% blocktranslate with rent=g.rent %}{{ rent }} to rent{% endblocktranslate %}</span>
+            <span class="badge">{% blocktranslate with sale=g.sale %}{{ sale }} to buy{% endblocktranslate %}</span>
           </div>
         </div>
       </a>
     {% endfor %}
   </div>
 
-  <div class="section-head" style="margin-top:2.6rem"><div><h2 class="mb0">Where the listings are</h2></div></div>
+  <div class="section-head" style="margin-top:2.6rem"><div><h2 class="mb0">{% translate "Where the listings are" %}</h2></div></div>
   {% if areas %}
     <div class="grid grid-4">
       {% for a in areas %}
@@ -36,7 +36,7 @@
       {% endfor %}
     </div>
   {% else %}
-    <div class="card empty"><p class="mb0">No live listings yet.</p></div>
+    <div class="card empty"><p class="mb0">{% translate "No live listings yet." %}</p></div>
   {% endif %}
 </main>
 {% endblock %}

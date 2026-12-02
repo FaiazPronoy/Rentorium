@@ -1,14 +1,14 @@
 {% extends 'base.html' %}
-{% block title %}Page not found &middot; {{ SITE_NAME }}{% endblock %}
+{% block title %}{% blocktranslate %}Page not found &middot; {{ SITE_NAME }}{% endblocktranslate %}{% endblock %}
 {% block body %}
 <main class="wrap-sm section">
   <div class="card empty" style="padding-block:4rem">
     <div class="big">{% icon "search" %}</div>
-    <h1>We cannot find that page</h1>
-    <p class="muted">It may have been taken down, or it may not be yours to look at.</p>
+    <h1>{% translate "We cannot find that page" %}</h1>
+    <p class="muted">{% translate "It may have been taken down, or it may not be yours to look at." %}</p>
     <div class="btn-group" style="justify-content:center">
-      <a class="btn btn-primary" href="{% url 'home' %}">Back to home</a>
-      <a class="btn btn-ghost" href="{% url 'property_list' %}">Browse properties</a>
+      <a class="btn btn-primary" href="{% url 'home' %}">{% translate "Back to home" %}</a>
+      <a class="btn btn-ghost" href="{% url 'property_list' %}">{% translate "Browse properties" %}</a>
     </div>
   </div>
 </main>

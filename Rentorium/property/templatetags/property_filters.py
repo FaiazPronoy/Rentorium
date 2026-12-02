@@ -1,5 +1,6 @@
 from django import template
 from django.utils.safestring import mark_safe
+from django.utils.translation import gettext
 
 register = template.Library()
 
@@ -23,9 +24,9 @@ def money(value):
     except (TypeError, ValueError):
         return value
     if number >= 10000000:
-        return f'{number / 10000000:.2f} crore'.replace('.00 ', ' ')
+        return f'{number / 10000000:.2f} '.replace('.00 ', ' ') + gettext('crore')
     if number >= 100000:
-        return f'{number / 100000:.2f} lakh'.replace('.00 ', ' ')
+        return f'{number / 100000:.2f} '.replace('.00 ', ' ') + gettext('lakh')
     return f'{number:,.0f}'
 
 

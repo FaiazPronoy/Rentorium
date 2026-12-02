@@ -77,11 +77,11 @@ class UserProfile(models.Model):
         return self.name or self.email
 
     def save(self, *args, **kwargs):
-        # role and is_agent are two views of the same fact, so keep them in step
-        if self.role == self.Role.AGENT:
-            self.is_agent = True
-        elif self.is_agent and self.role != self.Role.AGENT:
-            self.role = self.Role.AGENT
+        # the role is the fact; is_agent is derived from it, so demoting works
+        self.is_agent = self.role == self.Role.AGENT
+        update_fields = kwargs.get('update_fields')
+        if update_fields is not None and 'role' in update_fields:
+            kwargs['update_fields'] = {*update_fields, 'is_agent'}
         super().save(*args, **kwargs)
 
     # helpers
@@ -116,7 +116,7 @@ class UserProfile(models.Model):
                                  'suspended_reason', 'suspended_by'])
         # Their listings come off the site with them, but stay in the database
         # so lifting the suspension puts everything back untouched.
-        self.properties.filter(is_archived=False).update(is_archived=True)
+        self.properties.filter(is_archived=False).update(is_archived=True, hidden_by_suspension=True)
         self.user.is_active = False
         self.user.save(update_fields=['is_active'])
 
@@ -127,7 +127,8 @@ class UserProfile(models.Model):
         self.suspended_by = by
         self.save(update_fields=['is_suspended', 'suspended_at',
                                  'suspended_reason', 'suspended_by'])
-        self.properties.filter(is_archived=True).update(is_archived=False)
+        # only what the suspension hid; what the owner hid stays hidden
+        self.properties.filter(hidden_by_suspension=True).update(is_archived=False, hidden_by_suspension=False)
         self.user.is_active = True
         self.user.save(update_fields=['is_active'])
 

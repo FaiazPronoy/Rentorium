@@ -1,7 +1,15 @@
 from django import template
 from django.utils.safestring import mark_safe
 
+from pages.bangla import is_bangla, say
+
 register = template.Library()
+
+
+@register.filter
+def bn(value):
+    """A word from the data, in Bangla when the page is in Bangla."""
+    return (is_bangla() and say(str(value))) or value
 
 
 ICONS = {

@@ -1,42 +1,42 @@
 {% extends 'base.html' %}
-{% block title %}Stats &middot; {{ listing.Property_Name }}{% endblock %}
+{% block title %}{% blocktranslate with Property_Name=listing.Property_Name %}Stats &middot; {{ Property_Name }}{% endblocktranslate %}{% endblock %}
 {% block body %}
 <main class="wrap section">
   <nav class="breadcrumb">
-    <a href="{% url 'posted_properties' %}">My listings</a>
+    <a href="{% url 'posted_properties' %}">{% translate "My listings" %}</a>
     <span class="sep">/</span>
     <a href="{{ listing.get_absolute_url }}">{{ listing.Property_Name|truncatechars:36 }}</a>
-    <span class="sep">/</span><span>Insights</span>
+    <span class="sep">/</span><span>{% translate "Insights" %}</span>
   </nav>
   <div class="section-head">
     <div>
-      <h1 class="mb0">How this listing is doing</h1>
+      <h1 class="mb0">{% translate "How this listing is doing" %}</h1>
       <p class="muted mb0">{{ listing.Property_Name }}</p>
     </div>
     <div class="btn-group">
       <a class="btn btn-ghost btn-sm" href="{% url 'update_property' listing.pk %}">
-        {% icon "edit" %} Edit</a>
+        {% icon "edit" %} {% translate "Edit" %}</a>
       <a class="btn btn-ghost btn-sm" href="{% url 'manage_images' listing.pk %}">
-        {% icon "camera" %} Photos</a>
+        {% icon "camera" %} {% translate "Photos" %}</a>
       <a class="btn btn-ghost btn-sm" href="{{ listing.get_absolute_url }}">
-        {% icon "eye" %} View</a>
+        {% icon "eye" %} {% translate "View" %}</a>
     </div>
   </div>
 
   <div class="grid grid-4" style="margin-bottom:1.4rem">
-    <div class="stat"><div class="k">Views, all time</div><div class="v">{{ listing.view_count }}</div></div>
-    <div class="stat"><div class="k">Views, 30 days</div><div class="v">{{ views_30d }}</div></div>
-    <div class="stat"><div class="k">Saved by</div><div class="v pos">{{ saves }}</div></div>
-    <div class="stat"><div class="k">Enquiries</div><div class="v">{{ enquiries }}</div></div>
-    <div class="stat"><div class="k">Visit requests</div><div class="v">{{ visits }}</div></div>
-    <div class="stat"><div class="k">Visits accepted</div><div class="v">{{ accepted_visits }}</div></div>
-    <div class="stat"><div class="k">Reviews</div><div class="v">{{ reviews }}</div></div>
-    <div class="stat"><div class="k">Rating</div>
+    <div class="stat"><div class="k">{% translate "Views, all time" %}</div><div class="v">{{ listing.view_count }}</div></div>
+    <div class="stat"><div class="k">{% translate "Views, 30 days" %}</div><div class="v">{{ views_30d }}</div></div>
+    <div class="stat"><div class="k">{% translate "Saved by" %}</div><div class="v pos">{{ saves }}</div></div>
+    <div class="stat"><div class="k">{% translate "Enquiries" %}</div><div class="v">{{ enquiries }}</div></div>
+    <div class="stat"><div class="k">{% translate "Visit requests" %}</div><div class="v">{{ visits }}</div></div>
+    <div class="stat"><div class="k">{% translate "Visits accepted" %}</div><div class="v">{{ accepted_visits }}</div></div>
+    <div class="stat"><div class="k">{% translate "Reviews" %}</div><div class="v">{{ reviews }}</div></div>
+    <div class="stat"><div class="k">{% translate "Rating" %}</div>
       <div class="v">{% if listing.rating %}{{ listing.rating }}{% else %}-{% endif %}</div></div>
   </div>
 
   <div class="card" style="margin-bottom:1.2rem">
-    <div class="card-title">Views, last 30 days</div>
+    <div class="card-title">{% translate "Views, last 30 days" %}</div>
     <div class="bars" style="height:170px">
       {% for c in chart %}
         <div class="b" title="{{ c.label }}: {{ c.value }}">
@@ -49,7 +49,7 @@
   </div>
 
   <div class="card">
-    <div class="card-title">People who saved this</div>
+    <div class="card-title">{% translate "People who saved this" %}</div>
     {% for f in recent_savers %}
       <div class="entry" style="padding:.5rem 0">
         <span class="avatar avatar-sm" style="background:{{ f.profile.avatar_color }}">
@@ -60,7 +60,7 @@
         </span>
       </div>
     {% empty %}
-      <p class="muted tiny mb0">Nobody has saved it yet.</p>
+      <p class="muted tiny mb0">{% translate "Nobody has saved it yet." %}</p>
     {% endfor %}
   </div>
 </main>

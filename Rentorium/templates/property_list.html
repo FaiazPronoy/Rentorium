@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% load property_filters %}
-{% block title %}Browse properties &middot; {{ SITE_NAME }}{% endblock %}
+{% block title %}{% blocktranslate %}Browse properties &middot; {{ SITE_NAME }}{% endblocktranslate %}{% endblock %}
 {% block head %}{% if view_mode == 'map' %}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
@@ -11,14 +11,14 @@
 
   <div class="page-head">
     <div class="wrap">
-      <nav class="breadcrumb" aria-label="Breadcrumb" style="margin-bottom:.6rem">
-        <a href="{% url 'home' %}">Home</a>
+      <nav class="breadcrumb" aria-label="{% translate "Breadcrumb" %}" style="margin-bottom:.6rem">
+        <a href="{% url 'home' %}">{% translate "Home" %}</a>
         <span class="sep">/</span>
-        <span>Browse</span>
+        <span>{% translate "Browse" %}</span>
       </nav>
-      <h1 class="mb0">{% if filter_form.active_count %}Search results{% else %}Browse properties{% endif %}</h1>
-      <p class="muted mb0">{{ total }} place{{ total|pluralize }}
-        {% if filter_form.active_count %}match your filters{% else %}live right now{% endif %}.</p>
+      <h1 class="mb0">{% if filter_form.active_count %}{% translate "Search results" %}{% else %}{% translate "Browse properties" %}{% endif %}</h1>
+      <p class="muted mb0">{% blocktranslate with s=total|pluralize %}{{ total }} place{{ s }}{% endblocktranslate %}
+        {% if filter_form.active_count %}{% translate "match your filters" %}{% else %}{% translate "live right now" %}{% endif %}.</p>
     </div>
   </div>
 
@@ -27,16 +27,16 @@
     <div></div>
     <div class="btn-group">
       <button class="btn btn-ghost btn-sm filter-open-btn" type="button" onclick="openFilters()">
-        {% icon "filter" %} Filters
+        {% icon "filter" %} {% translate "Filters" %}
         {% if filter_form.active_count %}<span class="badge badge-ok">{{ filter_form.active_count }}</span>{% endif %}
       </button>
-      <nav class="viewswitch" aria-label="How to show the results">
+      <nav class="viewswitch" aria-label="{% translate "How to show the results" %}">
         <a class="{% if view_mode == 'grid' %}on{% endif %}" href="?{% url_replace view='' %}"
-           {% if view_mode == 'grid' %}aria-current="page"{% endif %}>{% icon "grid" %} Grid</a>
+           {% if view_mode == 'grid' %}aria-current="page"{% endif %}>{% icon "grid" %} {% translate "Grid" %}</a>
         <a class="{% if view_mode == 'list' %}on{% endif %}" href="?{% url_replace view='list' %}"
-           {% if view_mode == 'list' %}aria-current="page"{% endif %}>{% icon "list" %} List</a>
+           {% if view_mode == 'list' %}aria-current="page"{% endif %}>{% icon "list" %} {% translate "List" %}</a>
         <a class="{% if view_mode == 'map' %}on{% endif %}" href="?{% url_replace view='map' %}"
-           {% if view_mode == 'map' %}aria-current="page"{% endif %}>{% icon "map" %} Map</a>
+           {% if view_mode == 'map' %}aria-current="page"{% endif %}>{% icon "map" %} {% translate "Map" %}</a>
       </nav>
     </div>
   </div>
@@ -47,13 +47,13 @@
       <form class="card sticky-side" method="get" id="filterForm">
         {% if view_mode != 'grid' %}<input type="hidden" name="view" value="{{ view_mode }}">{% endif %}
         <div class="between" style="margin-bottom:1rem">
-          <div class="card-title mb0">Filters</div>
+          <div class="card-title mb0">{% translate "Filters" %}</div>
           <div class="btn-group">
             {% if filter_form.active_count %}
-              <a class="tiny" href="{% url 'property_list' %}">Clear all</a>
+              <a class="tiny" href="{% url 'property_list' %}">{% translate "Clear all" %}</a>
             {% endif %}
             <button class="filter-close-btn" type="button" onclick="closeFilters()"
-                    aria-label="Close the filters">{% icon "close" %}</button>
+                    aria-label="{% translate "Close the filters" %}">{% icon "close" %}</button>
           </div>
         </div>
 
@@ -64,7 +64,7 @@
         {% include 'partials/_field.html' with field=filter_form.area %}
 
         <div class="field">
-          <label>Price range ({{ CURRENCY_SIGN }})</label>
+          <label>{% blocktranslate %}Price range ({{ CURRENCY_SIGN }}){% endblocktranslate %}</label>
           <div class="row" style="gap:.55rem">
             <div class="col">{{ filter_form.min_price }}</div>
             <div class="col">{{ filter_form.max_price }}</div>
@@ -87,8 +87,8 @@
         <div data-only-for="commercial">
           {% include 'partials/_field.html' with field=filter_form.business_type %}
           <div class="check-row" style="margin-bottom:1.05rem">
-            <label>{{ filter_form.has_conference }} <span>Conference room</span></label>
-            <label>{{ filter_form.has_security }} <span>Security</span></label>
+            <label>{{ filter_form.has_conference }} <span>{% translate "Conference room" %}</span></label>
+            <label>{{ filter_form.has_security }} <span>{% translate "Security" %}</span></label>
           </div>
         </div>
 
@@ -100,7 +100,7 @@
           <details class="field" {% if filter_form.amenities.value %}open{% endif %}>
             <summary style="cursor:pointer;font-size:.885rem;font-weight:650;
                             color:var(--text-2);margin-bottom:.5rem">
-              Amenities</summary>
+              {% translate "Amenities" %}</summary>
             <div class="check-row" style="flex-direction:column;align-items:flex-start;
                         gap:.45rem;padding-top:.5rem">
               {% for box in filter_form.amenities %}
@@ -113,12 +113,12 @@
         {% include 'partials/_field.html' with field=filter_form.ordering %}
 
         <button class="btn btn-primary btn-block" type="submit">
-          {% icon "search" %} Apply filters</button>
+          {% icon "search" %} {% translate "Apply filters" %}</button>
 
         {% if is_logged_in %}
           <button class="btn btn-ghost btn-block btn-sm" type="button"
                   style="margin-top:.55rem" onclick="openModal('saveSearch')">
-            {% icon "heart" %} Save this search
+            {% icon "heart" %} {% translate "Save this search" %}
           </button>
         {% endif %}
       </form>
@@ -128,17 +128,15 @@
       {% if view_mode == 'map' %}
         <div class="mapwrap">
           <div id="map" data-points="{{ map_points }}"></div>
-          <noscript><div class="map-fallback">The map needs JavaScript. The grid view shows
-            every listing without it.</div></noscript>
+          <noscript><div class="map-fallback">{% translate "The map needs JavaScript. The grid view shows every listing without it." %}</div></noscript>
         </div>
-        <p class="tiny muted" style="margin-top:.7rem">Pins show the neighbourhood, not the
-          building. Owners share the exact address once a viewing is agreed.</p>
+        <p class="tiny muted" style="margin-top:.7rem">{% translate "Pins show the neighbourhood, not the building. Owners share the exact address once a viewing is agreed." %}</p>
         {% if map_list %}
           <ul class="maplist" data-maplist>
             {% for m in map_list %}
               <li><button type="button" data-pin="{{ m.id }}">
                 <span class="t">{{ m.title }}</span>
-                <span class="s">{{ m.area }}, {{ m.price }} {{ m.unit }}</span>
+                <span class="s">{{ m.area }}, {{ m.price }} {{ m.unit|bn }}</span>
               </button></li>
             {% endfor %}
           </ul>
@@ -153,10 +151,9 @@
       {% else %}
         <div class="card empty">
           <div class="big">{% icon "search" %}</div>
-          <h3>No matching properties</h3>
-          <p class="muted">Try a wider budget or fewer filters. You can also save this
-            search.</p>
-          <a class="btn btn-primary" href="{% url 'property_list' %}">Clear all filters</a>
+          <h3>{% translate "No matching properties" %}</h3>
+          <p class="muted">{% translate "Try a wider budget or fewer filters. You can also save this search." %}</p>
+          <a class="btn btn-primary" href="{% url 'property_list' %}">{% translate "Clear all filters" %}</a>
         </div>
       {% endif %}
     </div>
@@ -167,26 +164,25 @@
 {% if is_logged_in %}
   <div class="modal" id="saveSearch">
     <div class="modal-box">
-      <h2>Save this search</h2>
-      <p class="muted tiny">We will keep these filters, and tell you how many new
-        properties have matched since you last looked.</p>
+      <h2>{% translate "Save this search" %}</h2>
+      <p class="muted tiny">{% translate "We will keep these filters, and tell you how many new properties have matched since you last looked." %}</p>
       <form method="post" action="{% url 'save_search' %}" data-once style="margin-top:1.2rem">
         {% csrf_token %}
         <input type="hidden" name="query_string" value="{{ request.GET.urlencode }}">
         <div class="field">
-          <label for="label">Name this search</label>
+          <label for="label">{% translate "Name this search" %}</label>
           <input id="label" name="label" maxlength="60" required
-                 placeholder="Three bed flats in Dhanmondi under 40k">
+                 placeholder="{% translate "Three bed flats in Dhanmondi under 40k" %}">
         </div>
         <label style="display:flex;gap:.55rem;align-items:center;margin-bottom:1.2rem;
                       font-weight:500;color:var(--text-2)">
           <input type="checkbox" name="alert_enabled" checked>
-          <span>Count new matches for me</span>
+          <span>{% translate "Count new matches for me" %}</span>
         </label>
         <div class="btn-group">
           <button class="btn btn-ghost btn-block" type="button"
-                  onclick="closeModal('saveSearch')">Cancel</button>
-          <button class="btn btn-primary btn-block" type="submit">Save search</button>
+                  onclick="closeModal('saveSearch')">{% translate "Cancel" %}</button>
+          <button class="btn btn-primary btn-block" type="submit">{% translate "Save search" %}</button>
         </div>
       </form>
     </div>

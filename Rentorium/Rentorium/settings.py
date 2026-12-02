@@ -39,7 +39,10 @@ ALLOWED_HOSTS = [h for h in env('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,tes
 # like), Django sees plain HTTP unless it is told which header carries the
 # real scheme. Without this, `request.is_secure()` is False, the secure
 # cookies below are set but never sent back, and sign in silently fails.
-SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+# Only trust the header behind such a proxy: anywhere else a client could send it
+# and pretend to be on HTTPS. Set DJANGO_BEHIND_PROXY=False on a server without one.
+if env_bool('DJANGO_BEHIND_PROXY', not DEBUG):
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 # Django checks the Origin of every POST over HTTPS against this list.
 _public_hosts = [h for h in ALLOWED_HOSTS
@@ -56,7 +59,6 @@ if not DEBUG:
     # hosts that already force HTTPS at the proxy can switch this off
     SECURE_SSL_REDIRECT = env_bool('DJANGO_SSL_REDIRECT', True)
     SECURE_CONTENT_TYPE_NOSNIFF = True
-    SECURE_BROWSER_XSS_FILTER = True
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_HSTS_SECONDS = 31536000
@@ -88,11 +90,14 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',
+    'pages.bangla.BanglaMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'pages.security.SecurityHeadersMiddleware',
 ]
 
 ROOT_URLCONF = 'Rentorium.urls'
@@ -108,11 +113,12 @@ TEMPLATES = [
             'context_processors': [
                 'django.template.context_processors.debug',
                 'django.template.context_processors.request',
+                'django.template.context_processors.i18n',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'pages.context_processors.site_context',
             ],
-            'builtins': ['pages.templatetags.icons'],
+            'builtins': ['pages.templatetags.icons', 'django.templatetags.i18n'],
         },
     },
 ]
@@ -121,8 +127,11 @@ TEMPLATES = [
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-        'OPTIONS': {'timeout': 20},
+        # a different file for checks and backups; the default is the usual one
+        'NAME': env('DJANGO_DB_PATH', BASE_DIR / 'db.sqlite3'),
+        # A transaction that reads and then writes cannot wait for the lock, SQLite just
+        # refuses it. IMMEDIATE takes the write lock at the start, where the timeout applies.
+        'OPTIONS': {'timeout': 20, 'transaction_mode': 'IMMEDIATE'},
     }
 }
 
@@ -140,7 +149,11 @@ LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/'
 
 # i18n/tz
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'en'
+LANGUAGES = [('en', 'English'), ('bn', 'বাংলা')]
+LOCALE_PATHS = [BASE_DIR / 'locale']
+LANGUAGE_COOKIE_AGE = 60 * 60 * 24 * 365
+LANGUAGE_COOKIE_SAMESITE = 'Lax'
 TIME_ZONE = 'Asia/Dhaka'
 USE_I18N = True
 USE_TZ = True
@@ -164,7 +177,7 @@ def _asset_version():
     either file is edited, and stays stable otherwise.
     """
     stamps = []
-    for rel in ('css/app.css', 'js/app.js'):
+    for rel in ('css/app.css', 'js/app.js', 'js/bn.js'):
         f = BASE_DIR / 'static' / rel
         if f.exists():
             stamps.append(int(f.stat().st_mtime))

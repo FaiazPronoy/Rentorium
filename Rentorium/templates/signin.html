@@ -1,14 +1,14 @@
 {% extends 'auth_base.html' %}
-{% block title %}Sign in{% endblock %}
+{% block title %}{% translate "Sign in" %}{% endblock %}
 {% block aside %}
-    <blockquote>Homes, offices and land to rent or buy.</blockquote>
-    <p>Every listing is checked by an agent before it goes live.</p>
+    <blockquote>{% translate "Homes, offices and land to rent or buy." %}</blockquote>
+    <p>{% translate "Every listing is checked by an agent before it goes live." %}</p>
 {% endblock %}
 {% block card %}
 <div class="auth-card">
     <div class="auth-logo">
-      <h1>Welcome <em>back</em></h1>
-      <p>Sign in to your account.</p>
+      <h1>{% translate "Welcome <em>back</em>" %}</h1>
+      <p>{% translate "Sign in to your account." %}</p>
     </div>
 
     {% if messages %}
@@ -31,17 +31,17 @@
       {% include 'partials/_field.html' with field=form.username %}
       {% include 'partials/_field.html' with field=form.password %}
       <button class="btn btn-primary btn-block btn-lg" type="submit"
-              {% if locked %}disabled{% endif %}>Sign in</button>
+              {% if locked %}disabled{% endif %}>{% translate "Sign in" %}</button>
     </form>
 
     <div class="between" style="margin-top:1.1rem;font-size:.93rem">
-      <a href="{% url 'password_reset' %}">Forgot your password?</a>
-      <a href="{% url 'signup' %}">Create an account</a>
+      <a href="{% url 'password_reset' %}">{% translate "Forgot your password?" %}</a>
+      <a href="{% url 'signup' %}">{% translate "Create an account" %}</a>
     </div>
 
     {% if demo %}
       <div class="keyrack">
-        <p class="keyrack-title">Demo accounts</p>
+        <p class="keyrack-title">{% translate "Demo accounts" %}</p>
         <div class="keys">
           {% for d in demo %}
             <form method="post" action="{% url 'signin' %}">

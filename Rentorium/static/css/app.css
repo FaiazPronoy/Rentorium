@@ -9,6 +9,16 @@
    ===================================================================== */
 
 /* 1. Tokens ------------------------------------------------------------ */
+/* Bangla: SolaimanLipi, a Bangladeshi face from Ekushey. Only Bangla characters and the taka
+   sign use it, and the files load only on pages that contain them. size-adjust matches
+   its height to Albert Sans. */
+@font-face{font-family:"SolaimanLipi";font-style:normal;font-weight:400 550;font-display:swap;size-adjust:108%;
+  src:url("../fonts/solaimanlipi-normal.woff2") format("woff2");
+  unicode-range:U+0964-0965,U+0980-09FF,U+200C-200D,U+25CC}
+@font-face{font-family:"SolaimanLipi";font-style:normal;font-weight:600 900;font-display:swap;size-adjust:108%;
+  src:url("../fonts/solaimanlipi-bold.woff2") format("woff2");
+  unicode-range:U+0964-0965,U+0980-09FF,U+200C-200D,U+25CC}
+
 :root{
   color-scheme:light;
 
@@ -53,7 +63,7 @@
   --info:#0B6E7A;
   --info-soft:#DDF1F3;
 
-  --f-sans:"Albert Sans","Noto Sans Bengali","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --f-sans:"Albert Sans","SolaimanLipi","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
   --f-display:var(--f-sans);
   --f-serif:var(--f-sans);
   --f-num:var(--f-sans);
@@ -277,13 +287,6 @@ img[data-fade].ready{opacity:1}
   border-radius:var(--r-pill);background:var(--brand);color:#fff;font-size:.66rem;font-weight:800;
   line-height:17px;text-align:center;border:2px solid var(--surface)}
 :root[data-theme="dark"] .bell .dot{color:#2B1017}
-#themeBtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);
-  background:var(--surface);color:var(--text-2);cursor:pointer;display:grid;place-items:center;
-  transition:transform var(--t), background-color var(--t-fast)}
-#themeBtn:hover{background:var(--surface-2);color:var(--text);transform:rotate(-15deg)}
-#themeBtn .i-sun{display:none}
-:root[data-theme="dark"] #themeBtn .i-sun{display:block}
-:root[data-theme="dark"] #themeBtn .i-moon{display:none}
 .nav-toggle{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);
   background:var(--surface);color:var(--text);cursor:pointer;place-items:center}
 
@@ -887,7 +890,7 @@ body:has(.compare-bar:not(.hide)) #toTop{bottom:clamp(5rem,10vw,6rem)}
 .auth-logo h1{font-size:clamp(1.8rem,1.4rem + 1.2vw,2.3rem);margin-bottom:.3rem}
 .auth-logo p{color:var(--muted);font-size:1rem}
 .auth hr{border:0;border-top:1px solid var(--border);margin:1.3rem 0 1rem}
-.auth-back{position:absolute;top:1.4rem;right:clamp(1.2rem,4vw,3rem);display:inline-flex;align-items:center;gap:.4rem;
+.auth-back{display:inline-flex;align-items:center;gap:.4rem;
   font-size:.93rem;font-weight:650;color:var(--muted)}
 .auth-back:hover{color:var(--text);text-decoration:none}
 @media (max-width:900px){
@@ -1018,11 +1021,10 @@ main > section.band:last-child + .compare-bar + .foot,.band-dark + .foot{border-
   .find-scrim{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.45)}
 }
 
-.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
-.kinds a{display:flex;align-items:center;gap:.9rem;padding:1rem 1.1rem;border:1px solid var(--border);
-  border-radius:var(--r);color:var(--text);transition:border-color var(--t-fast), box-shadow var(--t-fast)}
-.kinds a:hover{text-decoration:none;border-color:var(--border-strong);box-shadow:var(--shadow)}
-.kinds .ico{width:44px;height:44px;border-radius:12px;background:var(--brand-soft);color:var(--brand);flex:none}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2rem;border-top:1px solid var(--border)}
+.kinds a{display:flex;align-items:center;gap:.75rem;padding:1rem .15rem;border-bottom:1px solid var(--border);color:var(--text)}
+.kinds a:hover{text-decoration:none;border-bottom-color:var(--text)}
+.kinds .ico{width:auto;height:auto;border-radius:0;background:none;display:inline-flex;color:var(--brand);flex:none}
 .kinds b{display:block;font-weight:600}
 .kinds small{display:block;color:var(--muted);font-size:.88rem}
 @media (max-width:760px){.kinds{grid-template-columns:1fr}}
@@ -1127,3 +1129,60 @@ main > section.band:last-child + .compare-bar + .foot,.band-dark + .foot{border-
 .movein{margin-top:.9rem;padding:1rem 1.1rem;border-radius:var(--r);background:var(--brand-soft)}
 .movein .v{font-family:var(--f-display);font-size:1.45rem;font-weight:700;color:var(--brand)}
 .price-block .p{font-family:var(--f-display);color:var(--text)}
+
+
+/* the listings layer: white page, square photos, the price set large, one accent */
+:root{--bg:#FFFFFF;--surface-2:#F6F4F2;--surface-3:#ECE8E4;--sunset:var(--brand);--sunset-bright:var(--brand);
+  --r-lg:0px;--r:2px;--r-sm:2px}
+html{background-image:none}
+.js.armed .reveal:not(.in){opacity:1;transform:none}
+.reveal.in{animation:none}
+.brand-mark{border-radius:0;background:var(--brand);box-shadow:none}
+.brand:hover .brand-mark{transform:none}
+.btn-primary{background:var(--brand)}
+.btn-primary:hover{box-shadow:none;filter:none;background:var(--brand-dark)}
+.findbar{border-radius:0;box-shadow:none;border:2px solid var(--text)}
+.findbar .go{border-radius:0;width:auto;height:auto;align-self:stretch;margin:0;padding:0 1.4rem;background:var(--text);color:var(--bg)}
+.hero-photo{border-radius:0}
+.hero-photo .hero-media img{animation:none}
+.seg,.seg span{border-radius:0}
+.rail a{flex-direction:row;padding-top:.85rem;padding-bottom:.85rem;font-weight:600}
+.rail a .ico-svg{display:none}
+.pcard-media,.pcard-media img,.pc-strip img{border-radius:0}
+.pcard:hover .pcard-media img{transform:none}
+.pcard .price,.pcard-price{font-size:1.25rem}
+.cat-tile{border-radius:0;box-shadow:none}
+.cat-tile .feature-ico{display:none}
+.foot .social a:hover{transform:none}
+.theme-row{padding-top:1rem}
+.text-link{min-height:24px;padding:0;border:0;background:none;color:var(--text-2);font:inherit;text-decoration:underline;cursor:pointer}
+.text-link .i-sun{display:none}
+:root[data-theme="dark"] .text-link .i-sun{display:inline}
+:root[data-theme="dark"] .text-link .i-moon{display:none}
+img[data-fade]{opacity:1;transition:none}
+.home-block .feature-ico,.cat .feature-ico{display:none}
+.risk-note{margin:.2rem 0;padding:.15rem .5rem;border-left:3px solid var(--warn);background:var(--warn-soft);color:var(--text)}
+/* home reviews: three plain quotes, no cards, no carousel */
+.said-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
+@media (max-width:860px){.said-list{grid-template-columns:1fr;gap:1.6rem}}
+.said-list blockquote{margin:0;padding-left:1rem;border-left:2px solid var(--border-strong)}
+.said-list p{font-size:1.02rem;line-height:1.6;color:var(--text);margin:.5rem 0 .8rem}
+.said-list footer{font-size:.9rem;color:var(--muted)}
+.said-list footer b{color:var(--text);font-weight:600;margin-right:.35rem}
+
+/* Language ------------------------------------------------------------- */
+.lang-form{flex:none;margin:0 0 0 auto}
+.auth-top .lang-form{margin:0 0 0 -.7rem}
+.lang-btn{min-height:44px;min-width:44px;padding:0 .7rem;border:0;border-radius:var(--r-pill);background:transparent;
+  color:var(--text-2);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.lang-btn:hover{background:var(--surface-2);color:var(--text)}
+.auth-top{position:absolute;top:.8rem;left:clamp(1.2rem,4vw,3rem);right:clamp(1.2rem,4vw,3rem);
+  display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:1rem}
+
+/* Bangla letters hang from a joining line and carry marks above and below it, so they
+   need no tracking and taller lines. */
+html[lang="bn"] *{letter-spacing:0 !important}
+html[lang="bn"] .code-input{letter-spacing:.3em !important}
+html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,html[lang="bn"] h4,
+html[lang="bn"] .hero-photo h1{line-height:1.35}
+html[lang="bn"] body{line-height:1.7}

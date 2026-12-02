@@ -1,46 +1,34 @@
 {% extends 'base.html' %}
-{% block title %}Terms of use &middot; {{ SITE_NAME }}{% endblock %}
+{% block title %}{% blocktranslate %}Terms of use &middot; {{ SITE_NAME }}{% endblocktranslate %}{% endblock %}
 {% block body %}
 <main class="wrap-md section">
-  <nav class="breadcrumb"><a href="{% url 'home' %}">Home</a>
-    <span class="sep">/</span><span>Terms of use</span></nav>
+  <nav class="breadcrumb"><a href="{% url 'home' %}">{% translate "Home" %}</a>
+    <span class="sep">/</span><span>{% translate "Terms of use" %}</span></nav>
 
-  <h1>Terms of use</h1>
-  <p class="muted">Last updated {% now "d F Y" %}. These terms cover how you may use
-     {{ SITE_NAME }}. They are written plainly on purpose; they are not legal advice.</p>
+  <h1>{% translate "Terms of use" %}</h1>
+  <p class="muted">{% translate "Last updated" %} {% now "d F Y" %}{% blocktranslate %}. These terms cover how you may use {{ SITE_NAME }}. They are written plainly on purpose; they are not legal advice.{% endblocktranslate %}</p>
 
   <div class="card" style="margin-top:1.6rem">
-    <h3>1. Using the site</h3>
-    <p class="small muted">You need an account to list a property, book a viewing or
-      message an owner. Keep your password to yourself and tell us straight away if you
-      think somebody else has it.</p>
+    <h3>{% translate "1. Using the site" %}</h3>
+    <p class="small muted">{% translate "You need an account to list a property, book a viewing or message an owner. Keep your password to yourself and tell us straight away if you think somebody else has it." %}</p>
 
-    <h3>2. Listing a property</h3>
-    <p class="small muted">List only what you own or are authorised to let. The details
-      and the photographs must be the real ones. Our team reviews every listing and can
-      send it back for changes or take it down.</p>
+    <h3>{% translate "2. Listing a property" %}</h3>
+    <p class="small muted">{% translate "List only what you own or are authorised to let. The details and the photographs must be the real ones. Our team reviews every listing and can send it back for changes or take it down." %}</p>
 
-    <h3>3. Viewings</h3>
-    <p class="small muted">A booking is a request until the owner accepts it. Turning up
-      without an accepted booking is a matter between you and the owner.</p>
+    <h3>{% translate "3. Viewings" %}</h3>
+    <p class="small muted">{% translate "A booking is a request until the owner accepts it. Turning up without an accepted booking is a matter between you and the owner." %}</p>
 
-    <h3>4. Reviews</h3>
-    <p class="small muted">One review per person per property. Write about the place and
-      the experience, not about the person. Abusive reviews are removed.</p>
+    <h3>{% translate "4. Reviews" %}</h3>
+    <p class="small muted">{% translate "One review per person per property. Write about the place and the experience, not about the person. Abusive reviews are removed." %}</p>
 
-    <h3>5. Your data</h3>
-    <p class="small muted">We keep what you give us so the service can work. Ownership
-      documents are shown only to you and to a verified member of our team. Delete your
-      account and everything attached to it goes with it.</p>
+    <h3>{% translate "5. Your data" %}</h3>
+    <p class="small muted">{% translate "We keep what you give us so the service can work. Ownership documents are shown only to you and to a verified member of our team. Delete your account and everything attached to it goes with it." %}</p>
 
-    <h3>6. What we do not do</h3>
-    <p class="small muted">We do not hold deposits, act as a broker, or guarantee any
-      listing. Inspect the property and the paperwork yourself before money changes
-      hands.</p>
+    <h3>{% translate "6. What we do not do" %}</h3>
+    <p class="small muted">{% translate "We do not hold deposits, act as a broker, or guarantee any listing. Inspect the property and the paperwork yourself before money changes hands." %}</p>
 
-    <h3>7. Changes</h3>
-    <p class="small muted mb0">If these terms change in a way that affects you, we will
-      say so on this page and date the change at the top.</p>
+    <h3>{% translate "7. Changes" %}</h3>
+    <p class="small muted mb0">{% translate "If these terms change in a way that affects you, we will say so on this page and date the change at the top." %}</p>
   </div>
 </main>
 {% endblock %}

@@ -1,52 +1,50 @@
 <nav class="nav no-print">
   <div class="nav-inner">
-    <a class="brand" href="{% url 'home' %}" aria-label="{{ SITE_NAME }}, home">
+    <a class="brand" href="{% url 'home' %}" aria-label="{% blocktranslate %}{{ SITE_NAME }}, home{% endblocktranslate %}">
       <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1H15v-6h-6v6H4.5a1 1 0 0 1-1-1z"/></svg>{{ SITE_NAME }}
     </a>
 
     {% if active != 'home' %}
     <form class="nav-search" method="get" action="{% url 'property_list' %}" role="search">
       {% icon "search" %}
-      <label class="sr-only" for="navSearch">Search listings</label>
-      <input id="navSearch" type="search" name="q" placeholder="Where do you want to live?"
+      <label class="sr-only" for="navSearch">{% translate "Search listings" %}</label>
+      <input id="navSearch" type="search" name="q" placeholder="{% translate "Where do you want to live?" %}"
              value="{{ request.GET.q|default:'' }}" autocomplete="off">
     </form>
     {% else %}<span class="nav-search" aria-hidden="true"></span>{% endif %}
 
-    <button class="nav-toggle" onclick="toggleNav()" aria-label="Open the menu"
+    {% include 'partials/_lang.html' %}
+
+    <button class="nav-toggle" onclick="toggleNav()" aria-label="{% translate "Open the menu" %}"
             aria-controls="navLinks">{% icon "menu" %}</button>
 
     <div class="nav-links" id="navLinks">
-      <a href="{% url 'property_list' %}" class="{% if active == 'browse' %}active{% endif %}">Browse</a>
+      <a href="{% url 'property_list' %}" class="{% if active == 'browse' %}active{% endif %}">{% translate "Browse" %}</a>
 
       {% if is_logged_in %}
-        <a href="{% url 'favourites' %}" class="{% if active == 'favourites' %}active{% endif %}">Saved</a>
-        <a href="{% url 'bookings' %}" class="{% if active == 'bookings' %}active{% endif %}">Visits</a>
+        <a href="{% url 'favourites' %}" class="{% if active == 'favourites' %}active{% endif %}">{% translate "Saved" %}</a>
+        <a href="{% url 'bookings' %}" class="{% if active == 'bookings' %}active{% endif %}">{% translate "Visits" %}</a>
 
         <a href="{% url 'inbox' %}" class="bell {% if active == 'inbox' %}active{% endif %}"
-           title="Messages" aria-label="Messages">
+           title="{% translate "Messages" %}" aria-label="{% translate "Messages" %}">
           {% icon "mail" %}{% if unread_messages %}<span class="dot">{{ unread_messages }}</span>{% endif %}
         </a>
         <a href="{% url 'notifications' %}" class="bell {% if active == 'notifications' %}active{% endif %}"
-           title="Notifications" aria-label="Notifications">
+           title="{% translate "Notifications" %}" aria-label="{% translate "Notifications" %}">
           {% icon "bell" %}{% if unread_notifications %}<span class="dot">{{ unread_notifications }}</span>{% endif %}
         </a>
       {% else %}
-        <a href="{% url 'about' %}" class="{% if active == 'about' %}active{% endif %}">About</a>
+        <a href="{% url 'about' %}" class="{% if active == 'about' %}active{% endif %}">{% translate "About" %}</a>
       {% endif %}
 
-      <button id="themeBtn" onclick="toggleTheme()" title="Switch between light and dark"
-              aria-label="Switch between light and dark">
-        {% icon "moon" "i-moon" %}{% icon "sun" "i-sun" %}
-      </button>
 
       {% if is_logged_in %}
         {% if is_agent %}
           <a class="btn btn-deep btn-sm" href="{% url 'agent_dashboard' %}">
-            {% icon "shield-check" %} Console</a>
+            {% icon "shield-check" %} {% translate "Console" %}</a>
         {% else %}
           <a class="btn btn-ghost btn-sm" href="{% url 'add_property' %}">
-            {% icon "plus" %} List your place</a>
+            {% icon "plus" %} {% translate "List your place" %}</a>
         {% endif %}
 
         <div class="menu">
@@ -59,29 +57,29 @@
             {% icon "chevron-down" %}
           </button>
           <div class="menu-panel">
-            <a href="{% url 'dashboard' %}">{% icon "chart" %} Dashboard</a>
-            <a href="{% url 'profile' %}">{% icon "user" %} My profile</a>
-            <a href="{% url 'posted_properties' %}">{% icon "building" %} My listings</a>
-            <a href="{% url 'saved_searches' %}">{% icon "search" %} Saved searches</a>
+            <a href="{% url 'dashboard' %}">{% icon "chart" %} {% translate "Dashboard" %}</a>
+            <a href="{% url 'profile' %}">{% icon "user" %} {% translate "My profile" %}</a>
+            <a href="{% url 'posted_properties' %}"> {% translate "My listings" %}</a>
+            <a href="{% url 'saved_searches' %}">{% icon "search" %} {% translate "Saved searches" %}</a>
             {% if is_agent %}
               <hr>
-              <a href="{% url 'agent_dashboard' %}">{% icon "shield-check" %} Approval queue</a>
-              <a href="{% url 'agent_reports' %}">{% icon "flag" %} Reported listings
+              <a href="{% url 'agent_dashboard' %}">{% icon "shield-check" %} {% translate "Approval queue" %}</a>
+              <a href="{% url 'agent_reports' %}">{% icon "flag" %} {% translate "Reported listings" %}
                 {% if open_reports %}<span class="badge badge-fail">{{ open_reports }}</span>{% endif %}</a>
-              <a href="{% url 'agent_stats' %}">{% icon "trend" %} Platform stats</a>
-              <a href="{% url 'agent_users' %}">{% icon "users" %} People</a>
+              <a href="{% url 'agent_stats' %}">{% icon "trend" %} {% translate "Platform stats" %}</a>
+              <a href="{% url 'agent_users' %}">{% icon "users" %} {% translate "People" %}</a>
             {% endif %}
             <hr>
             <form method="post" action="{% url 'signout' %}">
               {% csrf_token %}
               <input type="hidden" name="next" value="{{ request.path }}">
-              <button type="submit">{% icon "logout" %} Sign out</button>
+              <button type="submit">{% icon "logout" %} {% translate "Sign out" %}</button>
             </form>
           </div>
         </div>
       {% else %}
-        <a href="{% url 'signin' %}?next={{ request.path|urlencode }}">Sign in</a>
-        <a class="btn btn-primary btn-sm" href="{% url 'signup' %}">Join free</a>
+        <a href="{% url 'signin' %}?next={{ request.path|urlencode }}">{% translate "Sign in" %}</a>
+        <a class="btn btn-primary btn-sm" href="{% url 'signup' %}">{% translate "Join free" %}</a>
       {% endif %}
     </div>
   </div>
@@ -90,13 +88,13 @@
 <div class="rail no-print">
   <div class="rail-inner">
     {% with on=request.GET.property_on kind=request.GET.property_type %}
-    <a href="{% url 'property_list' %}?property_on=rent" class="{% if on == 'rent' %}on{% endif %}">{% icon "key" %}To rent</a>
-    <a href="{% url 'property_list' %}?property_on=sale" class="{% if on == 'sale' %}on{% endif %}">{% icon "tag" %}To buy</a>
-    <a href="{% url 'property_list' %}?property_type=residential" class="{% if kind == 'residential' %}on{% endif %}">{% icon "home" %}Residential</a>
-    <a href="{% url 'property_list' %}?property_type=commercial" class="{% if kind == 'commercial' %}on{% endif %}">{% icon "building" %}Commercial</a>
-    <a href="{% url 'property_list' %}?property_type=land" class="{% if kind == 'land' %}on{% endif %}">{% icon "land" %}Land</a>
-    <a href="{% url 'property_type' %}" class="{% if active == 'types' %}on{% endif %}">{% icon "sliders" %}All categories</a>
-    <a href="{% url 'compare' %}" class="{% if active == 'compare' %}on{% endif %}">{% icon "compare" %}Compare{% if compare_count %} ({{ compare_count }}){% endif %}</a>
+    <a href="{% url 'property_list' %}?property_on=rent" class="{% if on == 'rent' %}on{% endif %}">{% translate "To rent" %}</a>
+    <a href="{% url 'property_list' %}?property_on=sale" class="{% if on == 'sale' %}on{% endif %}">{% translate "To buy" %}</a>
+    <a href="{% url 'property_list' %}?property_type=residential" class="{% if kind == 'residential' %}on{% endif %}">{% translate "Residential" %}</a>
+    <a href="{% url 'property_list' %}?property_type=commercial" class="{% if kind == 'commercial' %}on{% endif %}">{% translate "Commercial" %}</a>
+    <a href="{% url 'property_list' %}?property_type=land" class="{% if kind == 'land' %}on{% endif %}">{% translate "Land" %}</a>
+    <a href="{% url 'property_type' %}" class="{% if active == 'types' %}on{% endif %}">{% translate "All categories" %}</a>
+    <a href="{% url 'compare' %}" class="{% if active == 'compare' %}on{% endif %}">{% translate "Compare" %}{% if compare_count %} ({{ compare_count }}){% endif %}</a>
     {% endwith %}
   </div>
 </div>

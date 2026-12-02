@@ -11,30 +11,29 @@
       </span>
       <div style="flex:1;min-width:200px">
         <h1 class="mb0">{{ person.name }}
-          {% if person.is_verified %}<span class="badge badge-ok">Verified</span>{% endif %}</h1>
-        <div class="muted small">{{ person.display_role }} &middot;
-          member since {{ person.created_at|date:"M Y" }}</div>
+          {% if person.is_verified %}<span class="badge badge-ok">{% translate "Verified" %}</span>{% endif %}</h1>
+        <div class="muted small">{% blocktranslate with display_role=person.display_role|bn created_at=person.created_at|date:"M Y" %}{{ display_role }} &middot; member since {{ created_at }}{% endblocktranslate %}</div>
         {% if person.bio %}<p class="small" style="margin-top:.5rem">{{ person.bio }}</p>{% endif %}
       </div>
       <div style="text-align:right">
-        <div class="stat"><div class="k">Listings</div><div class="v">{{ listing_count }}</div></div>
+        <div class="stat"><div class="k">{% translate "Listings" %}</div><div class="v">{{ listing_count }}</div></div>
       </div>
       {% if rating %}
         <div style="text-align:right">
-          <div class="stat"><div class="k">Rating</div>
+          <div class="stat"><div class="k">{% translate "Rating" %}</div>
             <div class="v">{{ rating }} <span class="tiny muted">/ 5</span></div></div>
         </div>
       {% endif %}
     </div>
   </div>
 
-  <h2>Places listed by {{ person.first_name }}</h2>
+  <h2>{% blocktranslate with first_name=person.first_name %}Places listed by {{ first_name }}{% endblocktranslate %}</h2>
   {% if listings %}
     <div class="plist">
       {% for p in listings %}{% include 'partials/_property_card.html' %}{% endfor %}
     </div>
   {% else %}
-    <div class="card empty"><p class="mb0">Nothing live at the moment.</p></div>
+    <div class="card empty"><p class="mb0">{% translate "Nothing live at the moment." %}</p></div>
   {% endif %}
 </main>
 {% endblock %}

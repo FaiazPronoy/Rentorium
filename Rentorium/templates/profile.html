@@ -1,13 +1,14 @@
 {% extends 'base.html' %}
-{% block title %}My profile &middot; {{ SITE_NAME }}{% endblock %}
+{% block title %}{% blocktranslate %}My profile &middot; {{ SITE_NAME }}{% endblocktranslate %}{% endblock %}
 {% block body %}
 <main class="wrap section">
 
   <div class="between" style="margin-bottom:1.2rem">
-    <h1 class="mb0">My profile</h1>
+    <h1 class="mb0">{% translate "My profile" %}</h1>
     <div class="btn-group">
-      <a class="btn btn-ghost btn-sm" href="{% url 'change_password' %}">Change password</a>
-      <a class="btn btn-primary btn-sm" href="{% url 'edit_profile' %}">Edit profile</a>
+      <a class="btn btn-ghost btn-sm" href="{% url 'export_my_data' %}">{% translate "Download my data" %}</a>
+      <a class="btn btn-ghost btn-sm" href="{% url 'change_password' %}">{% translate "Change password" %}</a>
+      <a class="btn btn-primary btn-sm" href="{% url 'edit_profile' %}">{% translate "Edit profile" %}</a>
     </div>
   </div>
 
@@ -19,38 +20,38 @@
       </span>
       <div style="flex:1;min-width:220px">
         <h2 class="mb0">{{ me.name }}
-          {% if me.is_verified %}<span class="badge badge-ok">Verified</span>{% endif %}
+          {% if me.is_verified %}<span class="badge badge-ok">{% translate "Verified" %}</span>{% endif %}
           <span class="badge">{{ me.display_role }}</span>
         </h2>
         <div class="muted small">{{ me.email }}{% if me.contact_no %} &middot; {{ me.contact_no }}{% endif %}</div>
-        <div class="tiny muted">Member since {{ me.created_at|date:"d M Y" }}</div>
+        <div class="tiny muted">{% blocktranslate with created_at=me.created_at|date:"d M Y" %}Member since {{ created_at }}{% endblocktranslate %}</div>
         {% if me.bio %}<p class="small" style="margin-top:.5rem">{{ me.bio }}</p>{% endif %}
       </div>
-      <a class="btn btn-ghost btn-sm" href="{% url 'public_profile' me.pk %}">See public view</a>
+      <a class="btn btn-ghost btn-sm" href="{% url 'public_profile' me.pk %}">{% translate "See public view" %}</a>
     </div>
   </div>
 
   <div class="grid grid-4" style="margin-bottom:1.2rem">
-    <div class="stat"><div class="k">Listings</div><div class="v">{{ stats.listings }}</div></div>
-    <div class="stat"><div class="k">Live now</div><div class="v pos">{{ stats.live }}</div></div>
-    <div class="stat"><div class="k">Total views</div><div class="v">{{ stats.views }}</div></div>
-    <div class="stat"><div class="k">Saved places</div><div class="v">{{ stats.favourites }}</div></div>
+    <div class="stat"><div class="k">{% translate "Listings" %}</div><div class="v">{{ stats.listings }}</div></div>
+    <div class="stat"><div class="k">{% translate "Live now" %}</div><div class="v pos">{{ stats.live }}</div></div>
+    <div class="stat"><div class="k">{% translate "Total views" %}</div><div class="v">{{ stats.views }}</div></div>
+    <div class="stat"><div class="k">{% translate "Saved places" %}</div><div class="v">{{ stats.favourites }}</div></div>
   </div>
 
   <div class="row">
     <div class="col">
       <div class="card">
-        <div class="card-title">Your details</div>
+        <div class="card-title">{% translate "Your details" %}</div>
         <div class="table-wrap">
           <table>
             <tbody>
-              <tr><td>Full name</td><td><strong>{{ me.name }}</strong></td></tr>
-              <tr><td>Email</td><td><strong>{{ me.email }}</strong></td></tr>
-              <tr><td>Phone</td><td><strong>{{ me.contact_no|default:"Not set" }}</strong></td></tr>
-              <tr><td>Gender</td><td><strong>{{ me.get_gender_display|default:"Not set" }}</strong></td></tr>
-              <tr><td>NID</td><td><strong>{{ me.masked_nid|default:"Not set" }}</strong></td></tr>
-              <tr><td>Date of birth</td><td><strong>{{ me.dob|date:"d M Y"|default:"Not set" }}</strong></td></tr>
-              <tr><td>Address</td><td><strong>{{ me.address|default:"Not set" }}</strong></td></tr>
+              <tr><td>{% translate "Full name" %}</td><td><strong>{{ me.name }}</strong></td></tr>
+              <tr><td>{% translate "Email" %}</td><td><strong>{{ me.email }}</strong></td></tr>
+              <tr><td>{% translate "Phone" %}</td><td><strong>{{ me.contact_no|default:"Not set" }}</strong></td></tr>
+              <tr><td>{% translate "Gender" %}</td><td><strong>{{ me.get_gender_display|default:"Not set" }}</strong></td></tr>
+              <tr><td>{% translate "NID" %}</td><td><strong>{{ me.masked_nid|default:"Not set" }}</strong></td></tr>
+              <tr><td>{% translate "Date of birth" %}</td><td><strong>{{ me.dob|date:"d M Y"|default:"Not set" }}</strong></td></tr>
+              <tr><td>{% translate "Address" %}</td><td><strong>{{ me.address|default:"Not set" }}</strong></td></tr>
             </tbody>
           </table>
         </div>
@@ -59,20 +60,20 @@
 
     <div class="col">
       <div class="card" style="margin-bottom:1.2rem">
-        <div class="card-title">Recent sign in attempts</div>
+        <div class="card-title">{% translate "Recent sign in attempts" %}</div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>When</th><th>From</th><th>Result</th></tr></thead>
+            <thead><tr><th>{% translate "When" %}</th><th>{% translate "From" %}</th><th>{% translate "Result" %}</th></tr></thead>
             <tbody>
             {% for l in recent_logins %}
               <tr>
                 <td class="tiny">{{ l.attempted_at|date:"d M Y, H:i" }}</td>
                 <td class="tiny mono">{{ l.ip|default:"-" }}</td>
                 <td><span class="badge {% if l.successful %}badge-ok{% else %}badge-fail{% endif %}">
-                  {% if l.successful %}success{% else %}failed{% endif %}</span></td>
+                  {% if l.successful %}{% translate "success" %}{% else %}{% translate "failed" %}{% endif %}</span></td>
               </tr>
             {% empty %}
-              <tr><td colspan="3" class="muted center">Nothing recorded.</td></tr>
+              <tr><td colspan="3" class="muted center">{% translate "Nothing recorded." %}</td></tr>
             {% endfor %}
             </tbody>
           </table>
@@ -81,56 +82,54 @@
 
       <div class="card" id="two-step" style="margin-bottom:1.2rem">
         <div class="between">
-          <div class="card-title mb0">Two-step sign in</div>
-          {% if me.two_step %}<span class="badge badge-ok">on</span>{% else %}<span class="badge">off</span>{% endif %}
+          <div class="card-title mb0">{% translate "Two-step sign in" %}</div>
+          {% if me.two_step %}<span class="badge badge-ok">{% translate "on" %}</span>{% else %}<span class="badge">{% translate "off" %}</span>{% endif %}
         </div>
         {% if me.two_step %}
-          <p class="tiny muted">Each sign in asks for your password and then a 6 digit code sent to {{ email }}.</p>
+          <p class="tiny muted">{% blocktranslate %}Each sign in asks for your password and then a 6 digit code sent to {{ email }}.{% endblocktranslate %}</p>
           <form method="post" action="{% url 'two_step_off' %}">
             {% csrf_token %}
             <div class="field">
-              <label for="twoStepPassword">Type your password to turn it off</label>
+              <label for="twoStepPassword">{% translate "Type your password to turn it off" %}</label>
               <input type="password" name="password" id="twoStepPassword" required autocomplete="current-password">
             </div>
-            <button class="btn btn-ghost btn-block btn-sm" type="submit">Turn off</button>
+            <button class="btn btn-ghost btn-block btn-sm" type="submit">{% translate "Turn off" %}</button>
           </form>
         {% elif setup_pending %}
-          <p class="tiny muted">Enter the code we sent to {{ email }}.</p>
+          <p class="tiny muted">{% blocktranslate %}Enter the code we sent to {{ email }}.{% endblocktranslate %}</p>
           <form method="post" action="{% url 'two_step_confirm' %}">
             {% csrf_token %}
             {% include 'partials/_field.html' with field=code_form.code %}
             <div class="between">
-              <button class="btn btn-primary btn-sm" type="submit">Turn on</button>
-              <button class="btn btn-ghost btn-sm" type="submit" formaction="{% url 'two_step_cancel' %}">Cancel</button>
+              <button class="btn btn-primary btn-sm" type="submit">{% translate "Turn on" %}</button>
+              <button class="btn btn-ghost btn-sm" type="submit" formaction="{% url 'two_step_cancel' %}">{% translate "Cancel" %}</button>
             </div>
           </form>
         {% elif is_demo %}
-          <p class="tiny muted">Demo accounts keep this off so everyone can still sign in to them.</p>
+          <p class="tiny muted">{% translate "Demo accounts keep this off so everyone can still sign in to them." %}</p>
         {% else %}
-          <p class="tiny muted">After your password, we email a 6 digit code to {{ email }}.
-            Someone who learns your password still cannot get in.</p>
+          <p class="tiny muted">{% blocktranslate %}After your password, we email a 6 digit code to {{ email }}. Someone who learns your password still cannot get in.{% endblocktranslate %}</p>
           <form method="post" action="{% url 'two_step_on' %}">
             {% csrf_token %}
-            <button class="btn btn-primary btn-block btn-sm" type="submit">Turn on</button>
+            <button class="btn btn-primary btn-block btn-sm" type="submit">{% translate "Turn on" %}</button>
           </form>
         {% endif %}
       </div>
 
       <div class="card" style="border-left:4px solid var(--danger)">
-        <div class="card-title">Delete this account</div>
+        <div class="card-title">{% translate "Delete this account" %}</div>
         <p class="tiny muted">
-          Everything goes: your listings, photos, messages, bookings and reviews.
-          This cannot be undone.
+          {% translate "Everything goes: your listings, photos, messages, bookings and reviews. This cannot be undone." %}
         </p>
         <form method="post" action="{% url 'delete_account' %}"
-              data-confirm="Delete your account and everything on it? This cannot be undone.">
+              data-confirm="{% translate "Delete your account and everything on it? This cannot be undone." %}">
           {% csrf_token %}
           <div class="field">
-            <label for="password">Type your password to confirm</label>
+            <label for="password">{% translate "Type your password to confirm" %}</label>
             <input type="password" name="password" id="password" required
                    autocomplete="current-password">
           </div>
-          <button class="btn btn-danger btn-block btn-sm" type="submit">Delete my account</button>
+          <button class="btn btn-danger btn-block btn-sm" type="submit">{% translate "Delete my account" %}</button>
         </form>
       </div>
     </div>

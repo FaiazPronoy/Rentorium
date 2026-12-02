@@ -1,27 +1,27 @@
 {% extends 'base.html' %}
 {% load property_filters %}
-{% block title %}My listings &middot; {{ SITE_NAME }}{% endblock %}
+{% block title %}{% blocktranslate %}My listings &middot; {{ SITE_NAME }}{% endblocktranslate %}{% endblock %}
 {% block body %}
 <main class="wrap section">
 
   <div class="between" style="margin-bottom:1.2rem">
     <div>
-      <h1 class="mb0">My listings</h1>
-      <p class="muted mb0">{{ total_views }} view{{ total_views|pluralize }} across everything you have posted.</p>
+      <h1 class="mb0">{% translate "My listings" %}</h1>
+      <p class="muted mb0">{% blocktranslate with s=total_views|pluralize %}{{ total_views }} view{{ s }} across everything you have posted.{% endblocktranslate %}</p>
     </div>
-    <a class="btn btn-primary btn-sm" href="{% url 'add_property' %}">List another</a>
+    <a class="btn btn-primary btn-sm" href="{% url 'add_property' %}">{% translate "List another" %}</a>
   </div>
 
   <div class="tabs">
-    <a href="?" class="{% if not status %}on{% endif %}">All <span class="badge">{{ counts.all }}</span></a>
+    <a href="?" class="{% if not status %}on{% endif %}">{% translate "All" %} <span class="badge">{{ counts.all }}</span></a>
     <a href="?status=approved" class="{% if status == 'approved' %}on{% endif %}">
-      Live <span class="badge badge-ok">{{ counts.approved }}</span></a>
+      {% translate "Live" %} <span class="badge badge-ok">{{ counts.approved }}</span></a>
     <a href="?status=pending" class="{% if status == 'pending' %}on{% endif %}">
-      Waiting <span class="badge badge-pending">{{ counts.pending }}</span></a>
+      {% translate "Waiting" %} <span class="badge badge-pending">{{ counts.pending }}</span></a>
     <a href="?status=rejected" class="{% if status == 'rejected' %}on{% endif %}">
-      Needs changes <span class="badge badge-fail">{{ counts.rejected }}</span></a>
+      {% translate "Needs changes" %} <span class="badge badge-fail">{{ counts.rejected }}</span></a>
     <a href="?status=rented" class="{% if status == 'rented' %}on{% endif %}">
-      Taken <span class="badge">{{ counts.rented }}</span></a>
+      {% translate "Taken" %} <span class="badge">{{ counts.rented }}</span></a>
   </div>
 
   {% if filtered_properties %}
@@ -29,8 +29,8 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Property</th><th>Price</th><th>Status</th>
-              <th class="num">Views</th><th class="num">Saves</th><th>Actions</th></tr>
+            <tr><th>{% translate "Property" %}</th><th>{% translate "Price" %}</th><th>{% translate "Status" %}</th>
+              <th class="num">{% translate "Views" %}</th><th class="num">{% translate "Saves" %}</th><th>{% translate "Actions" %}</th></tr>
           </thead>
           <tbody>
           {% for p in filtered_properties %}
@@ -47,8 +47,7 @@
                   <div style="min-width:0">
                     <a href="{{ p.get_absolute_url }}" style="font-weight:800">
                       {{ p.Property_Name|truncatechars:40 }}</a>
-                    <div class="tiny muted">{{ p.Area }} &middot; {{ p.get_Property_type_display }}
-                      &middot; {{ p.images.count }} photo{{ p.images.count|pluralize }}</div>
+                    <div class="tiny muted">{% blocktranslate with Area=p.Area|bn get_Property_type_display=p.get_Property_type_display|bn count=p.images.count s=p.images.count|pluralize %}{{ Area }} &middot; {{ get_Property_type_display }} &middot; {{ count }} photo{{ s }}{% endblocktranslate %}</div>
                   </div>
                 </div>
               </td>
@@ -56,7 +55,7 @@
               <td>
                 <span class="badge {% if p.status == 'approved' %}badge-ok{% elif p.status == 'pending' %}badge-pending{% elif p.status == 'rejected' %}badge-fail{% endif %}">
                   {{ p.get_status_display }}</span>
-                {% if p.is_archived %}<span class="badge">hidden</span>{% endif %}
+                {% if p.is_archived %}<span class="badge">{% translate "hidden" %}</span>{% endif %}
                 {% if p.rejection_reason %}
                   <div class="tiny muted">{{ p.rejection_reason|truncatechars:50 }}</div>
                 {% endif %}
@@ -65,21 +64,21 @@
               <td class="num">{{ p.favourite_count|default:0 }}</td>
               <td>
                 <div class="btn-group">
-                  <a class="btn btn-ghost btn-sm" href="{% url 'update_property' p.pk %}">Edit</a>
-                  <a class="btn btn-ghost btn-sm" href="{% url 'manage_images' p.pk %}">Photos</a>
-                  <a class="btn btn-ghost btn-sm" href="{% url 'property_analytics' p.pk %}">Stats</a>
+                  <a class="btn btn-ghost btn-sm" href="{% url 'update_property' p.pk %}">{% translate "Edit" %}</a>
+                  <a class="btn btn-ghost btn-sm" href="{% url 'manage_images' p.pk %}">{% translate "Photos" %}</a>
+                  <a class="btn btn-ghost btn-sm" href="{% url 'property_analytics' p.pk %}">{% translate "Stats" %}</a>
                   <form method="post" action="{% url 'change_status' p.pk %}" class="inline-form">
                     {% csrf_token %}
                     {% if p.status == 'rented' %}
-                      <button class="btn btn-ghost btn-sm" name="action" value="relist">Relist</button>
+                      <button class="btn btn-ghost btn-sm" name="action" value="relist">{% translate "Relist" %}</button>
                     {% elif p.is_archived %}
-                      <button class="btn btn-ghost btn-sm" name="action" value="unarchive">Unhide</button>
+                      <button class="btn btn-ghost btn-sm" name="action" value="unarchive">{% translate "Unhide" %}</button>
                     {% else %}
-                      <button class="btn btn-ghost btn-sm" name="action" value="rented">Mark taken</button>
+                      <button class="btn btn-ghost btn-sm" name="action" value="rented">{% translate "Mark taken" %}</button>
                     {% endif %}
                   </form>
                   <form method="post" action="{% url 'delete_property' p.pk %}" class="inline-form"
-                        data-confirm="Delete this listing and all its photos?">
+                        data-confirm="{% translate "Delete this listing and all its photos?" %}">
                     {% csrf_token %}
                     <button class="btn btn-danger btn-sm" type="submit">{% icon "close" %}</button>
                   </form>
@@ -95,9 +94,9 @@
   {% else %}
     <div class="card empty">
       <div class="big">{% icon "building" %}</div>
-      <h3>Nothing here</h3>
-      <p class="muted">You have no listings in this state.</p>
-      <a class="btn btn-primary" href="{% url 'add_property' %}">List a property</a>
+      <h3>{% translate "Nothing here" %}</h3>
+      <p class="muted">{% translate "You have no listings in this state." %}</p>
+      <a class="btn btn-primary" href="{% url 'add_property' %}">{% translate "List a property" %}</a>
     </div>
   {% endif %}
 </main>

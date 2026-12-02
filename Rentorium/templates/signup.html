@@ -1,21 +1,21 @@
 {% extends 'auth_base.html' %}
 {% load static %}
-{% block title %}Create an account{% endblock %}
+{% block title %}{% translate "Create an account" %}{% endblock %}
 {% block photo %}{% static 'img/photos/owners.jpg' %}{% endblock %}
 {% block aside %}
-    <blockquote>Homes, offices and land to rent or buy.</blockquote>
-    <p>Every listing is checked by an agent before it goes live.</p>
+    <blockquote>{% translate "Homes, offices and land to rent or buy." %}</blockquote>
+    <p>{% translate "Every listing is checked by an agent before it goes live." %}</p>
 {% endblock %}
 {% block card %}
 <div class="auth-card auth-wide">
     <div class="auth-logo">
-      <h1>Create an account</h1>
-      <p>Save places, book viewings or list your own property.</p>
+      <h1>{% translate "Create an account" %}</h1>
+      <p>{% translate "Save places, book viewings or list your own property." %}</p>
     </div>
 
     {% if form.errors %}
       <div class="alert alert-error" style="margin-bottom:1.2rem">
-        {% icon "alert" %}<span>Please fix the highlighted fields below.</span>
+        {% icon "alert" %}<span>{% translate "Please fix the highlighted fields below." %}</span>
       </div>
     {% endif %}
 
@@ -23,7 +23,7 @@
       {% csrf_token %}
 
       <fieldset>
-        <legend>Account type</legend>
+        <legend>{% translate "Account type" %}</legend>
         <div class="check-row">
           {% for radio in form.role %}
             <label>{{ radio.tag }} <span>{{ radio.choice_label }}</span></label>
@@ -44,7 +44,7 @@
       <div class="row">
         <div class="col">
           <div class="field {% if form.password.errors %}has-error{% endif %}">
-            <label for="{{ form.password.id_for_label }}">Password <span class="muted">*</span></label>
+            <label for="{{ form.password.id_for_label }}">{% translate "Password" %} <span class="muted">*</span></label>
             <input type="password" name="password" id="{{ form.password.id_for_label }}"
                    data-strength="pwMeter" autocomplete="new-password" required>
             <div class="meter" id="pwMeter"><span></span></div>
@@ -58,16 +58,16 @@
       <label style="display:flex;gap:.6rem;align-items:flex-start;margin-bottom:1.3rem;
                     font-weight:500;color:var(--text-2)">
         {{ form.agree }}
-        <span class="small">I agree to the <a href="{% url 'terms' %}">terms of use</a> and the
-          <a href="{% url 'license' %}">privacy notice</a>.</span>
+        <span class="small">{% translate "I agree to the" %} <a href="{% url 'terms' %}">{% translate "terms of use" %}</a> {% translate "and the" %}
+          <a href="{% url 'license' %}">{% translate "privacy notice" %}</a>.</span>
       </label>
       {% for e in form.agree.errors %}<div class="err"><span>{{ e }}</span></div>{% endfor %}
 
-      <button class="btn btn-primary btn-block btn-lg" type="submit">Create account</button>
+      <button class="btn btn-primary btn-block btn-lg" type="submit">{% translate "Create account" %}</button>
     </form>
 
     <p class="center small muted" style="margin-top:1.2rem">
-      Already have an account? <a href="{% url 'signin' %}">Sign in</a>
+      {% translate "Already have an account?" %} <a href="{% url 'signin' %}">{% translate "Sign in" %}</a>
     </p>
   </div>
 {% endblock %}

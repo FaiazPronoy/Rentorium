@@ -7,7 +7,7 @@ from builtins import property as computed
 from django.core.validators import (
     FileExtensionValidator, MaxValueValidator, MinValueValidator,
 )
-from django.db import models
+from django.db import IntegrityError, models, transaction
 from django.db.models import Avg, Count, Q
 from django.db.models.signals import pre_delete
 from django.dispatch import receiver
@@ -174,6 +174,14 @@ class AllProperty(models.Model):
         validators=[FileExtensionValidator(['pdf', 'jpg', 'jpeg', 'png'])],
         help_text='Ownership paper or deed. Only you and a verified agent can open it.',
     )
+    # set only when an agent has actually read this paper
+    papers_verified_at = models.DateTimeField(null=True, blank=True)
+    papers_verified_by = models.ForeignKey(
+        UserProfile, on_delete=models.SET_NULL, null=True, blank=True,
+        related_name='papers_verified',
+    )
+    # hidden because the owner was suspended, as opposed to hidden by the owner
+    hidden_by_suspension = models.BooleanField(default=False)
 
     # --- counters ---------------------------------------------------------
     view_count = models.PositiveIntegerField(default=0)
@@ -193,7 +201,7 @@ class AllProperty(models.Model):
             models.Index(fields=['slug']),
         ]
         constraints = [
-            models.CheckConstraint(check=Q(Price__gte=0), name='price_not_negative'),
+            models.CheckConstraint(condition=Q(Price__gte=0), name='price_not_negative'),
         ]
 
     def __str__(self):
@@ -201,6 +209,14 @@ class AllProperty(models.Model):
 
     # saving
     def save(self, *args, **kwargs):
+        # a different paper has not been read by anyone yet
+        if self.pk and self.papers_verified_at:
+            before = AllProperty.objects.filter(pk=self.pk).values_list('Property_Documents', flat=True).first()
+            if before != (self.Property_Documents.name if self.Property_Documents else ''):
+                self.papers_verified_at = None
+                self.papers_verified_by = None
+                if kwargs.get('update_fields') is not None:
+                    kwargs['update_fields'] = {*kwargs['update_fields'], 'papers_verified_at', 'papers_verified_by'}
         if not self.slug:
             base = slugify(self.Property_Name)[:180] or 'property'
             candidate = base
@@ -274,8 +290,11 @@ The subtype row for this listing, or None."""
 
     @property
     def papers_checked(self):
-        # approved by an agent and there is an ownership paper on file
-        return self.is_live and bool(self.Property_Documents) and self.approved_at is not None
+        # live, with a paper on file that an agent has actually checked
+        return self.is_live and bool(self.Property_Documents) and self.papers_verified_at is not None
+
+    def can_move_to(self, status):
+        return status in LISTING_TRANSITIONS.get(self.status, frozenset())
 
     @property
     def monthly_total(self):
@@ -358,18 +377,31 @@ The subtype row for this listing, or None."""
     def register_view(self, profile=None, session_key=''):
         """One view per person per day, so the counter means something."""
         today = timezone.now().date()
-        already = PropertyView.objects.filter(
-            property=self, viewed_on=today,
-        ).filter(
-            Q(profile=profile) if profile else Q(session_key=session_key)
-        ).exists()
-        if already:
+        key = {'profile': profile} if profile else {'profile': None, 'session_key': session_key[:40]}
+        try:
+            with transaction.atomic():
+                _, created = PropertyView.objects.get_or_create(
+                    property=self, viewed_on=today, **key,
+                    defaults={'session_key': session_key[:40]},
+                )
+        except IntegrityError:      # two tabs at once: the other one counted it
             return False
-        PropertyView.objects.create(
-            property=self, profile=profile, session_key=session_key[:40], viewed_on=today
-        )
+        if not created:
+            return False
         AllProperty.objects.filter(pk=self.pk).update(view_count=models.F('view_count') + 1)
         return True
+
+
+# The listing lifecycle. A move that is not here does not happen.
+LISTING_TRANSITIONS = {
+    AllProperty.Status.DRAFT: frozenset({AllProperty.Status.PENDING}),
+    AllProperty.Status.PENDING: frozenset({AllProperty.Status.APPROVED, AllProperty.Status.REJECTED}),
+    # rejected from live when a report against the listing is upheld
+    AllProperty.Status.APPROVED: frozenset({AllProperty.Status.PENDING, AllProperty.Status.RENTED,
+                                            AllProperty.Status.REJECTED}),
+    AllProperty.Status.REJECTED: frozenset({AllProperty.Status.PENDING}),
+    AllProperty.Status.RENTED: frozenset({AllProperty.Status.PENDING}),
+}
 
 
 @receiver(pre_delete, sender=AllProperty)
@@ -562,10 +594,12 @@ class Booking(models.Model):
                 condition=Q(status='accepted'),
                 name='one_accepted_visit_per_slot',
             ),
-            # and one open request per person per property per slot
+            # and one open request per person per property per slot, so a
+            # cancelled or declined visit does not block asking again
             models.UniqueConstraint(
                 fields=['property', 'renter', 'visit_date', 'visit_time'],
-                name='no_duplicate_request',
+                condition=Q(status__in=['pending', 'accepted']),
+                name='no_duplicate_open_request',
             ),
         ]
         indexes = [
@@ -592,6 +626,19 @@ class Booking(models.Model):
             self.Status.CANCELLED: 'badge-fail',
             self.Status.COMPLETED: 'badge-ok',
         }.get(self.status, '')
+
+    def status_label(self):
+        # what the row means today, without writing to the database on a page view
+        if self.status == self.Status.ACCEPTED and self.is_past():
+            return self.Status.COMPLETED.label
+        return self.get_status_display()
+
+    @classmethod
+    def has_visited(cls, profile, listing):
+        return cls.objects.filter(renter=profile, property=listing).filter(
+            Q(status=cls.Status.COMPLETED)
+            | Q(status=cls.Status.ACCEPTED, visit_date__lt=timezone.localdate())
+        ).exists()
 
 
 # messaging
@@ -657,6 +704,8 @@ class SavedSearch(models.Model):
     query_string = models.CharField(max_length=400)
     alert_enabled = models.BooleanField(default=True)
     last_checked = models.DateTimeField(default=timezone.now)
+    # when send_search_alerts last told this person, so nothing is announced twice
+    last_alerted = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -683,6 +732,16 @@ class PropertyView(models.Model):
     class Meta:
         ordering = ['-created_at']
         indexes = [models.Index(fields=['property', 'viewed_on'])]
+        constraints = [
+            models.UniqueConstraint(
+                fields=['property', 'profile', 'viewed_on'],
+                condition=Q(profile__isnull=False), name='one_view_per_person_per_day',
+            ),
+            models.UniqueConstraint(
+                fields=['property', 'session_key', 'viewed_on'],
+                condition=Q(profile__isnull=True), name='one_view_per_session_per_day',
+            ),
+        ]
 
     def __str__(self):
         return f'{self.property} viewed on {self.viewed_on}'

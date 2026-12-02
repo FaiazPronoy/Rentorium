@@ -1,13 +1,13 @@
 {% extends 'base.html' %}
-{% block title %}Enquiries &middot; {{ SITE_NAME }}{% endblock %}
+{% block title %}{% blocktranslate %}Enquiries &middot; {{ SITE_NAME }}{% endblocktranslate %}{% endblock %}
 {% block body %}
 <main class="wrap section">
   <div class="between" style="margin-bottom:1rem">
     <div>
-      <h1 class="mb0">Contact form enquiries</h1>
-      <p class="muted mb0">{{ counts.new }} new &middot; {{ counts.answered }} answered</p>
+      <h1 class="mb0">{% translate "Contact form enquiries" %}</h1>
+      <p class="muted mb0">{% blocktranslate with new=counts.new answered=counts.answered %}{{ new }} new &middot; {{ answered }} answered{% endblocktranslate %}</p>
     </div>
-    <a class="btn btn-ghost btn-sm" href="{% url 'agent_dashboard' %}">Back to the queue</a>
+    <a class="btn btn-ghost btn-sm" href="{% url 'agent_dashboard' %}">{% translate "Back to the queue" %}</a>
   </div>
 
   <div class="tabs">
@@ -31,17 +31,17 @@
           </div>
           <p style="margin:.8rem 0;white-space:pre-wrap">{{ c.message }}</p>
           {% if c.reply %}
-            <div class="alert alert-ok"><span><strong>Replied:</strong> {{ c.reply }}</span></div>
+            <div class="alert alert-ok"><span>{% blocktranslate with reply=c.reply %}<strong>Replied:</strong> {{ reply }}{% endblocktranslate %}</span></div>
           {% else %}
             <form method="post" data-once>
               {% csrf_token %}
               <input type="hidden" name="id" value="{{ c.pk }}">
               <div class="field">
                 <textarea name="reply" rows="3" required
-                          placeholder="Write the reply you are sending them."></textarea>
+                          placeholder="{% translate "Write the reply you are sending them." %}"></textarea>
               </div>
               <button class="btn btn-primary btn-block btn-sm" type="submit">
-                Save the reply and close</button>
+                {% translate "Save the reply and close" %}</button>
             </form>
           {% endif %}
         </div>
@@ -50,7 +50,7 @@
   {% else %}
     <div class="card empty">
       <div class="big">{% icon "check-circle" %}</div>
-      <p class="mb0">Nothing in this bucket.</p>
+      <p class="mb0">{% translate "Nothing in this bucket." %}</p>
     </div>
   {% endif %}
 </main>

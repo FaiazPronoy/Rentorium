@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static property_filters %}
-{% block title %}{{ SITE_NAME }} | Homes, Offices and Land to Rent or Buy{% endblock %}
-{% block description %}Find a flat, an office or a plot in Dhaka and beyond. Book a viewing and talk to the owner, all in one place.{% endblock %}
+{% block title %}{% blocktranslate %}{{ SITE_NAME }} | Homes, Offices and Land to Rent or Buy{% endblocktranslate %}{% endblock %}
+{% block description %}{% translate "Find a flat, an office or a plot in Dhaka and beyond. Book a viewing and talk to the owner, all in one place." %}{% endblock %}
 
 {% block body %}
 <main>
@@ -10,58 +10,58 @@
     <div class="hero-shot">
       <img src="{% static 'img/photos/gulshan-1.jpg' %}" alt="" fetchpriority="high">
       <div class="hero-copy">
-        <h1>Find a place to rent or buy</h1>
-        <p class="lede">Flats, offices and plots in Bangladesh. Book a viewing and talk to the owner directly.</p>
+        <h1>{% translate "Find a place to rent or buy" %}</h1>
+        <p class="lede">{% translate "Flats, offices and plots in Bangladesh. Book a viewing and talk to the owner directly." %}</p>
       </div>
     </div>
 
     <form method="get" action="{% url 'property_list' %}" class="homesearch">
-      <div class="seg" role="radiogroup" aria-label="Rent or buy">
+      <div class="seg" role="radiogroup" aria-label="{% translate "Rent or buy" %}">
         <label><input type="radio" name="property_on" value="rent" checked>
-          <span>Rent</span></label>
+          <span>{% translate "Rent" %}</span></label>
         <label><input type="radio" name="property_on" value="sale">
-          <span>Buy</span></label>
+          <span>{% translate "Buy" %}</span></label>
       </div>
 
       <button type="button" class="findbar-open" data-find-open aria-controls="findSheet" aria-expanded="false">
         {% icon "search" %}
-        <span><b>Where are you looking?</b><small>Area, type and budget</small></span>
+        <span><b>{% translate "Where are you looking?" %}</b><small>{% translate "Area, type and budget" %}</small></span>
       </button>
 
       <div class="findsheet" id="findSheet">
         <div class="findsheet-head">
-          <h2 class="mb0">Search</h2>
-          <button type="button" class="x" data-find-close aria-label="Close search">{% icon "close" %}</button>
+          <h2 class="mb0">{% translate "Search" %}</h2>
+          <button type="button" class="x" data-find-close aria-label="{% translate "Close search" %}">{% icon "close" %}</button>
         </div>
         <div class="findbar">
           <div class="cell cell-wide">
-            <label for="q">Where</label>
-            <input id="q" name="q" placeholder="Gulshan, Dhanmondi, Uttara" autocomplete="off"
+            <label for="q">{% translate "Where" %}</label>
+            <input id="q" name="q" placeholder="{% translate "Gulshan, Dhanmondi, Uttara" %}" autocomplete="off"
                    data-suggest="{% url 'search_suggest' %}">
           </div>
           <div class="cell">
-            <label for="hero_type">Property type</label>
+            <label for="hero_type">{% translate "Property type" %}</label>
             <select id="hero_type" name="property_type">
-              <option value="">Any type</option>
-              <option value="residential">Home</option>
-              <option value="commercial">Office or shop</option>
-              <option value="land">Land</option>
+              <option value="">{% translate "Any type" %}</option>
+              <option value="residential">{% translate "Home" %}</option>
+              <option value="commercial">{% translate "Office or shop" %}</option>
+              <option value="land">{% translate "Land" %}</option>
             </select>
           </div>
           <div class="cell">
-            <label for="hero_max">Max budget ({{ CURRENCY_SIGN }})</label>
+            <label for="hero_max">{% blocktranslate %}Max budget ({{ CURRENCY_SIGN }}){% endblocktranslate %}</label>
             <input id="hero_max" name="max_price" type="number" min="0" step="1000"
-                   inputmode="numeric" placeholder="No limit">
+                   inputmode="numeric" placeholder="{% translate "No limit" %}">
           </div>
-          <button class="btn go" type="submit" aria-label="Search">
-            {% icon "search" %}<span class="go-label">Search</span></button>
+          <button class="btn go" type="submit" aria-label="{% translate "Search" %}">
+            {% icon "search" %}<span class="go-label">{% translate "Search" %}</span></button>
         </div>
       </div>
     </form>
 
     {% if areas %}
       <div class="quicklinks">
-        <span>Popular:</span>
+        <span>{% translate "Popular:" %}</span>
         {% for a in areas|slice:":4" %}
           <a href="{% url 'property_list' %}?area={{ a.Area|urlencode }}">{{ a.Area }}</a>
         {% endfor %}
@@ -70,28 +70,28 @@
   </section>
 
   <section class="wrap">
-    <nav class="kinds" aria-label="Browse by type">
+    <nav class="kinds" aria-label="{% translate "Browse by type" %}">
       <a href="{% url 'property_list' %}?property_type=residential">
         <span class="ico">{% icon "home" %}</span>
-        <span><b>Homes</b><small>{{ counts.residential }} flat{{ counts.residential|pluralize }} and houses</small></span></a>
+        <span><b>{% translate "Homes" %}</b><small>{% blocktranslate with residential=counts.residential s=counts.residential|pluralize %}{{ residential }} flat{{ s }} and houses{% endblocktranslate %}</small></span></a>
       <a href="{% url 'property_list' %}?property_type=commercial">
         <span class="ico">{% icon "building" %}</span>
-        <span><b>Offices and shops</b><small>{{ counts.commercial }} space{{ counts.commercial|pluralize }}</small></span></a>
+        <span><b>{% translate "Offices and shops" %}</b><small>{% blocktranslate with commercial=counts.commercial s=counts.commercial|pluralize %}{{ commercial }} space{{ s }}{% endblocktranslate %}</small></span></a>
       <a href="{% url 'property_list' %}?property_type=land">
         <span class="ico">{% icon "map" %}</span>
-        <span><b>Land</b><small>{{ counts.land }} plot{{ counts.land|pluralize }}</small></span></a>
+        <span><b>{% translate "Land" %}</b><small>{% blocktranslate with land=counts.land s=counts.land|pluralize %}{{ land }} plot{{ s }}{% endblocktranslate %}</small></span></a>
     </nav>
   </section>
 
   <section class="wrap home-block">
     <div class="section-head">
-      <h2 class="mb0">Explore properties</h2>
+      <h2 class="mb0">{% translate "Explore properties" %}</h2>
       <a class="btn btn-ghost btn-sm" href="{% url 'property_list' %}">
-        See all listings {% icon "arrow-right" %}</a>
+        {% translate "See all listings" %} {% icon "arrow-right" %}</a>
     </div>
 
     {% if tabs.featured %}
-      <div class="tabs" role="tablist" aria-label="Listings" data-tabs>
+      <div class="tabs" role="tablist" aria-label="{% translate "Listings" %}" data-tabs>
         {% for key, label, items in tab_list %}
           {% if items %}
             <button type="button" role="tab" id="tab-{{ key }}" aria-controls="panel-{{ key }}"
@@ -111,9 +111,9 @@
     {% else %}
       <div class="card empty">
         <div class="big">{% icon "building" %}</div>
-        <h3>No listings yet</h3>
-        <p class="muted">No properties are live at the moment.</p>
-        <a class="btn btn-primary" href="{% url 'add_property' %}">List a property</a>
+        <h3>{% translate "No listings yet" %}</h3>
+        <p class="muted">{% translate "No properties are live at the moment." %}</p>
+        <a class="btn btn-primary" href="{% url 'add_property' %}">{% translate "List a property" %}</a>
       </div>
     {% endif %}
   </section>
@@ -121,15 +121,15 @@
   {% if area_tiles %}
     <section class="wrap home-block">
       <div class="section-head">
-        <h2 class="mb0">Browse by area</h2>
+        <h2 class="mb0">{% translate "Browse by area" %}</h2>
         <a class="btn btn-ghost btn-sm" href="{% url 'property_list' %}?view=map">
-          {% icon "map" %} Open the map</a>
+          {% icon "map" %} {% translate "Open the map" %}</a>
       </div>
       <div class="areas">
         {% for a in area_tiles %}
           <a class="area-tile" href="{% url 'property_list' %}?area={{ a.name|urlencode }}">
             <span class="nm">{{ a.name }}</span>
-            <span class="meta">{{ a.n }} place{{ a.n|pluralize }}{% if a.from_rent %}, rent from {{ CURRENCY_SIGN }}&nbsp;{{ a.from_rent|money }}{% endif %}</span>
+            <span class="meta">{% blocktranslate with n=a.n s=a.n|pluralize %}{{ n }} place{{ s }}{% endblocktranslate %}{% if a.from_rent %}{% blocktranslate with from_rent=a.from_rent|money %}, rent from {{ CURRENCY_SIGN }}&nbsp;{{ from_rent }}{% endblocktranslate %}{% endif %}</span>
             {% icon "arrow-right" %}
           </a>
         {% endfor %}
@@ -140,19 +140,18 @@
   <section class="wrap home-block">
     <div class="afford" data-afford data-list="{% url 'property_list' %}">
       <div>
-        <h2>How much rent can you pay?</h2>
-        <p class="muted">A common rule is to keep rent near a third of your household income.
-          Move the slider to your monthly income.</p>
-        <label class="small muted" for="affordIncome">Household income each month</label>
+        <h2>{% translate "How much rent can you pay?" %}</h2>
+        <p class="muted">{% translate "A common rule is to keep rent near a third of your household income. Move the slider to your monthly income." %}</p>
+        <label class="small muted" for="affordIncome">{% translate "Household income each month" %}</label>
         <div class="income" data-afford-income>{{ CURRENCY_SIGN }} 1,20,000</div>
         <input id="affordIncome" type="range" min="20000" max="500000" step="5000" value="120000">
       </div>
       <div class="out">
-        <div class="k">Rent that fits</div>
+        <div class="k">{% translate "Rent that fits" %}</div>
         <div class="v" data-afford-rent>{{ CURRENCY_SIGN }} 40,000</div>
-        <p>About a third of your monthly income.</p>
+        <p>{% translate "About a third of your monthly income." %}</p>
         <a class="btn btn-primary" data-afford-link href="{% url 'property_list' %}?property_on=rent&max_price=40000">
-          Show places in this budget {% icon "arrow-right" %}</a>
+          {% translate "Show places in this budget" %} {% icon "arrow-right" %}</a>
       </div>
     </div>
   </section>
@@ -160,56 +159,24 @@
   {% if top_review %}
     <section class="wrap home-block">
       <div class="section-head">
-        <h2 class="mb0">What people say</h2>
+        <h2 class="mb0">{% translate "What people say" %}</h2>
         <a class="btn btn-ghost btn-sm" href="{% url 'testimonial' %}">
-          Read all reviews {% icon "arrow-right" %}</a>
+          {% translate "Read all reviews" %} {% icon "arrow-right" %}</a>
       </div>
-      <div class="says">
-        <div class="says-track">
-          {% for r in top_review %}
-            <div>
-              <div class="said">
-                {{ r.rating|stars }}
-                <p>{{ r.comment|truncatewords:30 }}</p>
-                <div class="who">
-                  <span class="avatar avatar-sm" style="background:{{ r.user.avatar_color }}">
-                    {{ r.user.initials }}</span>
-                  <div>
-                    <div class="nm">{{ r.user.name }}</div>
-                    <div class="dt">{{ r.date|date:"F Y" }}</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          {% endfor %}
-        </div>
-      </div>
-      <div class="says-bar">
-        <button type="button" data-prev aria-label="Previous reviews">
-          {% icon "chevron-left" %}</button>
-        <button type="button" data-next aria-label="More reviews">
-          {% icon "chevron-right" %}</button>
-        <span class="pips" aria-hidden="true"></span>
-      </div>
+      <ul class="said-list">
+        {% for r in top_review %}
+          <li>
+            <blockquote>
+              {{ r.rating|stars }}
+              <p>{{ r.comment|truncatewords:30 }}</p>
+              <footer><b>{{ r.user.name }}</b> <span>{{ r.date|date:"F Y" }}</span></footer>
+            </blockquote>
+          </li>
+        {% endfor %}
+      </ul>
     </section>
   {% endif %}
 
-  <section class="band band-dark" style="margin-bottom:0">
-    <div class="wrap">
-      <div class="between" style="gap:2rem">
-        <div style="max-width:54ch">
-          <h2 style="margin-bottom:.5rem">List your property</h2>
-          <p style="margin:0">Listing is free. Add photos and the ownership paper, and an
-            agent checks the listing before it goes live.</p>
-        </div>
-        <div class="btn-group">
-          <a class="btn btn-primary btn-lg" href="{% url 'add_property' %}">
-            {% icon "plus" %} List a property</a>
-          <a class="btn btn-ghost btn-lg" href="{% url 'faqs' %}">Read the FAQ</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
 </main>
 {% endblock %}

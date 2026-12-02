@@ -1,3 +1,5 @@
+import json
+
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
@@ -6,6 +8,7 @@ from django.contrib.auth.models import User
 from django.contrib.auth.tokens import default_token_generator
 from django.db import transaction
 from django.db.models import Avg, Count, Q, Sum
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
@@ -481,3 +484,28 @@ def password_reset_confirm(request, uidb64, token):
         form = SetPasswordForm(user)
 
     return render(request, 'password_reset_confirm.html', {'form': form})
+
+
+@login_required_message
+def export_my_data(request):
+    """Everything this person put into the site, as one JSON file. Never passwords or codes."""
+    me = profile_of(request)
+    stamp = lambda d: d.isoformat() if d else None
+    data = {
+        'exported_at': timezone.now().isoformat(),
+        'profile': {'name': me.name, 'email': me.email, 'phone': me.contact_no, 'role': me.role,
+                    'address': me.address, 'bio': me.bio, 'joined': stamp(me.created_at)},
+        'listings': [{'title': p.Property_Name, 'status': p.status, 'price': str(p.Price), 'area': p.Area,
+                      'city': p.City, 'created': stamp(p.created_at)} for p in me.properties.all()],
+        'visits_requested': [{'listing': b.property.Property_Name, 'date': str(b.visit_date), 'time': str(b.visit_time),
+                              'status': b.status} for b in me.bookings_made.select_related('property')],
+        'reviews': [{'listing': r.property.Property_Name, 'rating': r.rating, 'title': r.title, 'comment': r.comment}
+                    for r in me.property_reviews.select_related('property')],
+        'saved': [f.property.Property_Name for f in me.favourites.select_related('property')],
+        'saved_searches': [{'label': s.label, 'query': s.query_string} for s in me.saved_searches.all()],
+        'messages_sent': [{'listing': m.conversation.property.Property_Name, 'text': m.body, 'sent': stamp(m.created_at)}
+                          for m in me.messages_sent.select_related('conversation__property')],
+    }
+    response = HttpResponse(json.dumps(data, ensure_ascii=False, indent=2), content_type='application/json')
+    response['Content-Disposition'] = 'attachment; filename="rentorium-my-data.json"'
+    return response
