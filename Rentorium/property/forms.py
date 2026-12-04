@@ -30,6 +30,8 @@ SHARED_WIDGETS = {
         attrs={'rows': 5, 'placeholder': 'What makes this place good to live in?'}),
     'available_from': forms.DateInput(attrs={'type': 'date'}),
     'landmark': forms.TextInput(attrs={'placeholder': 'Beside Gulshan Society Mosque'}),
+    'Area': forms.TextInput(attrs={'list': 'areaNames', 'autocomplete': 'off',
+                                   'placeholder': 'Gulshan, Agrabad, Zindabazar'}),
     'amenities': forms.CheckboxSelectMultiple,
 }
 
@@ -74,6 +76,9 @@ class BasePropertyForm(forms.ModelForm):
 
     def clean_security_deposit_months(self):
         return self.cleaned_data.get('security_deposit_months') or 0
+
+    def clean_Area(self):
+        return ' '.join((self.cleaned_data.get('Area') or '').split())
 
     def clean_Property_Name(self):
         title = ' '.join(self.cleaned_data['Property_Name'].split())
@@ -237,11 +242,13 @@ class PropertyFilterForm(forms.Form):
     property_on = forms.ChoiceField(
         choices=[('', 'Rent or buy')] + list(AllProperty.Action), required=False
     )
-    area = forms.ChoiceField(
-        choices=[('', 'Anywhere')] + list(AllProperty.AREA_CHOICES), required=False
+    area = forms.CharField(
+        required=False, max_length=100, label='Area',
+        widget=forms.TextInput(attrs={'list': 'areaNames', 'autocomplete': 'off', 'placeholder': 'Any area'}),
     )
     city = forms.ChoiceField(
-        choices=[('', 'Any city')] + list(AllProperty.CITY_CHOICES), required=False
+        choices=[('', 'Anywhere in Bangladesh')] + list(AllProperty.CITY_CHOICES),
+        required=False, label='District',
     )
     min_price = forms.DecimalField(required=False, min_value=0,
                                    widget=forms.NumberInput(attrs={'placeholder': 'Min'}))

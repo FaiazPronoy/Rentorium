@@ -86,16 +86,16 @@ RESIDENTIAL = [
      'Two floors, the fifth and the sixth, joined by a staircase of their own. Four '
      'bedrooms, a separate drawing room for guests and a servant quarter. The '
      'kitchen was fitted last year and has never been cooked in.'),
-    ('Furnished studio off Banani road 11', 'Banani', 'Dhaka', 'rent', 28000, 520,
-     1, 1, 1, 'full', 'Off Banani road 11',
+    ('Furnished studio in Zindabazar', 'Zindabazar', 'Sylhet', 'rent', 18000, 520,
+     1, 1, 1, 'full', 'Off Zindabazar point',
      'Everything you need and nothing you do not: bed, wardrobe, desk, fridge and '
      'an air conditioner, all included. The building is new and the road is '
      'quiet. Made for one person who works nearby and wants to walk to the office.'),
-    ('Spacious 3 bedroom in Uttara sector 7', 'Uttara', 'Dhaka', 'rent', 35000, 1400,
-     3, 2, 2, 'semi', 'Near Rajlakshmi complex',
+    ('Spacious 3 bedroom in Nasirabad', 'Nasirabad', 'Chattogram', 'rent', 30000, 1400,
+     3, 2, 2, 'semi', 'Near Nasirabad Housing Society',
      'South facing on the third floor, with a long balcony that runs past two '
-     'rooms. Lift, generator and covered parking. The metro station is close '
-     'enough that the drive to Motijheel stops being a daily argument.'),
+     'rooms. Lift, generator and covered parking. GEC Circle is ten minutes '
+     'away by rickshaw.'),
     ('Two bedroom flat inside Mirpur DOHS', 'Mirpur', 'Dhaka', 'rent', 32000, 1150,
      2, 2, 1, 'unfurnished', 'Inside Mirpur DOHS',
      'A calm, gated neighbourhood with a park two minutes away, where children '
@@ -114,16 +114,16 @@ COMMERCIAL = [
      'Wide glass frontage on one of the busiest shopping roads in the city, so '
      'the shop sells itself to everyone walking past. Suits a boutique, a café '
      'or a clinic.'),
-    ('Warehouse space in Badda', 'Badda', 'Dhaka', 'rent', 60000, 3200,
-     'warehouse', 'Off Progoti Sharani',
+    ('Warehouse space in Tongi', 'Tongi', 'Gazipur', 'rent', 55000, 3200,
+     'warehouse', 'Off the Dhaka-Mymensingh highway',
      'One clear span with a roller shutter wide enough for a covered van, and a '
      'small office at the front for the paperwork. Trucks can come straight in '
-     'from the main road.'),
+     'from the highway.'),
 ]
 
 LAND = [
-    ('5 katha plot in Bashundhara block J', 'Bashundhara R/A', 'Dhaka', 'sale', 32000000, 3600,
-     'residential_plot', 'Two roads from the main gate',
+    ('5 katha plot in Uposhohor, Rajshahi', 'Uposhohor', 'Rajshahi', 'sale', 9000000, 3600,
+     'residential_plot', 'Near Uposhohor New Market',
      'A corner plot on a 40 foot road, ready to build on, with the boundary wall '
      'already up. The papers are clean and in one name, which in this city is '
      'rarer than it should be.'),

@@ -142,7 +142,7 @@ def _piece(text):
 _SPLIT = re.compile(
     r'(<!--.*?-->|<(?:script|style|textarea|pre)\b.*?</(?:script|style|textarea|pre)>'
     r'|<(?:[^<>"\']|"[^"]*"|\'[^\']*\')*>)', re.S | re.I)
-_ATTR = re.compile(r'(?<![\w-])(placeholder|title|aria-label|alt|data-confirm)="([^"]+)"')
+_ATTR = re.compile(r'(?<![\w-])(placeholder|title|aria-label|alt|data-confirm|label)="([^"]+)"')
 _EDGE = re.compile(r'^((?:\s|&nbsp;|&middot;|·)*)(.*?)((?:\s|&nbsp;|&middot;|·)*)$', re.S)
 
 

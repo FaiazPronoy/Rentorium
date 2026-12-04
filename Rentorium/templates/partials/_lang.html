@@ -1,9 +1,15 @@
-<form class="lang-form" method="post" action="{% url 'set_language' %}">
-  {% csrf_token %}
-  <input type="hidden" name="next" value="{{ request.get_full_path }}">
-  {% if LANGUAGE_CODE == 'bn' %}
-    <button class="lang-btn" type="submit" name="language" value="en" lang="en" aria-label="Read in English" translate="no">English</button>
-  {% else %}
-    <button class="lang-btn" type="submit" name="language" value="bn" lang="bn" aria-label="বাংলায় পড়ুন">বাংলা</button>
-  {% endif %}
-</form>
+<div class="switches">
+  <form class="lang-form" method="post" action="{% url 'set_language' %}">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    {% if LANGUAGE_CODE == 'bn' %}
+      <button class="lang-btn" type="submit" name="language" value="en" lang="en" aria-label="Read in English" translate="no">EN</button>
+    {% else %}
+      <button class="lang-btn" type="submit" name="language" value="bn" lang="bn" aria-label="বাংলায় পড়ুন">বাং</button>
+    {% endif %}
+  </form>
+  <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()"
+          aria-label="{% translate "Switch between light and dark" %}" title="{% translate "Switch between light and dark" %}">
+    <span class="i-moon">{% icon "moon" %}</span><span class="i-sun">{% icon "sun" %}</span>
+  </button>
+</div>

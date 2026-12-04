@@ -277,7 +277,7 @@
                href="{% url 'property_analytics' listing.pk %}">
                {% icon "chart" %} {% translate "How it is doing" %}</a>
           {% elif is_logged_in %}
-            <div class="card-title">{% translate "Interested?" %}</div>
+            <div class="card-title">{% translate "Contact the owner" %}</div>
             <button class="btn btn-primary btn-block" onclick="openModal('bookModal')">
               {% icon "calendar" %} {% translate "Book a viewing" %}</button>
             <button class="btn btn-ghost btn-block" style="margin-top:.5rem"
@@ -309,7 +309,7 @@
               </form>
             </div>
           {% else %}
-            <div class="card-title">{% translate "Interested?" %}</div>
+            <div class="card-title">{% translate "Contact the owner" %}</div>
             <p class="small muted">{% translate "Sign in to book a viewing, message the owner or save this place for later." %}</p>
             <a class="btn btn-primary btn-block" style="margin-top:.7rem"
                href="{% url 'signin' %}?next={{ request.path|urlencode }}">{% translate "Sign in" %}</a>
@@ -347,10 +347,10 @@
             {% elif is_logged_in %}
               <button type="button" class="linkish"
                       onclick="openModal('reportModal')">
-                {% icon "flag" %} {% translate "Something wrong with this listing?" %}</button>
+                {% icon "flag" %} {% translate "Report a problem with this listing" %}</button>
             {% else %}
               <a class="linkish" href="{% url 'signin' %}?next={{ request.path|urlencode }}">
-                {% icon "flag" %} {% translate "Something wrong with this listing?" %}</a>
+                {% icon "flag" %} {% translate "Report a problem with this listing" %}</a>
             {% endif %}
           </div>
         {% endif %}
