@@ -175,10 +175,16 @@ def _asset_version():
     one after an update, which looks exactly like "the change did not work".
     Taking the newest modification time means it changes by itself whenever
     either file is edited, and stays stable otherwise.
+
+    A server stamps from the copies collectstatic made, because those are what
+    it serves. Stamping from the source files moved the stamp at git pull, before
+    collectstatic ran, so a browser that came in between cached the old file
+    under the new stamp.
     """
+    folder = STATIC_ROOT if not DEBUG and STATIC_ROOT.exists() else BASE_DIR / 'static'
     stamps = []
     for rel in ('css/app.css', 'js/app.js', 'js/bn.js'):
-        f = BASE_DIR / 'static' / rel
+        f = folder / rel
         if f.exists():
             stamps.append(int(f.stat().st_mtime))
     return str(max(stamps)) if stamps else '1'
