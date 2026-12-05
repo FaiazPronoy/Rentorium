@@ -1249,3 +1249,29 @@ html[lang="bn"] body{line-height:1.7}
 .kinds a:hover{border-bottom-color:#C9A45C}
 .pcard{border-bottom:3px solid #C9A45C}
 :root[data-theme="dark"] .areas,:root[data-theme="dark"] .afford{background:#161618}
+
+/* A shade deeper ---------------------------------------------------------------
+   Flat colours only, no gradients: the gold drops to an antique #B08A3E and the
+   charcoal bands sit closer to black. */
+:root{--bg:#F1EBDF;--sunset-bright:#B08A3E;--accent:#B08A3E}
+:root[data-theme="dark"]{--sunset:#B08A3E;--sunset-bright:#B08A3E;--sunset-hover:#C49A52;--brand:#C49A52}
+.nav,.rail,.foot,.areas,.afford{--brand:#C49A52;--sunset:#B08A3E;--sunset-hover:#C49A52}
+.nav{background:#121214;border-bottom-color:#B08A3E}
+.rail{background:#18181A}
+.foot{background:#0D0D0F;border-top-color:#B08A3E}
+:root[data-theme="dark"] .nav{background:#0E0E10}
+:root[data-theme="dark"] .rail{background:#141416}
+:root[data-theme="dark"] .foot{background:#09090A}
+.areas{background:#121214;border-top-color:#B08A3E}
+.afford{background:#121214;border-left-color:#B08A3E}
+:root[data-theme="dark"] .areas,:root[data-theme="dark"] .afford{background:#0F0F11}
+.area-tile .ico-svg{color:#B08A3E}
+.afford .out{background:#B08A3E}
+.afford input[type=range]{accent-color:#B08A3E}
+.findbar .go,.homesearch .go{background:#B08A3E}
+.findbar .go:hover,.homesearch .go:hover{background:#C49A52}
+.home-hero .quicklinks a{border-color:#B08A3E}
+.home-hero .quicklinks a:hover{background:#B08A3E}
+.kinds a:hover{border-bottom-color:#B08A3E}
+.pcard{border-bottom-color:#B08A3E}
+.band-dark .btn-primary{background:#B08A3E}
