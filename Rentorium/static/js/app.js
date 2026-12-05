@@ -1152,7 +1152,7 @@
       var ll = [Number(mini.getAttribute('data-lat')), Number(mini.getAttribute('data-lng'))];
       var m = L.map(mini, { scrollWheelZoom: false }).setView(ll, 14);
       tiles(m);
-      L.circle(ll, { radius: 650, color: '#B83C16', weight: 2, fillColor: '#B83C16', fillOpacity: .14 }).addTo(m);
+      L.circle(ll, { radius: 650, color: '#7D6026', weight: 2, fillColor: '#C9A45C', fillOpacity: .14 }).addTo(m);
     } else if (mini) {
       mini.innerHTML = '<div class="map-fallback">' + t('The map could not load right now.') + '</div>';
     }
