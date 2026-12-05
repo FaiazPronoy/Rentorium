@@ -1221,3 +1221,31 @@ html[lang="bn"] body{line-height:1.7}
 .stars,.rating-pill .ico-svg{color:var(--star);fill:var(--star);stroke:var(--star)}
 .section-head h2::after{content:"";display:block;width:44px;height:3px;margin-top:.55rem;background:var(--sunset-bright)}
 .tabs a.on,.tabs button[aria-selected="true"]{border-bottom-color:var(--sunset-bright)}
+
+/* More charcoal and gold through the body -----------------------------------
+   The page ground turns a warm champagne, the area list and the rent
+   calculator become charcoal panels with gold detail, and the search button,
+   the popular chips and the listing cards pick up a gold edge. */
+:root{--bg:#F4EFE4}
+.areas,.afford{
+  --surface:#1C1C1F;--surface-2:#28282C;--border:#3A3A40;
+  --text:#F2EEE6;--text-2:#DCD6CC;--muted:#B5AEA2;
+  --brand:#D4AF6A;--brand-soft:#2E281B}
+.areas{gap:0 2rem;padding:.4rem 1.4rem;border:0;border-radius:var(--r);background:#1C1C1F;border-top:3px solid #C9A45C;color:var(--text)}
+.area-tile{color:var(--text);border-bottom-color:#3A3A40}
+.area-tile .ico-svg{color:#C9A45C}
+.afford{padding:1.6rem;border-radius:var(--r);background:#1C1C1F;border:0;border-left:4px solid #C9A45C;color:var(--text)}
+.afford h2,.afford .income{color:#F2EEE6}
+.afford .muted{color:#B5AEA2}
+.afford .out{background:#C9A45C;color:#111112}
+.afford .out .k,.afford .out .v,.afford .out p{color:#111112}
+.afford .out .btn{background:#111112;--btn-fg:#E6C88E}
+.afford input[type=range]{accent-color:#C9A45C}
+.findbar .go,.homesearch .go{background:#C9A45C;color:#111112}
+.findbar .go:hover,.homesearch .go:hover{background:#D9B877}
+.home-hero .quicklinks a{background:transparent;border-color:#C9A45C;color:var(--text)}
+.home-hero .quicklinks a:hover{background:#C9A45C;color:#111112}
+.kinds a{border-bottom-width:2px}
+.kinds a:hover{border-bottom-color:#C9A45C}
+.pcard{border-bottom:3px solid #C9A45C}
+:root[data-theme="dark"] .areas,:root[data-theme="dark"] .afford{background:#161618}

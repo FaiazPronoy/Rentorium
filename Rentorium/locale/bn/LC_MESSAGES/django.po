@@ -90,7 +90,7 @@ msgid "Add a property"
 msgstr "প্রপার্টি যোগ করুন"
 
 msgid "Manage my listings"
-msgstr "আমার লিস্টিং সামলান"
+msgstr "আমার লিস্টিং ম্যানেজ করুন"
 
 msgid "How approval works"
 msgstr "যাচাই যেভাবে হয়"
@@ -348,7 +348,7 @@ msgid "You already have %(my_count)s listing%(s)s."
 msgstr "আপনার %(my_count)sটি লিস্টিং আছে।"
 
 msgid "Manage them"
-msgstr "সেগুলো সামলান"
+msgstr "সেগুলো ম্যানেজ করুন"
 
 msgid "Add a %(type_label)s property &middot; %(SITE_NAME)s"
 msgstr "%(type_label)s প্রপার্টি যোগ করুন &middot; %(SITE_NAME)s"
@@ -594,7 +594,7 @@ msgid "%(open)s open &middot; %(upheld)s upheld &middot; %(dismissed)s dismissed
 msgstr "%(open)sটি খোলা &middot; %(upheld)sটি সঠিক &middot; %(dismissed)sটি খারিজ।"
 
 msgid "Export CSV"
-msgstr "CSV নামান"
+msgstr "CSV ডাউনলোড করুন"
 
 msgid "Status"
 msgstr "অবস্থা"
@@ -999,7 +999,7 @@ msgid "Your listings"
 msgstr "আপনার লিস্টিং"
 
 msgid "Manage all"
-msgstr "সব সামলান"
+msgstr "সব ম্যানেজ করুন"
 
 msgid "%(Area)s &middot; %(CURRENCY_SIGN)s %(Price)s &middot; %(view_count)s view%(s)s"
 msgstr "%(Area)s &middot; %(CURRENCY_SIGN)s %(Price)s &middot; %(view_count)s ভিউ"
@@ -1092,7 +1092,7 @@ msgid "Flats, offices and plots in Bangladesh. Book a viewing and talk to the ow
 msgstr "বাংলাদেশে ফ্ল্যাট, অফিস ও প্লট। ভিজিট বুক করুন, সরাসরি মালিকের সঙ্গে কথা বলুন।"
 
 msgid "Rent or buy"
-msgstr "ভাড়া না কেনা"
+msgstr "ভাড়া নাকি কেনা"
 
 msgid "Rent"
 msgstr "ভাড়া"
@@ -1305,7 +1305,7 @@ msgid "Notifications &middot; %(SITE_NAME)s"
 msgstr "নোটিফিকেশন &middot; %(SITE_NAME)s"
 
 msgid "Mark all read"
-msgstr "সব পড়া হয়েছে"
+msgstr "সব পড়া হিসেবে চিহ্নিত করুন"
 
 msgid "Unread"
 msgstr "না পড়া"
@@ -1314,7 +1314,7 @@ msgid "new"
 msgstr "নতুন"
 
 msgid "Mark read"
-msgstr "পড়া হয়েছে"
+msgstr "পড়া হিসেবে চিহ্নিত করুন"
 
 msgid "Nothing unread."
 msgstr "না পড়া কিছু নেই।"
@@ -1413,7 +1413,7 @@ msgid "My profile &middot; %(SITE_NAME)s"
 msgstr "আমার প্রোফাইল &middot; %(SITE_NAME)s"
 
 msgid "Download my data"
-msgstr "আমার তথ্য নামান"
+msgstr "আমার তথ্য ডাউনলোড করুন"
 
 msgid "Verified"
 msgstr "ভেরিফায়েড"
@@ -2148,7 +2148,7 @@ msgid "Reset your Rentorium password"
 msgstr "Rentorium পাসওয়ার্ড রিসেট করুন"
 
 msgid "Hello,"
-msgstr "স্বাগতম,"
+msgstr "হ্যালো,"
 
 msgid "Someone asked to reset the password for this Rentorium account. If it was you, open the link below and choose a new one."
 msgstr "এই Rentorium অ্যাকাউন্টের পাসওয়ার্ড রিসেট করতে বলা হয়েছে। আপনি হলে নিচের লিংক খুলে নতুন পাসওয়ার্ড দিন।"
