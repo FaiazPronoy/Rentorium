@@ -17,6 +17,7 @@ from django.utils.text import slugify
 
 from authentication.models import UserProfile
 
+from .places import DISTRICT_CHOICES
 from .storage import private_storage
 
 
@@ -79,27 +80,8 @@ class AllProperty(models.Model):
         ('rent', 'Rent'),
         ('sale', 'Sale'),
     )
-    CITY_CHOICES = (
-        ('Dhaka', 'Dhaka'),
-        ('Chattogram', 'Chattogram'),
-        ('Sylhet', 'Sylhet'),
-        ('Khulna', 'Khulna'),
-        ('Rajshahi', 'Rajshahi'),
-    )
-    AREA_CHOICES = (
-        ('Gulshan', 'Gulshan'),
-        ('Banani', 'Banani'),
-        ('Dhanmondi', 'Dhanmondi'),
-        ('Bashundhara R/A', 'Bashundhara R/A'),
-        ('Uttara', 'Uttara'),
-        ('Mirpur', 'Mirpur'),
-        ('Mohakhali', 'Mohakhali'),
-        ('Badda', 'Badda'),
-        ('Motijheel', 'Motijheel'),
-        ('Agrabad', 'Agrabad'),
-        ('Zindabazar', 'Zindabazar'),
-        ('Other', 'Other'),
-    )
+    # all 64 districts, grouped by division; see property/places.py
+    CITY_CHOICES = DISTRICT_CHOICES
 
     class Status(models.TextChoices):
         DRAFT = 'draft', 'Draft'
@@ -145,9 +127,10 @@ class AllProperty(models.Model):
     # --- where ----------------------------------------------------------
     Road_No = models.CharField(max_length=10, blank=True, default='')
     Block = models.CharField('block or sector', max_length=20, blank=True, default='')
-    City = models.CharField(max_length=100, choices=CITY_CHOICES, default='Dhaka')
+    City = models.CharField('district', max_length=100, choices=CITY_CHOICES, default='Dhaka')
     Postal_code = models.CharField(max_length=6, blank=True, default='')
-    Area = models.CharField(max_length=100, choices=AREA_CHOICES)
+    # typed by the owner, so a listing can be in any neighbourhood, union or road
+    Area = models.CharField('area or neighbourhood', max_length=100)
     landmark = models.CharField(max_length=120, blank=True, default='')
 
     # --- classification --------------------------------------------------

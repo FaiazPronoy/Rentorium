@@ -216,7 +216,7 @@ SUPPORT_EMAIL = env('SUPPORT_EMAIL', EMAIL_HOST_USER)
 # app config
 SITE_NAME = 'Rentorium'
 SITE_LEGAL_NAME = 'Rentorium'
-SITE_TAGLINE = 'Property in Bangladesh, without the guesswork.'
+SITE_TAGLINE = 'Homes, offices and land in Bangladesh, each checked by an agent before it goes live.'
 SITE_ADDRESS = 'BRAC University, Merul Badda, Dhaka'
 SITE_PHONE = env('SITE_PHONE', '')
 SITE_EMAIL = env('SUPPORT_EMAIL', '')

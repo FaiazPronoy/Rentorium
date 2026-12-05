@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static property_filters %}
 {% block title %}{% blocktranslate %}{{ SITE_NAME }} | Homes, Offices and Land to Rent or Buy{% endblocktranslate %}{% endblock %}
-{% block description %}{% translate "Find a flat, an office or a plot in Dhaka and beyond. Book a viewing and talk to the owner, all in one place." %}{% endblock %}
+{% block description %}{% translate "Find a flat, an office or a plot anywhere in Bangladesh. Book a viewing and talk to the owner." %}{% endblock %}
 
 {% block body %}
 <main>
@@ -36,7 +36,7 @@
         <div class="findbar">
           <div class="cell cell-wide">
             <label for="q">{% translate "Where" %}</label>
-            <input id="q" name="q" placeholder="{% translate "Gulshan, Dhanmondi, Uttara" %}" autocomplete="off"
+            <input id="q" name="q" placeholder="{% translate "Gulshan, Agrabad, Zindabazar" %}" autocomplete="off"
                    data-suggest="{% url 'search_suggest' %}">
           </div>
           <div class="cell">
@@ -140,7 +140,7 @@
   <section class="wrap home-block">
     <div class="afford" data-afford data-list="{% url 'property_list' %}">
       <div>
-        <h2>{% translate "How much rent can you pay?" %}</h2>
+        <h2>{% translate "Rent for your income" %}</h2>
         <p class="muted">{% translate "A common rule is to keep rent near a third of your household income. Move the slider to your monthly income." %}</p>
         <label class="small muted" for="affordIncome">{% translate "Household income each month" %}</label>
         <div class="income" data-afford-income>{{ CURRENCY_SIGN }} 1,20,000</div>

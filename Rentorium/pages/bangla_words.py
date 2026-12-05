@@ -1,24 +1,54 @@
 """English to Bangla for form labels, choices, notifications and messages."""
 
 PLACES = {
-    'Dhaka': 'ঢাকা', 'Chattogram': 'চট্টগ্রাম', 'Sylhet': 'সিলেট', 'Khulna': 'খুলনা',
-    'Rajshahi': 'রাজশাহী', 'Gulshan': 'গুলশান', 'Banani': 'বনানী', 'Dhanmondi': 'ধানমন্ডি',
-    'Bashundhara R/A': 'বসুন্ধরা আ/এ', 'Uttara': 'উত্তরা', 'Mirpur': 'মিরপুর',
-    'Mohakhali': 'মহাখালী', 'Badda': 'বাড্ডা', 'Motijheel': 'মতিঝিল', 'Agrabad': 'আগ্রাবাদ',
-    'Zindabazar': 'জিন্দাবাজার', 'Other': 'অন্যান্য', 'Mohammadpur': 'মোহাম্মদপুর',
+    'Dhaka': 'ঢাকা', 'Faridpur': 'ফরিদপুর', 'Gazipur': 'গাজীপুর', 'Gopalganj': 'গোপালগঞ্জ',
+    'Kishoreganj': 'কিশোরগঞ্জ', 'Madaripur': 'মাদারীপুর', 'Manikganj': 'মানিকগঞ্জ', 'Munshiganj': 'মুন্সিগঞ্জ',
+    'Narayanganj': 'নারায়ণগঞ্জ', 'Narsingdi': 'নরসিংদী', 'Rajbari': 'রাজবাড়ী', 'Shariatpur': 'শরীয়তপুর',
+    'Tangail': 'টাঙ্গাইল', 'Bandarban': 'বান্দরবান', 'Brahmanbaria': 'ব্রাহ্মণবাড়িয়া', 'Chandpur': 'চাঁদপুর',
+    'Chattogram': 'চট্টগ্রাম', 'Cumilla': 'কুমিল্লা', "Cox's Bazar": 'কক্সবাজার', 'Feni': 'ফেনী',
+    'Khagrachhari': 'খাগড়াছড়ি', 'Lakshmipur': 'লক্ষ্মীপুর', 'Noakhali': 'নোয়াখালী', 'Rangamati': 'রাঙ্গামাটি',
+    'Bogura': 'বগুড়া', 'Chapainawabganj': 'চাঁপাইনবাবগঞ্জ', 'Joypurhat': 'জয়পুরহাট', 'Naogaon': 'নওগাঁ',
+    'Natore': 'নাটোর', 'Pabna': 'পাবনা', 'Rajshahi': 'রাজশাহী', 'Sirajganj': 'সিরাজগঞ্জ',
+    'Bagerhat': 'বাগেরহাট', 'Chuadanga': 'চুয়াডাঙ্গা', 'Jashore': 'যশোর', 'Jhenaidah': 'ঝিনাইদহ',
+    'Khulna': 'খুলনা', 'Kushtia': 'কুষ্টিয়া', 'Magura': 'মাগুরা', 'Meherpur': 'মেহেরপুর', 'Narail': 'নড়াইল',
+    'Satkhira': 'সাতক্ষীরা', 'Barguna': 'বরগুনা', 'Barishal': 'বরিশাল', 'Bhola': 'ভোলা',
+    'Jhalokathi': 'ঝালকাঠি', 'Patuakhali': 'পটুয়াখালী', 'Pirojpur': 'পিরোজপুর', 'Habiganj': 'হবিগঞ্জ',
+    'Moulvibazar': 'মৌলভীবাজার', 'Sunamganj': 'সুনামগঞ্জ', 'Sylhet': 'সিলেট', 'Dinajpur': 'দিনাজপুর',
+    'Gaibandha': 'গাইবান্ধা', 'Kurigram': 'কুড়িগ্রাম', 'Lalmonirhat': 'লালমনিরহাট', 'Nilphamari': 'নীলফামারী',
+    'Panchagarh': 'পঞ্চগড়', 'Rangpur': 'রংপুর', 'Thakurgaon': 'ঠাকুরগাঁও', 'Jamalpur': 'জামালপুর',
+    'Mymensingh': 'ময়মনসিংহ', 'Netrokona': 'নেত্রকোনা', 'Sherpur': 'শেরপুর',
+    'Dhaka division': 'ঢাকা বিভাগ', 'Chattogram division': 'চট্টগ্রাম বিভাগ', 'Rajshahi division': 'রাজশাহী বিভাগ',
+    'Khulna division': 'খুলনা বিভাগ', 'Barishal division': 'বরিশাল বিভাগ', 'Sylhet division': 'সিলেট বিভাগ',
+    'Rangpur division': 'রংপুর বিভাগ', 'Mymensingh division': 'ময়মনসিংহ বিভাগ',
+    'Gulshan': 'গুলশান', 'Banani': 'বনানী', 'Baridhara': 'বারিধারা', 'Dhanmondi': 'ধানমন্ডি',
+    'Lalmatia': 'লালমাটিয়া', 'Mohammadpur': 'মোহাম্মদপুর', 'Bashundhara R/A': 'বসুন্ধরা আ/এ',
+    'Uttara': 'উত্তরা', 'Mirpur': 'মিরপুর', 'Mohakhali': 'মহাখালী', 'Tejgaon': 'তেজগাঁও', 'Badda': 'বাড্ডা',
+    'Rampura': 'রামপুরা', 'Khilgaon': 'খিলগাঁও', 'Motijheel': 'মতিঝিল', 'Wari': 'ওয়ারী',
+    'Old Dhaka': 'পুরান ঢাকা', 'Agrabad': 'আগ্রাবাদ', 'Nasirabad': 'নাসিরাবাদ', 'Khulshi': 'খুলশী',
+    'Panchlaish': 'পাঁচলাইশ', 'GEC Circle': 'জিইসি মোড়', 'Halishahar': 'হালিশহর', 'Chawkbazar': 'চকবাজার',
+    'Zindabazar': 'জিন্দাবাজার', 'Amberkhana': 'আম্বরখানা', 'Uposhohor': 'উপশহর', 'Shibganj': 'শিবগঞ্জ',
+    'Shaheb Bazar': 'সাহেব বাজার', 'Kazla': 'কাজলা', 'Sonadanga': 'সোনাডাঙ্গা', 'Khalishpur': 'খালিশপুর',
+    'Boyra': 'বয়রা', 'Sadar Road': 'সদর রোড', 'Nathullabad': 'নথুল্লাবাদ',
+    'Jahaj Company More': 'জাহাজ কোম্পানি মোড়', 'Dhap': 'ধাপ', 'Ganginarpar': 'গাঙ্গিনারপাড়',
+    'Charpara': 'চরপাড়া', 'Tongi': 'টঙ্গী', 'Joydebpur': 'জয়দেবপুর', 'Board Bazar': 'বোর্ড বাজার',
+    'Chashara': 'চাষাড়া', 'Fatullah': 'ফতুল্লা', 'Kandirpar': 'কান্দিরপাড়', 'Jhawtola': 'ঝাউতলা',
+    'Kolatoli': 'কলাতলী', 'Sugandha Point': 'সুগন্ধা পয়েন্ট', 'Other': 'অন্যান্য',
 }
 
 # Sample values shown inside empty boxes. Kept apart because a real listing can carry the same words.
 HINTS = {
     'Bright 3 bedroom flat near Gulshan 2 circle': 'গুলশান ২ গোলচত্বরের কাছে আলো-বাতাসে ভরা ৩ বেডের ফ্ল্যাট',
     'Beside Gulshan Society Mosque': 'গুলশান সোসাইটি মসজিদের পাশে',
+    'Gulshan, Agrabad, Zindabazar': 'গুলশান, আগ্রাবাদ, জিন্দাবাজার',
+    'Any area': 'যেকোনো এলাকা',
 }
 
 WORDS = {
     **PLACES,
     'House': 'বাড়ি', 'Road': 'রোড', 'Block': 'ব্লক', 'Sector': 'সেক্টর',
     'BRAC University, Merul Badda, Dhaka': 'ব্র্যাক বিশ্ববিদ্যালয়, মেরুল বাড্ডা, ঢাকা',
-    'Property in Bangladesh, without the guesswork.': 'বাংলাদেশে প্রপার্টি, আন্দাজের ঝামেলা ছাড়া।',
+    'Homes, offices and land in Bangladesh, each checked by an agent before it goes live.':
+        'বাংলাদেশে বাসা, অফিস ও জমি, প্রতিটি প্রকাশের আগে একজন এজেন্ট যাচাই করেন।',
     'Saturday to Thursday, 9am to 7pm': 'শনি থেকে বৃহস্পতি, সকাল ৯টা থেকে সন্ধ্যা ৭টা',
 
     # people
@@ -31,6 +61,7 @@ WORDS = {
 
     # listing choices
     'Residential': 'আবাসিক', 'Commercial': 'বাণিজ্যিক', 'Land': 'জমি',
+    'District': 'জেলা', 'Area or neighbourhood': 'এলাকা', 'Anywhere in Bangladesh': 'সারা বাংলাদেশ',
     'Rent': 'ভাড়া', 'Sale': 'বিক্রি', 'For rent': 'ভাড়ার জন্য', 'For sale': 'বিক্রির জন্য',
     'Draft': 'খসড়া', 'Waiting for approval': 'অনুমোদনের অপেক্ষায়', 'Approved': 'অনুমোদিত',
     'Rejected': 'ফেরত পাঠানো', 'Rented or sold': 'ভাড়া বা বিক্রি হয়ে গেছে',

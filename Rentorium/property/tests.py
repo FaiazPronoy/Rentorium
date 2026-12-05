@@ -783,13 +783,13 @@ class ReportListingTests(TestCase):
     def test_the_detail_page_shows_the_report_link_and_the_reasons(self):
         self.client.login(username='me@test.com', password=PASSWORD)
         r = self.client.get(self.listing.get_absolute_url())
-        self.assertContains(r, 'Something wrong with this listing?')
+        self.assertContains(r, 'Report a problem with this listing')
         self.assertContains(r, 'reportModal')
 
     def test_the_owner_sees_no_report_link_on_their_own_listing(self):
         self.client.login(username='owner@test.com', password=PASSWORD)
         r = self.client.get(self.listing.get_absolute_url())
-        self.assertNotContains(r, 'Something wrong with this listing?')
+        self.assertNotContains(r, 'Report a problem with this listing')
 
 
 class MapAndMoneyTests(TestCase):
@@ -820,10 +820,24 @@ class MapAndMoneyTests(TestCase):
     def test_a_pin_lands_near_its_area_and_in_the_same_place_every_time(self):
         from property.geo import AREA_CENTRES, SPREAD, place
         lat, lng = place(self.flat)
-        centre = AREA_CENTRES['Gulshan']
+        centre = AREA_CENTRES[('Dhaka', 'Gulshan')]
         self.assertLessEqual(abs(lat - centre[0]), SPREAD)
         self.assertLessEqual(abs(lng - centre[1]), SPREAD)
         self.assertEqual(place(self.flat), (lat, lng))
+
+    def test_a_listing_anywhere_in_bangladesh_lands_in_its_district(self):
+        from property.geo import DISTRICT_CENTRES, SPREAD, place
+        self.flat.City, self.flat.Area = 'Rangpur', 'Station Road'
+        lat, lng = place(self.flat)
+        centre = DISTRICT_CENTRES['Rangpur']
+        self.assertLessEqual(abs(lat - centre[0]), SPREAD)
+        self.assertLessEqual(abs(lng - centre[1]), SPREAD)
+
+    def test_every_district_can_be_chosen_and_any_area_typed(self):
+        from property.places import DISTRICT_CENTRES
+        self.assertEqual(len(DISTRICT_CENTRES), 64)
+        response = self.client.get(reverse('property_list'), {'city': "Cox's Bazar", 'area': 'kolatoli'})
+        self.assertEqual(response.status_code, 200)
 
     def test_moving_in_costs_the_advance_and_the_first_month(self):
         response = self.client.get(self.flat.get_absolute_url())

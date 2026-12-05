@@ -81,7 +81,7 @@ def _apply_cleaned(queryset, d):
     for key, field in (
         ('property_type', 'Property_type'),
         ('property_on', 'Property_on'),
-        ('area', 'Area'),
+        ('area', 'Area__iexact'),
         ('city', 'City'),
         ('furnishing', 'furnishing'),
     ):

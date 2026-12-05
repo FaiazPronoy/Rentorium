@@ -107,12 +107,6 @@ msgstr "%(SITE_NAME)s. এটি একটি স্টুডেন্ট প্
 msgid "Made in Dhaka by Faiaz Abrar Zaman Pronoy, Sinthia Khandoker and Md. Jahirul Islam Zishan"
 msgstr "ঢাকায় তৈরি করেছেন ফাইয়াজ আবরার জামান প্রণয়, সিনথিয়া খন্দকার ও মো. জাহিরুল ইসলাম জিসান"
 
-msgid "Switch to dark theme"
-msgstr "ডার্ক থিম চালু করুন"
-
-msgid "Switch to light theme"
-msgstr "লাইট থিম চালু করুন"
-
 msgid "Approval queue"
 msgstr "অনুমোদনের তালিকা"
 
@@ -320,8 +314,8 @@ msgstr "এক কর্মদিবসের মধ্যে উত্তর �
 msgid "List a property &middot; %(SITE_NAME)s"
 msgstr "প্রপার্টি লিস্টিং দিন &middot; %(SITE_NAME)s"
 
-msgid "What are you listing?"
-msgstr "কীসের লিস্টিং দিচ্ছেন?"
+msgid "Choose the property type"
+msgstr "প্রপার্টির ধরন বাছুন"
 
 msgid "Pick a type and we will ask only for the details that matter to it."
 msgstr "ধরন বেছে নিন, শুধু দরকারি তথ্যটুকুই চাইব।"
@@ -929,8 +923,8 @@ msgstr "যোগাযোগ &middot; %(SITE_NAME)s"
 msgid "Get in touch"
 msgstr "যোগাযোগ করুন"
 
-msgid "A question the common questions page does not answer, or something that looks wrong? Write to us and a person will read it."
-msgstr "সাধারণ প্রশ্নের পেজে উত্তর নেই, বা কিছু ভুল মনে হচ্ছে? আমাদের লিখুন, একজন মানুষই পড়বেন।"
+msgid "Write to us about anything the common questions page does not answer, or anything that looks wrong. A person reads every message."
+msgstr "সাধারণ প্রশ্নের পেজে যার উত্তর নেই, বা যা ভুল মনে হচ্ছে, আমাদের লিখুন। প্রতিটি মেসেজ একজন মানুষ পড়েন।"
 
 msgid "Send message"
 msgstr "মেসেজ পাঠান"
@@ -1088,8 +1082,8 @@ msgstr "এখনো কোনো কথোপকথন নেই"
 msgid "Message an owner from any listing and the thread appears here."
 msgstr "যেকোনো লিস্টিং থেকে মালিককে মেসেজ দিন, কথোপকথন এখানে দেখা যাবে।"
 
-msgid "Find a flat, an office or a plot in Dhaka and beyond. Book a viewing and talk to the owner, all in one place."
-msgstr "ঢাকা ও আশপাশে ফ্ল্যাট, অফিস বা প্লট খুঁজুন। ভিজিট বুক করুন, মালিকের সঙ্গে কথা বলুন, সব এক জায়গায়।"
+msgid "Find a flat, an office or a plot anywhere in Bangladesh. Book a viewing and talk to the owner."
+msgstr "বাংলাদেশের যেকোনো জায়গায় ফ্ল্যাট, অফিস বা প্লট খুঁজুন। ভিজিট বুক করুন, মালিকের সঙ্গে কথা বলুন।"
 
 msgid "Find a place to rent or buy"
 msgstr "ভাড়া বা কেনার জায়গা খুঁজুন"
@@ -1118,8 +1112,8 @@ msgstr "সার্চ বন্ধ করুন"
 msgid "Where"
 msgstr "কোথায়"
 
-msgid "Gulshan, Dhanmondi, Uttara"
-msgstr "গুলশান, ধানমন্ডি, উত্তরা"
+msgid "Gulshan, Agrabad, Zindabazar"
+msgstr "গুলশান, আগ্রাবাদ, জিন্দাবাজার"
 
 msgid "Property type"
 msgstr "প্রপার্টির ধরন"
@@ -1181,8 +1175,8 @@ msgstr "%(n)sটি জায়গা"
 msgid ", rent from %(CURRENCY_SIGN)s&nbsp;%(from_rent)s"
 msgstr ", ভাড়া %(CURRENCY_SIGN)s&nbsp;%(from_rent)s থেকে"
 
-msgid "How much rent can you pay?"
-msgstr "কত ভাড়া আপনার সাধ্যের মধ্যে?"
+msgid "Rent for your income"
+msgstr "আপনার আয় অনুযায়ী ভাড়া"
 
 msgid "A common rule is to keep rent near a third of your household income. Move the slider to your monthly income."
 msgstr "সাধারণ নিয়ম হলো ভাড়া পরিবারের আয়ের এক-তৃতীয়াংশের কাছাকাছি রাখা। স্লাইডার টেনে মাসিক আয় ঠিক করুন।"
@@ -1697,8 +1691,8 @@ msgstr "ছবি (%(count)s)"
 msgid "How it is doing"
 msgstr "কেমন চলছে"
 
-msgid "Interested?"
-msgstr "আগ্রহী?"
+msgid "Contact the owner"
+msgstr "মালিকের সঙ্গে যোগাযোগ"
 
 msgid "Book a viewing"
 msgstr "ভিজিট বুক করুন"
@@ -1742,8 +1736,8 @@ msgstr "লিংক কপি করুন"
 msgid "You have reported this listing. An agent is looking at it."
 msgstr "আপনি লিস্টিংটি রিপোর্ট করেছেন। একজন এজেন্ট দেখছেন।"
 
-msgid "Something wrong with this listing?"
-msgstr "লিস্টিংয়ে কোনো সমস্যা?"
+msgid "Report a problem with this listing"
+msgstr "লিস্টিংয়ের সমস্যা জানান"
 
 msgid "Awaiting your decision"
 msgstr "আপনার সিদ্ধান্তের অপেক্ষায়"
@@ -2164,3 +2158,6 @@ msgstr "আপনি না হলে কিছুই বদলায়নি, 
 
 msgid "- The Rentorium team"
 msgstr "- Rentorium টিম"
+
+msgid "Switch between light and dark"
+msgstr "লাইট আর ডার্ক থিম বদলান"

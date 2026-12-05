@@ -1,6 +1,7 @@
 from django.conf import settings
 
 from property.models import PropertyReport
+from property.places import AREA_NAMES
 
 
 def site_context(request):
@@ -39,4 +40,5 @@ def site_context(request):
         'unread_messages': profile.unread_messages() if profile else 0,
         'compare_ids': compare,
         'compare_count': len(compare),
+        'AREA_NAMES': AREA_NAMES,
     }
