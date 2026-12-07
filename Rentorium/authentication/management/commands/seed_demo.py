@@ -156,7 +156,7 @@ REVIEWS = [
     (5, 'Exactly like the photos', 'The pictures were honest, the owner came on time for '
      'the viewing, and the flat was cleaner than we expected. We moved in a week later.'),
     (4, 'Lovely flat, slow lift', 'Really happy with the flat itself. The lift crawls a '
-     'bit around office hours, and that is honestly the only complaint.'),
+     'bit around office hours, and that is my only complaint.'),
     (5, 'No surprises', 'No hidden service charge and no last minute change to the '
      'advance. What the listing said is exactly what we signed.'),
     (4, 'Bright and quiet', 'The road is calmer than I expected for the area, and the '
@@ -169,7 +169,7 @@ SITE_REVIEWS = [
     (5, 'Found our flat in four days. Knowing a real person had checked every listing '
         'meant we stopped wasting Fridays on places that did not exist.'),
     (5, 'I booked a viewing without making five phone calls. The owner confirmed the '
-        'time within an hour, which honestly shocked me.'),
+        'time within an hour. I did not expect that.'),
     (5, 'The map made it easy. I could see which flats were near my office before I '
         'even opened them.'),
     (5, 'I rent out two flats here. The dashboard shows how many people looked and how '

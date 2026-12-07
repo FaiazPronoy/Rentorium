@@ -167,7 +167,6 @@
         {% for r in top_review %}
           <li>
             <blockquote>
-              {{ r.rating|stars }}
               <p>{{ r.comment|truncatewords:30 }}</p>
               <footer><b>{{ r.user.name }}</b> <span>{{ r.date|date:"F Y" }}</span></footer>
             </blockquote>

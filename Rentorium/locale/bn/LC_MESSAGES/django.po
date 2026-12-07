@@ -105,7 +105,7 @@ msgid "%(SITE_NAME)s. A student project. The listings are sample data."
 msgstr "%(SITE_NAME)s. এটি একটি স্টুডেন্ট প্রজেক্ট। লিস্টিংগুলো নমুনা ডেটা।"
 
 msgid "Made in Dhaka by Faiaz Abrar Zaman Pronoy, Sinthia Khandoker and Md. Jahirul Islam Zishan"
-msgstr "ঢাকায় তৈরি করেছেন ফাইয়াজ আবরার জামান প্রণয়, সিনথিয়া খন্দকার ও মো. জাহিরুল ইসলাম জিসান"
+msgstr "ঢাকায় তৈরি করেছেন ফাইয়াজ আবরার জামান প্রনয়, সিনথিয়া খন্দকার ও মো. জাহিরুল ইসলাম জিসান"
 
 msgid "Approval queue"
 msgstr "অনুমোদনের তালিকা"

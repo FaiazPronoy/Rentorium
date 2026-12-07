@@ -255,8 +255,7 @@ img[data-fade].ready{opacity:1}
 .feature-ico .ico-svg{width:23px;height:23px}
 
 .nav{position:sticky;top:0;z-index:60;
-  background:color-mix(in srgb,var(--surface) 80%,transparent);
-  -webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);
+  background:var(--surface);
   border-bottom:1px solid var(--border);transition:box-shadow var(--t)}
 .nav.scrolled{box-shadow:0 8px 24px -18px rgba(0,0,0,.3)}
 .nav-inner{max-width:1240px;margin:0 auto;padding:0 24px;min-height:var(--nav-h);
@@ -532,8 +531,8 @@ legend{padding:0 .5rem;font-size:.85rem;font-weight:700;color:var(--text-2)}
 .stars .off{color:var(--muted)}
 .quicklinks{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.1rem;font-size:.9rem;color:rgba(255,255,255,.86);
   align-items:center}
-.quicklinks a{padding:.3rem .8rem;border-radius:var(--r-pill);background:rgba(255,255,255,.16);color:#fff;
-  border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);transition:background-color var(--t-fast)}
+.quicklinks a{padding:.3rem .8rem;border-radius:var(--r-pill);background:rgba(18,18,18,.55);color:#fff;
+  border:1px solid rgba(255,255,255,.3);transition:background-color var(--t-fast)}
 .quicklinks a:hover{background:rgba(255,255,255,.28);text-decoration:none;color:#fff}
 
 .hero-photo{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;
@@ -550,7 +549,7 @@ legend{padding:0 .5rem;font-size:.85rem;font-weight:700;color:var(--text-2)}
   max-width:14ch;margin-bottom:1rem}
 .hero-photo h1 em{color:#E6C88E;background:none}
 .hero-photo .lede{color:rgba(255,255,255,.9);margin-bottom:1.6rem}
-.hero-photo .seg{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.26);backdrop-filter:blur(8px)}
+.hero-photo .seg{background:rgba(18,18,18,.55);border-color:rgba(255,255,255,.26)}
 .hero-photo .seg span{color:rgba(255,255,255,.9)}
 .hero-photo .seg input:checked + span{background:#fff;color:#1F1916}
 .hero-photo .findbar{max-width:720px}
@@ -819,7 +818,7 @@ td.num,th.num{text-align:right}
 .toasts .alert-warn .ico-svg{color:var(--warn)}
 @media (max-width:600px){.toasts{left:16px;right:16px;max-width:none}}
 .modal{position:fixed;inset:0;z-index:140;display:none;align-items:center;justify-content:center;padding:1.5rem;
-  background:rgba(20,10,12,.55);backdrop-filter:blur(5px)}
+  background:rgba(20,10,12,.62)}
 .modal.open{display:flex;animation:fadeIn .22s var(--ease)}
 .modal-box{width:100%;max-width:520px;max-height:88vh;overflow-y:auto;background:var(--surface);border-radius:var(--r-lg);
   padding:1.8rem;box-shadow:var(--shadow-xl);animation:popIn .32s var(--ease) both}
