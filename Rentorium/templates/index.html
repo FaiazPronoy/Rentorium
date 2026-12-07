@@ -156,26 +156,5 @@
     </div>
   </section>
 
-  {% if top_review %}
-    <section class="wrap home-block">
-      <div class="section-head">
-        <h2 class="mb0">{% translate "What people say" %}</h2>
-        <a class="btn btn-ghost btn-sm" href="{% url 'testimonial' %}">
-          {% translate "Read all reviews" %} {% icon "arrow-right" %}</a>
-      </div>
-      <ul class="said-list">
-        {% for r in top_review %}
-          <li>
-            <blockquote>
-              <p>{{ r.comment|truncatewords:30 }}</p>
-              <footer><b>{{ r.user.name }}</b> <span>{{ r.date|date:"F Y" }}</span></footer>
-            </blockquote>
-          </li>
-        {% endfor %}
-      </ul>
-    </section>
-  {% endif %}
-
-
 </main>
 {% endblock %}

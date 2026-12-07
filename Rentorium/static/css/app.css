@@ -525,8 +525,7 @@ legend{padding:0 .5rem;font-size:.85rem;font-weight:700;color:var(--text-2)}
 .pcard-tags .badge-fail{background:var(--danger);color:#fff}
 .badge-featured{background:var(--accent);color:#3A2600;border-color:transparent}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem}
-.rating-pill{display:inline-flex;align-items:center;gap:.25rem;font-size:.9rem;font-weight:700;color:var(--text)}
-.rating-pill .ico-svg{fill:var(--star);stroke:var(--star);width:14px;height:14px}
+.rating-pill{display:inline-flex;white-space:nowrap;flex:none;align-items:center;gap:.25rem;font-size:.9rem;font-weight:700;color:var(--text)}
 .stars{color:var(--star);letter-spacing:.06em;font-size:.95em}
 .stars .off{color:var(--muted)}
 .quicklinks{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.1rem;font-size:.9rem;color:rgba(255,255,255,.86);
@@ -1063,6 +1062,7 @@ main > section.band:last-child + .compare-bar + .foot,.band-dark + .foot{border-
 .checked-pop summary::-webkit-details-marker{display:none}
 .checked-pop .pop{position:absolute;z-index:30;top:calc(100% + 8px);left:0;width:min(300px,80vw);padding:1rem;
   background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow)}
+.rating-pill .rating-n{font-weight:500;color:var(--muted);font-size:.8rem}
 .rating-pill.is-new{font-weight:600;font-size:.85rem;color:var(--muted)}
 .pcard-price .per{display:block;font-size:.85rem;font-weight:500;color:var(--muted);letter-spacing:0}
 
@@ -1156,12 +1156,6 @@ img[data-fade]{opacity:1;transition:none}
 .home-block .feature-ico,.cat .feature-ico{display:none}
 .risk-note{margin:.2rem 0;padding:.15rem .5rem;border-left:3px solid var(--warn);background:var(--warn-soft);color:var(--text)}
 /* home reviews: three plain quotes, no cards, no carousel */
-.said-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
-@media (max-width:860px){.said-list{grid-template-columns:1fr;gap:1.6rem}}
-.said-list blockquote{margin:0;padding-left:1rem;border-left:2px solid var(--border-strong)}
-.said-list p{font-size:1.02rem;line-height:1.6;color:var(--text);margin:.5rem 0 .8rem}
-.said-list footer{font-size:.9rem;color:var(--muted)}
-.said-list footer b{color:var(--text);font-weight:600;margin-right:.35rem}
 
 /* Language ------------------------------------------------------------- */
 .switches{display:flex;align-items:center;gap:2px;flex:none;margin-left:auto}
@@ -1217,7 +1211,7 @@ html[lang="bn"] body{line-height:1.7}
 .eyebrow{color:var(--brand)}
 .cat .ico{background:var(--brand-soft);color:var(--brand)}
 .cat:hover{border-color:var(--brand)}
-.stars,.rating-pill .ico-svg{color:var(--star);fill:var(--star);stroke:var(--star)}
+.stars{color:var(--star);fill:var(--star);stroke:var(--star)}
 .section-head h2::after{content:"";display:block;width:44px;height:3px;margin-top:.55rem;background:var(--sunset-bright)}
 .tabs a.on,.tabs button[aria-selected="true"]{border-bottom-color:var(--sunset-bright)}
 

@@ -55,7 +55,7 @@
   <div class="pcard-body">
     <div class="between" style="gap:.6rem;flex-wrap:nowrap">
       <a class="pcard-title" href="{{ p.get_absolute_url }}">{{ p.Property_Name }}</a>
-      {% if p.rating %}<span class="rating-pill" title="{% blocktranslate with rating_count=p.rating_count s=p.rating_count|pluralize %}{{ rating_count }} review{{ s }}{% endblocktranslate %}">{% icon "star" %} {{ p.rating }}</span>
+      {% if p.rating %}<span class="rating-pill" title="{% blocktranslate with rating_count=p.rating_count s=p.rating_count|pluralize %}{{ rating_count }} review{{ s }}{% endblocktranslate %}">{{ p.rating }}<span class="rating-n">/5</span></span>
       {% else %}<span class="rating-pill is-new">{% translate "New" %}</span>{% endif %}
     </div>
     <div class="pcard-loc">{% icon "pin" %} {{ p.Area }}, {{ p.City }}{% if p.landmark %}, {{ p.landmark }}{% endif %}</div>
