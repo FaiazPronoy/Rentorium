@@ -2159,5 +2159,5 @@ msgstr "আপনি না হলে কিছুই বদলায়নি, 
 msgid "- The Rentorium team"
 msgstr "- Rentorium টিম"
 
-msgid "Switch between light and dark"
-msgstr "লাইট আর ডার্ক থিম বদলান"
+msgid "Change colours"
+msgstr "রং বদলান"
