@@ -138,7 +138,7 @@ class ProfileTests(TestCase):
     def test_editing_the_email_also_moves_the_username(self):
         self.client.post(reverse('edit_profile'), {
             'name': 'Me Myself', 'email': 'new@test.com', 'contact_no': '01711111111',
-            'role': UserProfile.Role.RENTER, 'address': '', 'bio': '',
+            'role': UserProfile.Role.RENTER, 'address': '', 'bio': '', 'current_password': PASSWORD,
         })
         self.user.refresh_from_db()
         self.assertEqual(self.user.username, 'new@test.com')
@@ -149,7 +149,7 @@ class ProfileTests(TestCase):
                                  password=PASSWORD)
         self.client.post(reverse('edit_profile'), {
             'name': 'Me Myself', 'email': 'taken@test.com',
-            'role': UserProfile.Role.RENTER, 'address': '', 'bio': '',
+            'role': UserProfile.Role.RENTER, 'address': '', 'bio': '', 'current_password': PASSWORD,
         })
         self.user.refresh_from_db()
         self.assertEqual(self.user.email, 'me@test.com')

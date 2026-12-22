@@ -4,11 +4,20 @@ import secrets
 from django.contrib.auth.hashers import check_password, make_password
 from django.contrib.auth.models import User
 from django.core.mail import send_mail
-from django.db import models
+from django.db import models, transaction
 from django.db.models.signals import post_save, pre_delete
 from django.dispatch import receiver
 from django.urls import reverse
 from django.utils import timezone
+
+from pages.uploads import drop_if_replaced, stored_name
+
+# The sample people. Their passwords are printed on the sign in page, so whatever
+# one of them can do, anybody can do.
+DEMO_DOMAIN = '@rentorium.test'
+
+MAX_LOGIN_FAILURES = 6
+LOCK_MINUTES = 15
 
 
 class UserProfile(models.Model):
@@ -82,9 +91,25 @@ class UserProfile(models.Model):
         update_fields = kwargs.get('update_fields')
         if update_fields is not None and 'role' in update_fields:
             kwargs['update_fields'] = {*update_fields, 'is_agent'}
+        picture = stored_name(self, 'profile_picture', update_fields)
         super().save(*args, **kwargs)
+        drop_if_replaced(self, 'profile_picture', picture)
 
     # helpers
+    @property
+    def is_demo(self):
+        return self.user.username.lower().endswith(DEMO_DOMAIN)
+
+    def can_moderate(self, owner):
+        """An agent acts for everyone, the public demo agent only for the sample people."""
+        return self.is_agent and (not self.is_demo or (owner is not None and owner.is_demo))
+
+    def phone_for(self, viewer):
+        """This person's number, unless a demo account is asking about a real person."""
+        if viewer is None or (viewer.is_demo and not self.is_demo):
+            return ''
+        return self.contact_no
+
     @property
     def initials(self):
         parts = [p for p in (self.name or self.email).split() if p]
@@ -243,6 +268,37 @@ class LoginAttempt(models.Model):
             username=username, successful=False, attempted_at__gte=since
         ).count()
 
+    @classmethod
+    def claim(cls, username, ip='', limit=MAX_LOGIN_FAILURES, minutes=LOCK_MINUTES):
+        """
+        Puts a failed try on record before anything is checked, or returns None
+        when there are none left. The caller deletes the row if the try was good.
+
+        Counting after the check let tries sent at the same moment all pass the
+        limit. The transaction takes SQLite's write lock first, so they queue.
+        """
+        username = username[:150]
+        with transaction.atomic():
+            if limit is not None and cls.recent_failures(username, minutes) >= limit:
+                return None
+            return cls.objects.create(username=username, ip=ip, successful=False)
+
+
+def confirm_password(user, password):
+    """
+    Is this the signed in person's password? None when they are out of tries.
+
+    The key is in capitals because the sign in page lowercases what is typed, so
+    nobody can use up another person's tries from there.
+    """
+    attempt = LoginAttempt.claim(f'CONFIRM:{user.pk}')
+    if attempt is None:
+        return None
+    if user.check_password(password or ''):
+        attempt.delete()
+        return True
+    return False
+
 
 class EmailCode(models.Model):
     class Purpose(models.TextChoices):
@@ -286,7 +342,7 @@ class EmailCode(models.Model):
 
     @classmethod
     def can_resend(cls, user, purpose):
-        last = cls.latest(user, purpose)
+        last = cls.objects.filter(user=user, purpose=purpose).first()
         return last is None or timezone.now() - last.created_at >= cls.RESEND_AFTER
 
     @classmethod
@@ -294,13 +350,11 @@ class EmailCode(models.Model):
         entry = cls.latest(user, purpose)
         if entry is None or timezone.now() - entry.created_at > cls.LIFETIME:
             return 'expired'
-        if check_password(code.strip(), entry.code_hash):
-            entry.used_at = timezone.now()
-            entry.save(update_fields=['used_at'])
-            return 'ok'
-        entry.tries += 1
-        if entry.tries >= cls.MAX_TRIES:
-            entry.delete()
+        # the try is counted first, in one statement, so parallel tries add up
+        this = cls.objects.filter(pk=entry.pk, used_at__isnull=True)
+        if not this.filter(tries__lt=cls.MAX_TRIES).update(tries=models.F('tries') + 1):
             return 'expired'
-        entry.save(update_fields=['tries'])
-        return 'wrong'
+        if check_password(code.strip(), entry.code_hash):
+            return 'ok' if this.update(used_at=timezone.now()) else 'expired'
+        spent, _ = this.filter(tries__gte=cls.MAX_TRIES).delete()
+        return 'expired' if spent else 'wrong'

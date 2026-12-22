@@ -4,6 +4,8 @@ from django import forms
 from django.core.exceptions import ValidationError
 from django.utils import timezone
 
+from pages.uploads import check_photo
+
 from .models import (
     AllProperty, Amenity, Booking, CommercialProperty, LandProperty, Message,
     PropertyReview, ResidentialProperty, SavedSearch,
@@ -101,10 +103,7 @@ class BasePropertyForm(forms.ModelForm):
         return code
 
     def clean_Property_Pictures(self):
-        image = self.cleaned_data.get('Property_Pictures')
-        if image and getattr(image, 'size', 0) > 5 * 1024 * 1024:
-            raise ValidationError('Keep each picture under 5 MB.')
-        return image
+        return check_photo(self.cleaned_data.get('Property_Pictures'))
 
     def clean_Property_Documents(self):
         doc = self.cleaned_data.get('Property_Documents')
@@ -209,12 +208,7 @@ class PropertyImageForm(forms.Form):
         files = self.files.getlist('images') if hasattr(self.files, 'getlist') else []
         if len(files) > 8:
             raise ValidationError('Up to 8 photos at a time.')
-        for f in files:
-            if f.size > 5 * 1024 * 1024:
-                raise ValidationError(f'"{f.name}" is over 5 MB.')
-            if not (f.content_type or '').startswith('image/'):
-                raise ValidationError(f'"{f.name}" is not an image.')
-        return files
+        return [check_photo(f) for f in files]
 
 
 ORDERINGS = [

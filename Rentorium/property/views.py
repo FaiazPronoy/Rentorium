@@ -13,6 +13,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.clickjacking import xframe_options_sameorigin
 
+from agents.models import AgentAction
 from authentication.decorators import (
     login_required_message, post_required, profile_of,
 )
@@ -413,7 +414,7 @@ def add_property_data(request, property_type):
                 _save_gallery(listing, image_form.cleaned_data.get('images') or [])
 
             _notify_agents(
-                'A listing is waiting for approval',
+                listing, 'A listing is waiting for approval',
                 f'{listing.Property_Name} in {listing.Area}',
                 reverse('agent_dashboard'),
             )
@@ -436,6 +437,17 @@ def add_property_data(request, property_type):
     })
 
 
+def _log_agent(me, listing, action, reason=''):
+    """An agent changing someone else's listing leaves a line in the decision log."""
+    if me.is_agent and listing.user_id != me.pk:
+        AgentAction.objects.create(agent=me, property=listing, action=action, reason=reason[:200])
+
+
+def _needs_another_look(me, listing):
+    """Changes go back to the queue, unless an agent made them to someone else's listing."""
+    return not me.is_agent or listing.user_id == me.pk
+
+
 def _save_gallery(listing, files):
     existing = listing.images.count()
     room = max(0, settings.MAX_IMAGES_PER_PROPERTY - existing)
@@ -443,8 +455,10 @@ def _save_gallery(listing, files):
         PropertyImage.objects.create(property=listing, image=f, position=existing + i)
 
 
-def _notify_agents(title, body, link):
-    for agent in UserProfile.objects.filter(is_agent=True):
+def _notify_agents(listing, title, body, link):
+    for agent in UserProfile.objects.filter(is_agent=True).select_related('user'):
+        if agent.pk == listing.user_id or not agent.can_moderate(listing.user):
+            continue
         Notification.push(agent, title, body, link, Notification.Kind.APPROVAL)
 
 
@@ -469,24 +483,25 @@ def update_property(request, property_id):
         if form.is_valid() and image_form.is_valid():
             with transaction.atomic():
                 updated = form.save(commit=False)
-                # an edit sends it back to the queue, unless an agent made it
-                if not me.is_agent:
+                review = _needs_another_look(me, listing)
+                if review:
                     updated.status = AllProperty.Status.PENDING
                     updated.needs_approval = True
                     updated.Approval_by_Agent = None
                 updated.save()
                 form.save_m2m()
                 _save_gallery(updated, image_form.cleaned_data.get('images') or [])
+                _log_agent(me, listing, AgentAction.Action.EDITED, 'Details')
 
-            if not me.is_agent:
+            if review:
                 _notify_agents(
-                    'An edited listing is waiting again',
+                    updated, 'An edited listing is waiting again',
                     f'{updated.Property_Name} in {updated.Area}',
                     reverse('agent_dashboard'),
                 )
             messages.success(
                 request,
-                'Listing updated.' + ('' if me.is_agent else ' It goes back for approval.')
+                'Listing updated.' + (' It goes back for approval.' if review else '')
             )
             return redirect('property_detail', pk=listing.pk)
         messages.error(request, 'Please fix the highlighted fields.')
@@ -512,6 +527,12 @@ def delete_property(request, property_id):
         raise Http404('Not yours.')
 
     name = listing.Property_Name
+    if me.is_agent and listing.user_id != me.pk:
+        # not tied to the listing, or the line would be deleted with it
+        AgentAction.objects.create(agent=me, subject=listing.user, action=AgentAction.Action.DELETED,
+                                   reason=name[:200])
+        Notification.push(listing.user, 'Your listing was removed', f'An agent removed "{name}".',
+                          reverse('posted_properties'), Notification.Kind.ALERT)
     listing.delete()
     messages.success(request, f'"{name}" has been deleted.')
     return redirect('posted_properties')
@@ -581,6 +602,8 @@ def change_status(request, property_id):
         listing.is_archived = False
         listing.save()
         messages.success(request, 'Sent back to the approval queue.')
+    if action in ('archive', 'unarchive', 'rented', 'relist'):
+        _log_agent(me, listing, AgentAction.Action.EDITED, action.capitalize())
     return redirect('posted_properties')
 
 
@@ -605,6 +628,14 @@ def manage_images(request, property_id):
             else:
                 _save_gallery(listing, files)
                 messages.success(request, f'{min(len(files), room)} photo(s) added.')
+                _log_agent(me, listing, AgentAction.Action.EDITED, 'Photos')
+                if files and listing.status == AllProperty.Status.APPROVED and _needs_another_look(me, listing):
+                    listing.status = AllProperty.Status.PENDING
+                    listing.Approval_by_Agent = None
+                    listing.save()
+                    _notify_agents(listing, 'An edited listing is waiting again',
+                                   f'{listing.Property_Name} in {listing.Area}', reverse('agent_dashboard'))
+                    messages.info(request, 'New photos are checked first, so the listing is back in the approval queue.')
             return redirect('manage_images', property_id=listing.pk)
         messages.error(request, 'Those files could not be used.')
     else:
@@ -626,6 +657,7 @@ def delete_image(request, image_id):
     if not image.property.can_be_edited_by(profile_of(request)):
         raise Http404('Not yours.')
     listing_id = image.property_id
+    _log_agent(profile_of(request), image.property, AgentAction.Action.EDITED, 'Photo removed')
     image.delete()
     messages.success(request, 'Photo removed.')
     return redirect('manage_images', property_id=listing_id)
@@ -642,6 +674,7 @@ def make_cover(request, image_id):
         PropertyImage.objects.filter(property=listing).update(position=F('position') + 1)
         image.position = 0
         image.save(update_fields=['position'])
+    _log_agent(profile_of(request), listing, AgentAction.Action.EDITED, 'Cover photo')
     messages.success(request, 'Cover photo changed.')
     return redirect('manage_images', property_id=listing.pk)
 
@@ -672,6 +705,8 @@ def property_document_file(request, property_id):
     response = FileResponse(handle, content_type=kind)
     response['Content-Disposition'] = f'inline; filename="{name}"'
     response['X-Content-Type-Options'] = 'nosniff'
+    # the site wide policy forbids framing, which also blocked our own preview
+    response['Content-Security-Policy'] = "default-src 'self'; object-src 'self'; frame-ancestors 'self'"
     return response
 
 
@@ -708,6 +743,8 @@ def favourites(request):
                                 'property__commercialproperty',
                                 'property__landproperty')
                 .prefetch_related('property__images'))
+    # saved while it was public is not a pass to read it after it was taken down
+    rows = [row for row in rows if row.property.can_be_seen_by(me)]
     for row in rows:
         row.property.is_saved = True      # by definition, it is on this page
     return render(request, 'favourites.html', {
@@ -724,6 +761,8 @@ def toggle_favourite(request, property_id):
     me = profile_of(request)
 
     existing = Favourite.objects.filter(profile=me, property=listing).first()
+    if not existing and not listing.can_be_seen_by(me):
+        raise Http404('Not available.')
     if existing:
         existing.delete()
         saved = False
@@ -862,10 +901,14 @@ def write_review(request, property_id):
 @login_required_message
 @post_required
 def delete_review(request, review_id):
-    review = get_object_or_404(PropertyReview.objects.select_related('property'), pk=review_id)
+    review = get_object_or_404(PropertyReview.objects.select_related('property', 'author'), pk=review_id)
     me = profile_of(request)
-    if review.author != me and not me.is_agent:
-        raise Http404('Not yours.')
+    if review.author != me:
+        # an agent may remove a review, but not one about their own place
+        if not me.can_moderate(review.author) or review.property.user_id == me.pk:
+            raise Http404('Not yours.')
+        AgentAction.objects.create(agent=me, property=review.property, subject=review.author,
+                                   action=AgentAction.Action.REVIEW_REMOVED, reason=review.comment[:200])
     listing_id = review.property_id
     review.delete()
     messages.success(request, 'Review removed.')
@@ -1055,6 +1098,8 @@ def start_conversation(request, property_id):
     listing = get_object_or_404(AllProperty.objects.select_related('user'), pk=property_id)
     me = profile_of(request)
 
+    if not listing.can_be_seen_by(me):
+        raise Http404('Not available.')
     if listing.user == me:
         messages.error(request, 'That is your own listing.')
         return redirect('property_detail', pk=listing.pk)
@@ -1280,6 +1325,8 @@ def report_property(request, property_id):
     listing = get_object_or_404(AllProperty, pk=property_id)
     me = profile_of(request)
 
+    if not listing.can_be_seen_by(me):
+        raise Http404('Not available.')
     if listing.user == me:
         messages.error(request, 'You cannot report your own listing.')
         return safe_back(request, listing.get_absolute_url())

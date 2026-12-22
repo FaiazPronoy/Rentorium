@@ -4,11 +4,12 @@ from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.urls import include, path
 
-from authentication.views import password_reset_confirm, signin
+from authentication.views import PasswordReset, admin_door, password_reset_confirm, signin
 
 urlpatterns = [
     path('', include('pages.urls')),
     path('i18n/', include('django.conf.urls.i18n')),
+    path('admin/login/', admin_door),      # before the admin's own
     path('admin/', admin.site.urls),
     path('account/', include('authentication.urls')),
     path('property/', include('property.urls')),
@@ -16,13 +17,7 @@ urlpatterns = [
 
     path('login/', signin, name='login'),
 
-    path('password-reset/',
-         auth_views.PasswordResetView.as_view(
-             template_name='password_reset.html',
-             email_template_name='email/password_reset_email.txt',
-             subject_template_name='email/password_reset_subject.txt',
-         ),
-         name='password_reset'),
+    path('password-reset/', PasswordReset.as_view(), name='password_reset'),
     path('password-reset/done/',
          auth_views.PasswordResetDoneView.as_view(template_name='password_reset_done.html'),
          name='password_reset_done'),

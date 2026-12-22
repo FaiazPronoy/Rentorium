@@ -18,6 +18,9 @@ class AgentAction(models.Model):
         REPORT_DISMISSED = 'rpt_ok', 'Report dismissed'
         SUSPENDED = 'suspended', 'Account suspended'
         LIFTED = 'lifted', 'Suspension lifted'
+        EDITED = 'edited', 'Listing edited'
+        DELETED = 'deleted', 'Listing deleted'
+        REVIEW_REMOVED = 'rev_removed', 'Review removed'
 
     agent = models.ForeignKey(
         UserProfile, on_delete=models.SET_NULL, null=True, related_name='agent_actions'
@@ -60,6 +63,9 @@ class AgentAction(models.Model):
             self.Action.REJECTED: 'badge-fail',
             self.Action.SUSPENDED: 'badge-fail',
             self.Action.REPORT_UPHELD: 'badge-fail',
+            self.Action.DELETED: 'badge-fail',
+            self.Action.REVIEW_REMOVED: 'badge-fail',
+            self.Action.EDITED: 'badge-pending',
             self.Action.REVERTED: 'badge-pending',
             self.Action.UNFEATURED: 'badge-pending',
         }.get(self.action, '')

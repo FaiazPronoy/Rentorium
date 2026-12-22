@@ -4,6 +4,7 @@ from django.core.mail import send_mail
 from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 from django.db.models import Avg, Count
 from django.shortcuts import redirect, render
+from django.utils import timezone
 
 from authentication.decorators import login_required_message, post_required, profile_of
 from django.db.models import Min
@@ -11,7 +12,11 @@ from django.db.models import Min
 from property.models import AllProperty
 
 from .forms import ContactForm, ReviewForm
-from .models import Faq, Reviews
+from .models import Contact, Faq, Reviews
+
+# an hour, from one address, and in emails to the support inbox
+CONTACT_PER_ADDRESS = 3
+CONTACT_MAILS = 20
 
 
 def home(request):
@@ -179,9 +184,14 @@ def contact(request):
 
     if request.method == 'POST':
         form = ContactForm(request.POST)
+        hour = Contact.objects.filter(created_at__gte=timezone.now() - timezone.timedelta(hours=1))
+        if form.is_valid() and hour.filter(
+                email__iexact=form.cleaned_data['email']).count() >= CONTACT_PER_ADDRESS:
+            messages.error(request, 'We have your earlier messages. Please wait an hour before sending another.')
+            return redirect('contact')
         if form.is_valid():
             enquiry = form.save()
-            _send_contact_mail(enquiry)
+            _send_contact_mail(enquiry, me, hour.count() <= CONTACT_MAILS)
             messages.success(
                 request, 'Thanks, your message is with us. We will reply by email.'
             )
@@ -193,20 +203,25 @@ def contact(request):
     return render(request, 'contact.html', {'form': form, 'active': 'contact'})
 
 
-def _send_contact_mail(enquiry):
+def _send_contact_mail(enquiry, me, tell_support):
     support = settings.SUPPORT_EMAIL or settings.DEFAULT_FROM_EMAIL
     body = (
         f'From: {enquiry.name} <{enquiry.email}>\n'
         f'Subject: {enquiry.subject}\n\n{enquiry.message}'
     )
     try:
-        send_mail(f'[Rentorium] {enquiry.subject}', body,
-                  settings.DEFAULT_FROM_EMAIL, [support], fail_silently=True)
-        send_mail(
-            'We have your message',
-            f'Hello {enquiry.name},\n\nThanks for writing in. '
-            'Someone will reply to this address soon.\n\n- The Rentorium team',
-            settings.DEFAULT_FROM_EMAIL, [enquiry.email], fail_silently=True,
-        )
+        # every message is saved, but a flood must not use up the day's emails
+        if tell_support:
+            send_mail(f'[Rentorium] {enquiry.subject}', body,
+                      settings.DEFAULT_FROM_EMAIL, [support], fail_silently=True)
+        # A copy only to the address of the person signed in. Sent to whatever was
+        # typed, the form would write to strangers for anyone who asked.
+        if me and enquiry.email.lower() == me.user.email.lower():
+            send_mail(
+                'We have your message',
+                f'Hello {me.name},\n\nThanks for writing in. '
+                'Someone will reply to this address soon.\n\n- The Rentorium team',
+                settings.DEFAULT_FROM_EMAIL, [me.user.email], fail_silently=True,
+            )
     except Exception:
         pass

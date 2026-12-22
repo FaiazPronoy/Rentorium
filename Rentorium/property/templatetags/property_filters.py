@@ -31,6 +31,11 @@ def money(value):
 
 
 @register.filter
+def phone_for(person, viewer):
+    return person.phone_for(viewer) if person else ''
+
+
+@register.filter
 def wa_number(phone):
     """01711482093 -> 8801711482093, the form wa.me links want."""
     digits = ''.join(ch for ch in str(phone or '') if ch.isdigit())

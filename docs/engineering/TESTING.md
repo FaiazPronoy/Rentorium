@@ -15,11 +15,14 @@ Run the tests serially. With `--parallel`, a failure cannot be passed back betwe
 | `manage.py test` | 199 passed | 232 passed |
 | `tools/browser_checks.py` | Not recorded | 18 passed |
 
+Measured 23 December 2026, after the security review: 324 tests passed, `tools/browser_checks.py` 17 passed and 1 failed. The failure is the contrast of the review stars on the light testimonial page, 4.28 against 4.5.
+
 | Level | Where | Covers |
 |---|---|---|
 | Model and view | `*/tests.py` | Search, roles, visits, messages, two-step sign in |
 | Rules | `property/test_integrity.py` | Lifecycle, papers, suspension, roles, visits, reviews, view counter |
 | Features | `property/test_risk.py` | Risk signals, data export |
+| Security review | `*/test_*_safety.py` | Uploads, demo accounts, password tries, agent limits, exports |
 | Headers | `pages/test_security.py` | CSP and policies |
 | Browser | `tools/browser_checks.py` | Every role and theme, contrast, phone width, hidden content, main flows |
 

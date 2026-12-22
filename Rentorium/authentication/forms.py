@@ -6,9 +6,20 @@ from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 
-from .models import UserProfile
+from pages.uploads import check_photo
+
+from .models import DEMO_DOMAIN, UserProfile, confirm_password
 
 SPECIAL = set('$@#%*^!&?.-_')
+
+
+TOO_MANY = 'Too many wrong passwords. Try again in 15 minutes.'
+
+
+def not_a_demo_address(email):
+    if email.endswith(DEMO_DOMAIN):
+        raise ValidationError('That address is kept for the demo accounts.')
+    return email
 
 
 def check_password_strength(password):
@@ -63,7 +74,7 @@ class SignUpForm(forms.ModelForm):
         email = self.cleaned_data['email'].strip().lower()
         if User.objects.filter(email__iexact=email).exists():
             raise ValidationError('That email is already registered.')
-        return email
+        return not_a_demo_address(email)
 
     def clean_name(self):
         name = ' '.join(self.cleaned_data['name'].split())
@@ -88,7 +99,9 @@ class SignUpForm(forms.ModelForm):
         return nid
 
     def clean_password(self):
-        return check_password_strength(self.cleaned_data['password'])
+        password = check_password_strength(self.cleaned_data['password'])
+        validate_password(password)
+        return password
 
     def clean(self):
         cleaned = super().clean()
@@ -114,10 +127,22 @@ class SignInForm(AuthenticationForm):
         self.fields['password'].widget.attrs.update({'autocomplete': 'current-password'})
 
     def clean_username(self):
-        return self.cleaned_data['username'].strip().lower()
+        name = self.cleaned_data['username'].strip().lower()
+        # everyone signs in with an email in small letters, except a login made
+        # with createsuperuser, which keeps its capitals
+        if not User.objects.filter(username=name).exists():
+            return User.objects.filter(username__iexact=name).values_list(
+                'username', flat=True).first() or name
+        return name
 
 
 class EditProfileForm(forms.ModelForm):
+    current_password = forms.CharField(
+        required=False, label='Current password',
+        help_text='Only needed if you change your email.',
+        widget=forms.PasswordInput(attrs={'autocomplete': 'current-password'}),
+    )
+
     class Meta:
         model = UserProfile
         fields = [
@@ -149,7 +174,9 @@ class EditProfileForm(forms.ModelForm):
             qs = qs.exclude(pk=self.instance.user_id)
         if qs.exists():
             raise ValidationError('That email belongs to another account.')
-        return email
+        if email == self.instance.user.email.lower():
+            return email
+        return not_a_demo_address(email)
 
     def clean_nid(self):
         nid = (self.cleaned_data.get('nid') or '').strip()
@@ -167,10 +194,20 @@ class EditProfileForm(forms.ModelForm):
         return contact
 
     def clean_profile_picture(self):
-        picture = self.cleaned_data.get('profile_picture')
-        if picture and getattr(picture, 'size', 0) > 5 * 1024 * 1024:
-            raise ValidationError('Keep the picture under 5 MB.')
-        return picture
+        return check_photo(self.cleaned_data.get('profile_picture'))
+
+    def clean(self):
+        cleaned = super().clean()
+        # whoever holds the email can reset the password, so moving it is as
+        # serious as changing the password itself
+        user = self.instance.user
+        email = cleaned.get('email')
+        if email and email != user.email.lower():
+            good = confirm_password(user, cleaned.get('current_password'))
+            if not good:
+                self.add_error('current_password', TOO_MANY if good is None
+                               else 'Type your current password to change your email.')
+        return cleaned
 
 
 class EmailCodeForm(forms.Form):
@@ -194,7 +231,10 @@ class ChangePasswordForm(forms.Form):
 
     def clean_current_password(self):
         current = self.cleaned_data['current_password']
-        if not self.user.check_password(current):
+        good = confirm_password(self.user, current)
+        if good is None:
+            raise ValidationError(TOO_MANY)
+        if not good:
             raise ValidationError('That is not your current password.')
         return current
 

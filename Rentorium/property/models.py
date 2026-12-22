@@ -16,6 +16,7 @@ from django.utils import timezone
 from django.utils.text import slugify
 
 from authentication.models import UserProfile
+from pages.uploads import drop_if_replaced, stored_name
 
 from .places import DISTRICT_CHOICES
 from .storage import private_storage
@@ -215,7 +216,9 @@ class AllProperty(models.Model):
                 self.approved_at = timezone.now()
         elif self.status == self.Status.PENDING:
             self.needs_approval = True
+        paper = stored_name(self, 'Property_Documents', kwargs.get('update_fields'))
         super().save(*args, **kwargs)
+        drop_if_replaced(self, 'Property_Documents', paper)
 
     def get_absolute_url(self):
         # the readable form when there is a slug, the bare id otherwise
@@ -348,14 +351,17 @@ The subtype row for this listing, or None."""
             return True
         if profile is None:
             return False
-        return profile == self.user or profile.is_agent
+        return profile == self.user or profile.can_moderate(self.user)
 
     def can_be_edited_by(self, profile):
-        return profile is not None and (profile == self.user or profile.is_agent)
+        if profile is None:
+            return False
+        # the shared demo agent decides on sample listings but never rewrites them
+        return profile == self.user or (profile.is_agent and not profile.is_demo)
 
     def can_documents_be_seen_by(self, profile):
         """Private papers: the owner and a verified agent, nobody else."""
-        return profile is not None and (profile == self.user or profile.is_agent)
+        return profile is not None and (profile == self.user or profile.can_moderate(self.user))
 
     def register_view(self, profile=None, session_key=''):
         """One view per person per day, so the counter means something."""

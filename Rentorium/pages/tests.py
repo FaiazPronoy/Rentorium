@@ -1,4 +1,5 @@
 from django.contrib.auth.models import User
+from django.core import mail
 from django.test import TestCase
 from django.urls import reverse
 
@@ -55,6 +56,29 @@ class ContactFormTests(TestCase):
     def test_the_honeypot_catches_a_bot(self):
         self.client.post(reverse('contact'), self.payload(website='http://spam.example'))
         self.assertEqual(Contact.objects.count(), 0)
+
+    # R11 in docs/engineering/AUDIT.md
+    def test_a_stranger_cannot_make_the_site_write_to_someone(self):
+        self.client.post(reverse('contact'), self.payload(name='Buy pills at x.example'))
+        self.assertNotIn(['imran@example.com'], [m.to for m in mail.outbox])
+        self.assertEqual(Contact.objects.count(), 1)
+
+    def test_a_signed_in_person_gets_a_copy_at_their_own_address(self):
+        user = User.objects.create_user(username='me@test.com', email='me@test.com', password=PASSWORD)
+        self.client.force_login(user)
+        self.client.post(reverse('contact'), self.payload(email='me@test.com'))
+        self.assertIn(['me@test.com'], [m.to for m in mail.outbox])
+
+    def test_one_address_can_write_three_times_an_hour(self):
+        for _ in range(5):
+            self.client.post(reverse('contact'), self.payload())
+        self.assertEqual(Contact.objects.count(), 3)
+
+    def test_a_flood_from_many_addresses_does_not_flood_the_support_inbox(self):
+        for i in range(25):
+            self.client.post(reverse('contact'), self.payload(email=f'a{i}@example.com'))
+        self.assertEqual(Contact.objects.count(), 25)
+        self.assertEqual(len(mail.outbox), 20)
 
 
 class SiteReviewTests(TestCase):

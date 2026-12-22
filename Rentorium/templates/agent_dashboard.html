@@ -9,6 +9,7 @@
       <h1 class="mb0">{% translate "Approval queue" %}</h1>
       <p class="muted mb0">{% blocktranslate with pending=counts.pending %}{{ pending }} waiting &middot; you have handled {{ my_actions_today }} today.{% endblocktranslate %}{% if pending_total > 40 %}
         {% translate "Showing the 40 oldest." %}{% endif %}</p>
+      {% if is_demo %}<p class="small muted mb0">{% translate "This demo agent works on the sample listings only. Real people's listings, papers and details stay hidden." %}</p>{% endif %}
     </div>
     <div class="btn-group">
       <a class="btn btn-ghost btn-sm" href="{% url 'agent_reports' %}">
@@ -18,7 +19,7 @@
       <a class="btn btn-ghost btn-sm" href="{% url 'agent_users' %}">{% translate "Users" %}</a>
       <a class="btn btn-ghost btn-sm" href="{% url 'agent_enquiries' %}">{% translate "Enquiries" %}</a>
       <a class="btn btn-ghost btn-sm" href="{% url 'agent_log' %}">{% translate "Decision log" %}</a>
-      {% include 'partials/_export_menu.html' %}
+      {% if not is_demo %}{% include 'partials/_export_menu.html' %}{% endif %}
       <a class="btn btn-primary btn-sm" href="{% url 'agent_stats' %}">{% translate "Platform stats" %}</a>
     </div>
   </div>

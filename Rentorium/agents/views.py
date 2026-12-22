@@ -12,8 +12,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 
-from authentication.decorators import agent_required, post_required, profile_of
-from authentication.models import Notification, UserProfile
+from authentication.decorators import agent_required, not_on_demo, post_required, profile_of
+from authentication.models import DEMO_DOMAIN, Notification, UserProfile
 from pages.models import Contact
 from property.views import safe_back
 from property.models import (
@@ -44,6 +44,35 @@ def _send_reply(enquiry):
         return False
 
 
+def in_reach(me, rows, owner):
+    """
+    The rows this agent may work on.
+
+    A real agent reaches everything. The demo agent's password is printed on the
+    sign in page, so that account only reaches what belongs to the sample people.
+    `owner` is the lookup from a row to the person it belongs to.
+    """
+    if not me.is_demo:
+        return rows
+    lookup = f'{owner}__user__username' if owner else 'user__username'
+    return rows.filter(**{f'{lookup}__iendswith': DEMO_DOMAIN})
+
+
+def the_listing(request, pk):
+    return get_object_or_404(in_reach(profile_of(request), AllProperty.objects.all(), 'user'), pk=pk)
+
+
+def log_rows(me):
+    rows = AgentAction.objects.select_related('agent', 'property', 'subject')
+    if me.is_demo:
+        # out if either side of the line is a real person
+        rows = rows.exclude(property__isnull=True, subject__isnull=True)
+        for side in ('property__user', 'subject'):
+            rows = rows.filter(Q(**{f'{side}__isnull': True})
+                               | Q(**{f'{side}__user__username__iendswith': DEMO_DOMAIN}))
+    return rows
+
+
 def as_pk(raw):
     """An id from a query string, or None if it is not a usable one."""
     try:
@@ -58,7 +87,9 @@ def as_pk(raw):
 @agent_required
 def agent_dashboard(request):
     """The approval queue, plus everything an agent needs to decide quickly."""
-    pending = (AllProperty.objects
+    me = profile_of(request)
+    reach = in_reach(me, AllProperty.objects.all(), 'user')
+    pending = (reach
                .filter(status=AllProperty.Status.PENDING)
                .select_related('user')
                .prefetch_related('images')
@@ -79,15 +110,14 @@ def agent_dashboard(request):
         p.risk = risk[p.pk]
 
     counts = {
-        'pending': AllProperty.objects.filter(status=AllProperty.Status.PENDING).count(),
-        'approved': AllProperty.objects.filter(status=AllProperty.Status.APPROVED).count(),
-        'rejected': AllProperty.objects.filter(status=AllProperty.Status.REJECTED).count(),
-        'total': AllProperty.objects.count(),
-        'reports': PropertyReport.objects.filter(
-            status=PropertyReport.Status.OPEN).count(),
-        'suspended': UserProfile.objects.filter(is_suspended=True).count(),
+        'pending': reach.filter(status=AllProperty.Status.PENDING).count(),
+        'approved': reach.filter(status=AllProperty.Status.APPROVED).count(),
+        'rejected': reach.filter(status=AllProperty.Status.REJECTED).count(),
+        'total': reach.count(),
+        'reports': in_reach(me, PropertyReport.objects.filter(
+            status=PropertyReport.Status.OPEN), 'property__user').count(),
+        'suspended': in_reach(me, UserProfile.objects.filter(is_suspended=True), '').count(),
     }
-    me = profile_of(request)
 
     return render(request, 'agent_dashboard.html', {
         'pending_properties': pending,
@@ -96,7 +126,7 @@ def agent_dashboard(request):
         'search': search,
         'my_actions_today': AgentAction.objects.filter(
             agent=me, created_at__date=timezone.localdate()).count(),
-        'recent_actions': AgentAction.objects.select_related('agent', 'property')[:8],
+        'recent_actions': log_rows(me)[:8],
         'active': 'agent',
     })
 
@@ -151,7 +181,7 @@ def _decide(request, listing, action, status, reason=''):
 @agent_required
 @post_required
 def approve_property(request, property_id):
-    listing = get_object_or_404(AllProperty, pk=property_id)
+    listing = the_listing(request, property_id)
     refusal = _refusal(profile_of(request), listing, AllProperty.Status.APPROVED)
     if refusal:
         messages.error(request, refusal)
@@ -164,7 +194,7 @@ def approve_property(request, property_id):
 @agent_required
 @post_required
 def reject_property(request, property_id):
-    listing = get_object_or_404(AllProperty, pk=property_id)
+    listing = the_listing(request, property_id)
     reason = (request.POST.get('reason') or '').strip()[:200]
     if not reason:
         messages.error(request, 'Say why, so the owner can fix it.')
@@ -183,7 +213,7 @@ def reject_property(request, property_id):
 @post_required
 def cancel_approval(request, property_id):
     """Pulls a live listing back into the approval queue."""
-    listing = get_object_or_404(AllProperty, pk=property_id)
+    listing = the_listing(request, property_id)
     reason = (request.POST.get('reason') or 'Sent back for another look').strip()[:200]
     refusal = _refusal(profile_of(request), listing, AllProperty.Status.PENDING)
     if refusal:
@@ -198,7 +228,7 @@ def cancel_approval(request, property_id):
 @agent_required
 @post_required
 def verify_documents(request, property_id):
-    listing = get_object_or_404(AllProperty, pk=property_id)
+    listing = the_listing(request, property_id)
     me = profile_of(request)
     if not listing.Property_Documents:
         messages.error(request, 'There is no document on this listing to check.')
@@ -229,7 +259,10 @@ def verify_documents(request, property_id):
 @agent_required
 @post_required
 def toggle_feature(request, property_id):
-    listing = get_object_or_404(AllProperty, pk=property_id)
+    listing = the_listing(request, property_id)
+    if listing.user_id == profile_of(request).pk:
+        messages.error(request, 'You cannot decide on your own listing. Another agent has to.')
+        return safe_back(request, reverse('agent_dashboard'))
     listing.is_featured = not listing.is_featured
     listing.save(update_fields=['is_featured'])
     AgentAction.objects.create(
@@ -325,7 +358,8 @@ def agent_stats(request):
 
 @agent_required
 def agent_log(request):
-    rows = AgentAction.objects.select_related('agent', 'property')
+    me = profile_of(request)
+    rows = log_rows(me)
     who = (request.GET.get('agent') or '').strip()
     agent_id = as_pk(who)
     if agent_id is None:
@@ -338,7 +372,7 @@ def agent_log(request):
 
     return render(request, 'agent_log.html', {
         'rows': rows[:200],
-        'agents': UserProfile.objects.filter(is_agent=True),
+        'agents': in_reach(me, UserProfile.objects.filter(is_agent=True), ''),
         'who': who,
         'action': action,
         'actions': AgentAction.Action.choices,
@@ -348,7 +382,8 @@ def agent_log(request):
 
 @agent_required
 def agent_users(request):
-    rows = UserProfile.objects.annotate(
+    me = profile_of(request)
+    rows = in_reach(me, UserProfile.objects.all(), '').annotate(
         listings=Count('properties', distinct=True),
         bookings=Count('bookings_made', distinct=True),
     ).select_related('user')
@@ -382,7 +417,7 @@ def agent_users(request):
         'held': held,
         'roles': UserProfile.Role.choices,
         'counts': {
-            'suspended': UserProfile.objects.filter(is_suspended=True).count(),
+            'suspended': in_reach(me, UserProfile.objects.filter(is_suspended=True), '').count(),
         },
         'active': 'agentusers',
     })
@@ -390,7 +425,11 @@ def agent_users(request):
 
 @agent_required
 def agent_enquiries(request):
-    rows = Contact.objects.all()
+    inbox = Contact.objects.all()
+    if profile_of(request).is_demo:
+        # the sample letters all come from example.com, which belongs to nobody
+        inbox = inbox.filter(email__iendswith='@example.com')
+    rows = inbox
     status = request.GET.get('status', Contact.Status.NEW)
     if status in dict(Contact.Status.choices):
         rows = rows.filter(status=status)
@@ -399,13 +438,13 @@ def agent_enquiries(request):
         enquiry_id = as_pk(request.POST.get('id'))
         if enquiry_id is None:
             raise Http404('No such enquiry.')
-        enquiry = get_object_or_404(Contact, pk=enquiry_id)
+        enquiry = get_object_or_404(inbox, pk=enquiry_id)
         enquiry.reply = (request.POST.get('reply') or '').strip()[:4000]
         enquiry.status = Contact.Status.ANSWERED
         enquiry.save(update_fields=['reply', 'status'])
         # Writing the reply into the database and calling it answered was the
         # whole of it before: the person who wrote in never heard back.
-        sent = _send_reply(enquiry)
+        sent = not profile_of(request).is_demo and _send_reply(enquiry)
         messages.success(
             request,
             'Reply sent to {}.'.format(enquiry.email) if sent
@@ -418,8 +457,8 @@ def agent_enquiries(request):
         'status': status,
         'statuses': Contact.Status.choices,
         'counts': {
-            'new': Contact.objects.filter(status=Contact.Status.NEW).count(),
-            'answered': Contact.objects.filter(status=Contact.Status.ANSWERED).count(),
+            'new': inbox.filter(status=Contact.Status.NEW).count(),
+            'answered': inbox.filter(status=Contact.Status.ANSWERED).count(),
         },
         'active': 'agentenquiries',
     })
@@ -465,8 +504,9 @@ def bulk_decide(request):
     # Only ever act on what is actually still waiting: a listing another agent
     # decided while this page was open must not be silently overruled.
     # and an agent never decides on their own listing
-    rows = list(AllProperty.objects.filter(
-        pk__in=picked, status=AllProperty.Status.PENDING).exclude(user=profile_of(request)))
+    me = profile_of(request)
+    rows = list(in_reach(me, AllProperty.objects.filter(
+        pk__in=picked, status=AllProperty.Status.PENDING), 'user').exclude(user=me))
     for listing in rows:
         _decide(request, listing, decision[0], decision[1], decision[2])
 
@@ -484,8 +524,8 @@ def bulk_decide(request):
 @agent_required
 def agent_reports(request):
     """The queue of listings people have flagged."""
-    rows = (PropertyReport.objects
-            .select_related('property', 'property__user', 'reporter', 'handled_by'))
+    reach = in_reach(profile_of(request), PropertyReport.objects.all(), 'property__user')
+    rows = reach.select_related('property', 'property__user', 'reporter__user', 'handled_by')
 
     status = request.GET.get('status', PropertyReport.Status.OPEN)
     if status in dict(PropertyReport.Status.choices):
@@ -506,11 +546,11 @@ def agent_reports(request):
         'statuses': PropertyReport.Status.choices,
         'reasons': PropertyReport.Reason.choices,
         'counts': {
-            'open': PropertyReport.objects.filter(
+            'open': reach.filter(
                 status=PropertyReport.Status.OPEN).count(),
-            'upheld': PropertyReport.objects.filter(
+            'upheld': reach.filter(
                 status=PropertyReport.Status.UPHELD).count(),
-            'dismissed': PropertyReport.objects.filter(
+            'dismissed': reach.filter(
                 status=PropertyReport.Status.DISMISSED).count(),
         },
         'active': 'agentreports',
@@ -521,13 +561,16 @@ def agent_reports(request):
 @post_required
 def resolve_report(request, report_id):
     """Uphold a report (which pulls the listing) or dismiss it."""
+    me = profile_of(request)
     report = get_object_or_404(
-        PropertyReport.objects.select_related('property'), pk=report_id)
+        in_reach(me, PropertyReport.objects.select_related('property'), 'property__user'), pk=report_id)
+    if report.property.user_id == me.pk:
+        messages.error(request, 'You cannot decide on your own listing. Another agent has to.')
+        return safe_back(request, reverse('agent_reports'))
     if report.status != PropertyReport.Status.OPEN:
         messages.info(request, 'That report has already been dealt with.')
         return safe_back(request, reverse('agent_reports'))
 
-    me = profile_of(request)
     outcome = (request.POST.get('outcome') or '').strip()[:200]
     uphold = request.POST.get('decision') == 'uphold'
 
@@ -579,6 +622,7 @@ def resolve_report(request, report_id):
 # accounts
 @agent_required
 @post_required
+@not_on_demo
 def suspend_user(request, profile_id):
     target = get_object_or_404(UserProfile, pk=profile_id)
     me = profile_of(request)
@@ -618,6 +662,7 @@ def suspend_user(request, profile_id):
 
 @agent_required
 @post_required
+@not_on_demo
 def lift_suspension(request, profile_id):
     target = get_object_or_404(UserProfile, pk=profile_id)
     if not target.is_suspended:
@@ -646,6 +691,16 @@ def lift_suspension(request, profile_id):
 
 
 # csv export
+def _plain(value):
+    """
+    Text that starts like a formula is run by Excel when the file is opened.
+    The quote in front makes it plain text. Numbers are left as they are.
+    """
+    if isinstance(value, str) and value.startswith(('=', '+', '-', '@', '\t', '\r', '\n')):
+        return "'" + value
+    return value
+
+
 def _csv(name, header, rows):
     """A download, streamed straight out of the queryset."""
     stamp = timezone.localdate().isoformat()
@@ -656,7 +711,7 @@ def _csv(name, header, rows):
     response.write('﻿')
     writer = csv.writer(response)
     writer.writerow(header)
-    writer.writerows(rows)
+    writer.writerows([_plain(cell) for cell in row] for row in rows)
     return response
 
 
@@ -664,6 +719,7 @@ EXPORTS = ('listings', 'users', 'enquiries', 'reports', 'log')
 
 
 @agent_required
+@not_on_demo
 def agent_export(request, what):
     if what not in EXPORTS:
         raise Http404('Nothing to export by that name.')

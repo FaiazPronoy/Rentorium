@@ -2161,3 +2161,12 @@ msgstr "- Rentorium টিম"
 
 msgid "Change colours"
 msgstr "রং বদলান"
+
+msgid "This is a demo account that everyone shares, so its details, password and sign in history are switched off."
+msgstr "এটি সবার ব্যবহারের ডেমো অ্যাকাউন্ট, তাই এর তথ্য ও পাসওয়ার্ড বদলানো আর সাইন ইনের ইতিহাস বন্ধ রাখা হয়েছে।"
+
+msgid "This demo agent works on the sample listings only. Real people's listings, papers and details stay hidden."
+msgstr "এই ডেমো এজেন্ট শুধু নমুনা লিস্টিং নিয়ে কাজ করে। আসল মানুষের লিস্টিং, কাগজ ও তথ্য দেখা যায় না।"
+
+msgid "a private account"
+msgstr "একটি ব্যক্তিগত অ্যাকাউন্ট"

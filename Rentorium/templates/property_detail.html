@@ -282,7 +282,7 @@
               {% icon "calendar" %} {% translate "Book a viewing" %}</button>
             <button class="btn btn-ghost btn-block" style="margin-top:.5rem"
                     onclick="openModal('askModal')">{% icon "chat" %} {% translate "Message the owner" %}</button>
-            {% if listing.user.contact_no %}
+            {% if listing.user|phone_for:profile %}
               <div class="btn-group" style="margin-top:.5rem">
                 <a class="btn btn-ghost btn-sm" style="flex:1" href="tel:{{ listing.user.contact_no }}">
                   {% icon "phone" %} {% translate "Call" %}</a>

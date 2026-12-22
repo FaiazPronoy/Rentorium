@@ -2,30 +2,33 @@ import json
 
 from django.conf import settings
 from django.contrib import messages
-from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
+from django.contrib.auth import login, logout, update_session_auth_hash
 from django.contrib.auth.forms import SetPasswordForm
 from django.contrib.auth.models import User
 from django.contrib.auth.tokens import default_token_generator
+from django.contrib.auth.views import PasswordResetView
+from django.core.mail import send_mail
 from django.db import transaction
 from django.db.models import Avg, Count, Q, Sum
-from django.http import HttpResponse
+from django.http import Http404, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.encoding import force_str
-from django.utils.http import urlsafe_base64_decode
+from django.utils.http import urlencode, urlsafe_base64_decode
 
 from property.models import AllProperty, Booking, Conversation, PropertyView
 from property.views import annotate_saved
 
-from .decorators import login_required_message, post_required, profile_of
-from .demo import KEYS, demo_keys
-from .forms import ChangePasswordForm, EditProfileForm, EmailCodeForm, SignInForm, SignUpForm
-from .models import EmailCode, LoginAttempt, Notification, UserProfile
+from .decorators import login_required_message, not_on_demo, post_required, profile_of
+from .demo import demo_keys
+from .forms import TOO_MANY, ChangePasswordForm, EditProfileForm, EmailCodeForm, SignInForm, SignUpForm
+from .models import (
+    DEMO_DOMAIN, LOCK_MINUTES, MAX_LOGIN_FAILURES, EmailCode, LoginAttempt, Notification,
+    UserProfile, confirm_password,
+)
 
-MAX_LOGIN_FAILURES = 6
-LOCK_MINUTES = 15
-DEMO_EMAILS = {key[1] for key in KEYS}
+RESET_MAILS_PER_HOUR = 3
 PENDING_USER = 'two_step_user'
 PENDING_NEXT = 'two_step_next'
 
@@ -106,19 +109,26 @@ def signin(request):
 
     if request.method == 'POST':
         username = (request.POST.get('username') or '').strip().lower()
-        failures = LoginAttempt.recent_failures(username, LOCK_MINUTES)
+        # The demo passwords are public, so a lock there would only let one
+        # visitor shut the others out.
+        demo = username.endswith(DEMO_DOMAIN)
+        attempt = LoginAttempt.claim(username, client_ip(request),
+                                     limit=None if demo else MAX_LOGIN_FAILURES)
 
-        if failures >= MAX_LOGIN_FAILURES:
+        if attempt is None:
             locked = True
             messages.error(
                 request,
                 f'Too many failed attempts. Try again in {LOCK_MINUTES} minutes.',
             )
-            form = SignInForm(request, data=request.POST)
+            # Not bound to what was sent: showing a bound form checks the password,
+            # and the answer would tell a guesser what the lock is there to hide.
+            form = SignInForm(request, initial={'username': username})
         else:
             form = SignInForm(request, data=request.POST)
             if form.is_valid():
                 user = form.get_user()
+                attempt.delete()
                 if user.UserProfile.two_step:
                     request.session[PENDING_USER] = user.pk
                     request.session[PENDING_NEXT] = _safe_next(request, '/')
@@ -126,15 +136,13 @@ def signin(request):
                     return redirect('signin_verify')
                 return _complete_signin(request, user, _safe_next(request, '/'))
 
-            LoginAttempt.objects.create(
-                username=username, ip=client_ip(request), successful=False
-            )
             # A suspended account is deactivated, so Django's own check fails
             # with the same wording as a wrong password. Say what actually
             # happened instead, or the person keeps retrying a good password.
+            # Only to someone who knows the password: the reason is theirs to read.
             held = UserProfile.objects.filter(
                 user__username__iexact=username, is_suspended=True).first()
-            if held:
+            if held and held.user.check_password(request.POST.get('password', '')):
                 # Drop the form's own "wrong email or password", which is not
                 # what happened and reads as a contradiction beside this.
                 form.errors.clear()
@@ -152,8 +160,8 @@ def signin(request):
                     'demo': demo_keys(),
                 })
 
-            left = MAX_LOGIN_FAILURES - failures - 1
-            if 0 < left <= 2:
+            left = MAX_LOGIN_FAILURES - LoginAttempt.recent_failures(username, LOCK_MINUTES)
+            if 0 < left <= 2 and not demo:
                 messages.warning(request, f'{left} attempt(s) left before a lockout.')
 
     return render(request, 'signin.html', {
@@ -162,6 +170,21 @@ def signin(request):
         'next': _safe_next(request, ''),
         'demo': demo_keys(),
     })
+
+
+def admin_door(request):
+    """
+    Django's admin has its own sign in page, with no lock and no two-step code.
+    This sends people to the site's one instead.
+    """
+    target = request.GET.get('next', '')
+    if not target.startswith('/admin/'):
+        target = '/admin/'
+    if not request.user.is_authenticated:
+        return redirect(f"{reverse('signin')}?{urlencode({'next': target}).replace('%2F', '/')}")
+    if not request.user.is_staff:
+        raise Http404('Not for you.')
+    return redirect(target)
 
 
 def signin_verify(request):
@@ -180,13 +203,16 @@ def signin_verify(request):
         return redirect('signin_verify')
 
     if request.method == 'POST' and form.is_valid():
-        result = EmailCode.redeem(user, EmailCode.Purpose.SIGN_IN, form.cleaned_data['code'])
+        name = user.username.lower()
+        attempt = LoginAttempt.claim(name, client_ip(request))
+        result = EmailCode.redeem(user, EmailCode.Purpose.SIGN_IN, form.cleaned_data['code']) \
+            if attempt else 'expired'
         if result == 'ok':
+            attempt.delete()
             target = request.session.pop(PENDING_NEXT, '/')
             request.session.pop(PENDING_USER, None)
             return _complete_signin(request, user, target)
-        LoginAttempt.objects.create(username=user.username, ip=client_ip(request), successful=False)
-        locked = LoginAttempt.recent_failures(user.username, LOCK_MINUTES) >= MAX_LOGIN_FAILURES
+        locked = LoginAttempt.recent_failures(name, LOCK_MINUTES) >= MAX_LOGIN_FAILURES
         if result == 'expired' or locked:
             request.session.pop(PENDING_USER, None)
             request.session.pop(PENDING_NEXT, None)
@@ -207,8 +233,10 @@ def _masked(email):
 @login_required_message
 @post_required
 def two_step_on(request):
-    if request.user.username in DEMO_EMAILS:
+    if profile_of(request).is_demo:
         messages.error(request, 'Two-step sign in stays off on demo accounts, so everyone can still try them.')
+    elif not EmailCode.can_resend(request.user, EmailCode.Purpose.TURN_ON):
+        messages.info(request, 'Please wait a minute before asking for another code.')
     else:
         EmailCode.issue(request.user, EmailCode.Purpose.TURN_ON)
         messages.success(request, f'We sent a code to {_masked(request.user.email)}.')
@@ -239,20 +267,23 @@ def two_step_confirm(request):
 @login_required_message
 @post_required
 def two_step_cancel(request):
-    EmailCode.objects.filter(user=request.user, purpose=EmailCode.Purpose.TURN_ON).delete()
+    # closed rather than deleted, so cancelling is not a way round the wait
+    EmailCode.objects.filter(user=request.user, purpose=EmailCode.Purpose.TURN_ON,
+                             used_at__isnull=True).update(used_at=timezone.now())
     return redirect(reverse('profile') + '#two-step')
 
 
 @login_required_message
 @post_required
 def two_step_off(request):
-    if request.user.check_password(request.POST.get('password', '')):
+    good = confirm_password(request.user, request.POST.get('password'))
+    if good:
         me = profile_of(request)
         me.two_step = False
         me.save(update_fields=['two_step'])
         messages.success(request, 'Two-step sign in is off.')
     else:
-        messages.error(request, 'That is not your password.')
+        messages.error(request, TOO_MANY if good is None else 'That is not your password.')
     return redirect(reverse('profile') + '#two-step')
 
 
@@ -280,11 +311,11 @@ def profile(request):
     return render(request, 'profile.html', {
         'me': me,
         'stats': stats,
-        'recent_logins': LoginAttempt.objects.filter(
+        # on a shared account these are other visitors' addresses
+        'recent_logins': [] if me.is_demo else LoginAttempt.objects.filter(
             username=request.user.username)[:6],
         'code_form': EmailCodeForm(),
         'setup_pending': EmailCode.latest(request.user, EmailCode.Purpose.TURN_ON) is not None,
-        'is_demo': request.user.username in DEMO_EMAILS,
         'email': _masked(request.user.email),
         'active': 'profile',
     })
@@ -305,8 +336,10 @@ def public_profile(request, pk):
 
 
 @login_required_message
+@not_on_demo
 def edit_profile(request):
     me = profile_of(request)
+    old_email = request.user.email
     if request.method == 'POST':
         form = EditProfileForm(request.POST, request.FILES, instance=me)
         if form.is_valid():
@@ -315,6 +348,14 @@ def edit_profile(request):
                 request.user.email = updated.email
                 request.user.username = updated.email
                 request.user.save(update_fields=['email', 'username'])
+            if old_email and updated.email != old_email.lower():
+                EmailCode.objects.filter(user=request.user).delete()
+                send_mail(
+                    f'Your {settings.SITE_NAME} email was changed',
+                    f'Your {settings.SITE_NAME} account now uses {_masked(updated.email)}.\n\n'
+                    'If this was not you, write to us from the contact page straight away.',
+                    None, [old_email], fail_silently=True,
+                )
             messages.success(request, 'Profile updated.')
             return redirect('profile')
         messages.error(request, 'Please fix the highlighted fields.')
@@ -325,6 +366,7 @@ def edit_profile(request):
 
 
 @login_required_message
+@not_on_demo
 def change_password(request):
     if request.method == 'POST':
         form = ChangePasswordForm(request.user, request.POST)
@@ -345,6 +387,7 @@ def change_password(request):
 
 
 @login_required_message
+@not_on_demo
 def become_owner(request):
     me = profile_of(request)
     if request.method == 'POST' and me.role == UserProfile.Role.RENTER:
@@ -356,14 +399,15 @@ def become_owner(request):
 
 @login_required_message
 @post_required
+@not_on_demo
 def delete_account(request):
-    password = request.POST.get('password', '')
-    user = authenticate(username=request.user.username, password=password)
-    if user is None:
-        messages.error(request, 'That password is wrong. Nothing was deleted.')
+    good = confirm_password(request.user, request.POST.get('password'))
+    if not good:
+        messages.error(request, TOO_MANY if good is None
+                       else 'That password is wrong. Nothing was deleted.')
         return redirect('profile')
 
-    user.delete()
+    User.objects.get(pk=request.user.pk).delete()
     logout(request)
     messages.success(request, 'Your account and everything on it has been deleted.')
     return redirect('home')
@@ -463,6 +507,19 @@ def read_all_notifications(request):
 
 
 # password reset
+class PasswordReset(PasswordResetView):
+    template_name = 'password_reset.html'
+    email_template_name = 'email/password_reset_email.txt'
+    subject_template_name = 'email/password_reset_subject.txt'
+
+    def form_valid(self, form):
+        # the answer is the same either way, so it says nothing about the address
+        key = 'RESET:' + form.cleaned_data['email'].strip().lower()
+        if LoginAttempt.claim(key, client_ip(self.request), RESET_MAILS_PER_HOUR, 60) is None:
+            return HttpResponseRedirect(self.get_success_url())
+        return super().form_valid(form)
+
+
 def password_reset_confirm(request, uidb64, token):
     try:
         uid = force_str(urlsafe_base64_decode(uidb64))

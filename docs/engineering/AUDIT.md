@@ -16,6 +16,32 @@ Checked against the code on 24 November 2026, on branch `complete-v3`.
 | R10 | Proxy header always trusted, deprecated settings, no CSP | Confirmed | `DJANGO_BEHIND_PROXY`, `condition=`, `pages/security.py` | `pages/test_security.py` |
 | R11 | Docs named the wrong fonts, tests and accounts | Confirmed | README and `HOW-TO-RUN.md` updated | Read by hand |
 
+## Security review, December 2026
+
+The code was read against the OWASP Top 10:2025. Each row has a test that failed before the fix.
+
+| ID | Severity | Finding | Fix |
+|---|---|---|---|
+| S1 | High | A web page could be uploaded as a gallery photo, because only the browser's content type was checked. Photos are served from disk without our headers, so it would have run as part of the site | `check_photo` in `pages/uploads.py`: the name and the content must both be a photo |
+| S2 | High | The demo agent's password is public, and that account reached real people's phones, emails, papers, exports and suspensions | `can_moderate`, `in_reach`, `not_on_demo` and `phone_for` limit it to the sample people |
+| S3 | Medium | A visitor could change a demo account's password or email, or delete it | `not_on_demo` |
+| S4 | Medium | The email could be changed without the password, and the email can reset the password | Password asked, old address told |
+| S5 | Medium | Unlimited password guesses inside a session, and Django's admin sign in had no lock or two-step code | `confirm_password`, `admin_door` |
+| S6 | Medium | Photos added after approval were never reviewed | The listing goes back to the queue |
+| S7 | Medium | An agent could settle a report on, feature, or keep live an edit to their own listing, and changes to other people's listings were not logged | Own listings refused, new log actions |
+| S8 | Medium | Text starting with `=` ran as a formula in the exported CSV | `_plain` in `agents/views.py` |
+| S9 | Low | A demo profile showed other visitors' addresses | Hidden on demo accounts |
+| S10 | Low | A hidden listing could be saved, and then read, by its number | Visibility checked |
+| S11 | Low | The contact form and password reset could be used to send someone many emails | Hourly limits, copy only to your own address |
+| S12 | Medium | Tries were counted after the check, so parallel guesses passed the limit, and the locked page still showed whether the password was right | `LoginAttempt.claim` counts first, the locked page checks nothing |
+| S13 | Low | Anyone who typed a suspended person's email could read the reason | Shown only with the right password |
+
+Also fixed: common passwords at sign up, replaced papers and profile pictures left on disk, and a paper preview that our own policy blocked.
+
+Tests: `authentication/test_account_safety.py`, `agents/test_agent_safety.py`, `property/test_listing_safety.py`, `pages/tests.py`.
+
+**Known and left:** a demo owner can still edit or delete the sample listings, messages sent to a demo account can be read by anyone who opens it, and the address in the sign in history comes from a header the visitor can influence.
+
 ## Found while working
 
 - Four home page sections and most listing cards were invisible until scrolled. The browser check forced them visible, which hid the bug. Now nothing is hidden, and the check fails if anything is.

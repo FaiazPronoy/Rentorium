@@ -8,8 +8,8 @@
       <p class="muted mb0">{% blocktranslate with s=total|pluralize %}{{ total }} account{{ s }}{% endblocktranslate %}{% if counts.suspended %}{% blocktranslate with suspended=counts.suspended %}, {{ suspended }} suspended{% endblocktranslate %}{% endif %}.</p>
     </div>
     <div class="btn-group">
-      <a class="btn btn-ghost btn-sm" href="{% url 'agent_export' 'users' %}">
-        {% icon "download" %} {% translate "Export CSV" %}</a>
+      {% if not is_demo %}<a class="btn btn-ghost btn-sm" href="{% url 'agent_export' 'users' %}">
+        {% icon "download" %} {% translate "Export CSV" %}</a>{% endif %}
       <a class="btn btn-ghost btn-sm" href="{% url 'agent_dashboard' %}">{% translate "Back to the queue" %}</a>
     </div>
   </div>
@@ -84,7 +84,7 @@
                           data-confirm="{% blocktranslate with name=u.name|escapejs %}Let {{ name }} back in? Their listings go live again.{% endblocktranslate %}">
                     {% icon "undo" %} {% translate "Reinstate" %}</button>
                 </form>
-              {% else %}
+              {% elif not is_demo %}
                 <button class="btn btn-ghost btn-sm" type="button"
                         onclick="suspendUser('{% url 'suspend_user' u.pk %}',
                                              '{{ u.name|escapejs }}', {{ u.listings }})">

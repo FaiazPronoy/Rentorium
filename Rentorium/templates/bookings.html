@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load property_filters %}
 {% block title %}{% blocktranslate %}Visits &middot; {{ SITE_NAME }}{% endblocktranslate %}{% endblock %}
 {% block body %}
 <main class="wrap section">
@@ -29,7 +30,7 @@
             </span>
             <span class="s">{% blocktranslate with visit_date=b.visit_date|date:"l d M Y" visit_time=b.visit_time|time:"H:i" reference=b.reference %}{{ visit_date }} at {{ visit_time }} &middot; ref {{ reference }}{% endblocktranslate %}</span>
             {% if b.message %}<span class="s" style="white-space:normal">"{{ b.message }}"</span>{% endif %}
-            {% if b.renter.contact_no and b.status == 'accepted' %}
+            {% if b.status == 'accepted' and b.renter|phone_for:profile %}
               <span class="s">{% blocktranslate with contact_no=b.renter.contact_no %}Phone {{ contact_no }}{% endblocktranslate %}</span>
             {% endif %}
           </span>
@@ -71,7 +72,7 @@
             {% if b.owner_response %}
               <span class="s" style="white-space:normal">{% blocktranslate with owner_response=b.owner_response %}Owner said: "{{ owner_response }}"{% endblocktranslate %}</span>
             {% endif %}
-            {% if b.status == 'accepted' and b.owner.contact_no %}
+            {% if b.status == 'accepted' and b.owner|phone_for:profile %}
               <span class="s">{% blocktranslate with contact_no=b.owner.contact_no %}Owner phone {{ contact_no }}{% endblocktranslate %}</span>
             {% endif %}
           </span>

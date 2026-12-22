@@ -7,8 +7,10 @@
     <h1 class="mb0">{% translate "My profile" %}</h1>
     <div class="btn-group">
       <a class="btn btn-ghost btn-sm" href="{% url 'export_my_data' %}">{% translate "Download my data" %}</a>
-      <a class="btn btn-ghost btn-sm" href="{% url 'change_password' %}">{% translate "Change password" %}</a>
-      <a class="btn btn-primary btn-sm" href="{% url 'edit_profile' %}">{% translate "Edit profile" %}</a>
+      {% if not is_demo %}
+        <a class="btn btn-ghost btn-sm" href="{% url 'change_password' %}">{% translate "Change password" %}</a>
+        <a class="btn btn-primary btn-sm" href="{% url 'edit_profile' %}">{% translate "Edit profile" %}</a>
+      {% endif %}
     </div>
   </div>
 
@@ -116,6 +118,9 @@
         {% endif %}
       </div>
 
+      {% if is_demo %}
+        <p class="tiny muted">{% translate "This is a demo account that everyone shares, so its details, password and sign in history are switched off." %}</p>
+      {% else %}
       <div class="card" style="border-left:4px solid var(--danger)">
         <div class="card-title">{% translate "Delete this account" %}</div>
         <p class="tiny muted">
@@ -132,6 +137,7 @@
           <button class="btn btn-danger btn-block btn-sm" type="submit">{% translate "Delete my account" %}</button>
         </form>
       </div>
+      {% endif %}
     </div>
   </div>
 </main>

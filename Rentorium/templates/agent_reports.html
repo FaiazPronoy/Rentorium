@@ -10,8 +10,8 @@
       <p class="muted mb0">{% blocktranslate with open=counts.open upheld=counts.upheld dismissed=counts.dismissed %}{{ open }} open &middot; {{ upheld }} upheld &middot; {{ dismissed }} dismissed.{% endblocktranslate %}</p>
     </div>
     <div class="btn-group">
-      <a class="btn btn-ghost btn-sm" href="{% url 'agent_export' 'reports' %}">
-        {% icon "download" %} {% translate "Export CSV" %}</a>
+      {% if not is_demo %}<a class="btn btn-ghost btn-sm" href="{% url 'agent_export' 'reports' %}">
+        {% icon "download" %} {% translate "Export CSV" %}</a>{% endif %}
       <a class="btn btn-ghost btn-sm" href="{% url 'agent_dashboard' %}">{% translate "Back to the queue" %}</a>
     </div>
   </div>
@@ -71,7 +71,8 @@
 
               <div class="tiny muted">
                 {% translate "Reported by" %}
-                {% if r.reporter %}
+                {% if r.reporter and is_demo and not r.reporter.is_demo %}{% translate "a private account" %}
+                {% elif r.reporter %}
                   <a href="{% url 'public_profile' r.reporter.pk %}">{{ r.reporter.name }}</a>
                 {% else %}{% translate "a removed account" %}{% endif %}
                 {% blocktranslate with created_at=r.created_at|since %}&middot; {{ created_at }} &middot; owner{% endblocktranslate %}

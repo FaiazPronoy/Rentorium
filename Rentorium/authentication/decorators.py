@@ -75,6 +75,19 @@ def agent_required(view):
     return wrapper
 
 
+def not_on_demo(view):
+    """Goes under the guards above. Demo accounts are shared, so nobody may change them for the rest."""
+    @wraps(view)
+    def wrapper(request, *args, **kwargs):
+        me = profile_of(request)
+        if me.is_demo:
+            messages.error(request, 'That is switched off on the demo accounts, because everyone shares them.')
+            return redirect('agent_dashboard' if me.is_agent else 'profile')
+        return view(request, *args, **kwargs)
+
+    return wrapper
+
+
 def post_required(view):
     """A state change must never happen on a GET."""
     @wraps(view)

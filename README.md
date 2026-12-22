@@ -86,7 +86,9 @@ The sign in page has a one-tap key for each person.
 
 Two-step sign in stays off on the demo accounts, so they always open.
 
-For Django's own admin at `/admin/`, make your own login with `python manage.py createsuperuser`.
+Everyone shares these accounts, so their details and passwords cannot be changed. The demo agent works on the sample listings only: real people's listings, papers, phone numbers and messages to support stay hidden, and it cannot export, suspend, edit or delete.
+
+For Django's own admin at `/admin/`, make your own login with `python manage.py createsuperuser`. It opens through the site's sign in page, so the lock and the two-step code apply there too.
 
 ---
 
@@ -127,7 +129,7 @@ Copy `Rentorium/.env.example` to `Rentorium/.env` (the launcher does this for yo
 
 ## Tests
 
-- `python manage.py test` runs **232 tests**
+- `python manage.py test` runs **324 tests**
 - They cover search, bookings, messages, two-step sign in, who can edit or delete what, and who can see ownership papers
 - `tools/browser_checks.py` opens every page in light and dark mode and checks contrast and phone width
 
