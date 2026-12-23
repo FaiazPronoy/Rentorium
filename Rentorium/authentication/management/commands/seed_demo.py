@@ -55,8 +55,8 @@ FAQS = [
      'Everything goes with it: listings, photos, messages, bookings and reviews. '
      'It cannot be undone.'),
     ('Can I review a place I have not visited?',
-     'You can, but please do not. Reviews are one per person per property, and you '
-     'cannot review your own listing.'),
+     'No. You can review a place once a visit there is done. Each person can leave '
+     'one review per property, and you cannot review your own listing.'),
 ]
 
 PEOPLE = [

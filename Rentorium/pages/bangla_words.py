@@ -300,7 +300,7 @@ WORDS = {
     'That date has passed. Ask for a new time.': 'তারিখটি পেরিয়ে গেছে। নতুন সময় চান।',
     'You have already accepted a visit at that time.': 'ওই সময়ে আপনি আগেই একটি ভিজিট গ্রহণ করেছেন।',
     'Visit confirmed': 'ভিজিট নিশ্চিত হয়েছে', 'Visit confirmed.': 'ভিজিট নিশ্চিত হয়েছে।',
-    'Visit declined': 'ভিজিট হচ্ছে না', 'Visit declined.': 'ভিজিট না করা হয়েছে।',
+    'Visit declined': 'ভিজিট হচ্ছে না', 'Visit declined.': 'ভিজিটের অনুরোধ ফিরিয়ে দেওয়া হয়েছে।',
     'The owner cannot make that time.': 'মালিক ওই সময়ে থাকতে পারবেন না।',
     'Marked as done.': 'সম্পন্ন হিসেবে রাখা হলো।', 'Visit cancelled': 'ভিজিট বাতিল',
     'Visit cancelled.': 'ভিজিট বাতিল হয়েছে।',
@@ -377,8 +377,8 @@ WORDS = {
     'Everything goes with it: listings, photos, messages, bookings and reviews. It cannot be undone.':
         'সঙ্গে সব মুছে যায়: লিস্টিং, ছবি, মেসেজ, বুকিং ও রিভিউ। আর ফেরানো যায় না।',
     'Can I review a place I have not visited?': 'যে জায়গা দেখিনি তার রিভিউ দেওয়া যায়?',
-    'You can, but please do not. Reviews are one per person per property, and you cannot review your own listing.':
-        'যায়, তবে অনুরোধ করব না দেওয়ার। প্রতি প্রপার্টিতে একজনের একটি রিভিউ, আর নিজের লিস্টিংয়ে রিভিউ দেওয়া যায় না।',
+    'No. You can review a place once a visit there is done. Each person can leave one review per property, and you cannot review your own listing.':
+        'না। ভিজিট সম্পন্ন হওয়ার পর রিভিউ দিতে পারবেন। প্রতি প্রপার্টিতে একজনের একটি রিভিউ, আর নিজের লিস্টিংয়ে রিভিউ দেওয়া যায় না।',
 }
 
 # {name} stands for whatever the sentence carried.
